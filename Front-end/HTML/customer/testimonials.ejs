@@ -1,7 +1,7 @@
 <%- include('../../includes/customer/head.ejs') %>
 <link rel="stylesheet" href="/css/customer/testimonials.css">
 <%
-  const BASE    = 'https://www.drag-lab.de';
+  const BASE    = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/testimonials';
 
   /* Helper: render star HTML */
@@ -58,13 +58,6 @@
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= metaDescription %>">
 
-<link rel="canonical" href="<%= pageUrl %>">
-<link rel="alternate" hreflang="x-default" href="<%= BASE %>/EN/testimonials">
-<link rel="alternate" hreflang="en"         href="<%= BASE %>/EN/testimonials">
-<link rel="alternate" hreflang="de"         href="<%= BASE %>/DE/testimonials">
-<link rel="alternate" hreflang="es"         href="<%= BASE %>/ES/testimonials">
-<link rel="alternate" hreflang="fr"         href="<%= BASE %>/FR/testimonials">
-<link rel="alternate" hreflang="tr"         href="<%= BASE %>/TR/testimonials">
 
 <meta property="og:title"       content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
@@ -76,10 +69,10 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1,
-      "name": lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home',
+      "name": lang === 'TR' ? 'Ana Sayfa' : 'Home',
       "item": BASE + '/' + lang + '/' },
     { "@type": "ListItem", "position": 2,
-      "name": lang==='DE'?'Kundenbewertungen':lang==='ES'?'Testimonios':lang==='TR'?'Müşteri Görüşleri':lang==='FR'?'Témoignages':'Testimonials',
+      "name": lang === 'TR' ? 'Müşteri Görüşleri' : 'Testimonials',
       "item": pageUrl }
   ]
 }) %></script>
@@ -104,26 +97,26 @@
 <div class="stats-bar">
   <div class="stat-item">
     <span class="stat-number">500+</span>
-    <span class="stat-label"><%= lang==='DE'?'Laboratorien':lang==='ES'?'Laboratorios':lang==='TR'?'Laboratuvar':lang==='FR'?'Laboratoires':'Laboratories' %></span>
+    <span class="stat-label"><%= lang === 'TR' ? 'Laboratuvar' : 'Laboratories' %></span>
   </div>
   <div class="stat-item">
     <span class="stat-number">70+</span>
-    <span class="stat-label"><%= lang==='DE'?'Länder':lang==='ES'?'Países':lang==='TR'?'Ülke':lang==='FR'?'Pays':'Countries' %></span>
+    <span class="stat-label"><%= lang === 'TR' ? 'Ülke' : 'Countries' %></span>
   </div>
   <div class="stat-item">
     <span class="stat-number">98%</span>
-    <span class="stat-label"><%= lang==='DE'?'Zufriedenheit':lang==='ES'?'Satisfacción':lang==='TR'?'Memnuniyet':'Satisfaction' %></span>
+    <span class="stat-label"><%= lang==='TR'?'Memnuniyet':'Satisfaction' %></span>
   </div>
   <div class="stat-item">
-    <span class="stat-number">2<%= lang==='DE'?'-J.':lang==='ES'?' Años':lang==='TR'?' Yıl':lang==='FR'?' Ans':'-Yr' %></span>
-    <span class="stat-label"><%= lang==='DE'?'Garantie':lang==='ES'?'Garantía':lang==='TR'?'Garanti':lang==='FR'?'Garantie':'Warranty' %></span>
+    <span class="stat-number">2<%= lang === 'TR' ? ' Yıl' : '-Yr' %></span>
+    <span class="stat-label"><%= lang === 'TR' ? 'Garanti' : 'Warranty' %></span>
   </div>
 </div>
 
 <% if (testimonials.length === 0) { %>
 <div class="empty-state">
-  <h3><%= lang==='DE'?'Noch keine Bewertungen':lang==='ES'?'Aún no hay testimonios':lang==='TR'?'Henüz görüş yok':lang==='FR'?'Pas encore de témoignages':'No testimonials yet' %></h3>
-  <p><%= lang==='DE'?'Kommen Sie bald wieder.':lang==='ES'?'Vuelva pronto.':lang==='TR'?'Yakında tekrar gelin.':lang==='FR'?'Revenez bientôt.':'Check back soon.' %></p>
+  <h3><%= lang === 'TR' ? 'Henüz görüş yok' : 'No testimonials yet' %></h3>
+  <p><%= lang === 'TR' ? 'Yakında tekrar gelin.' : 'Check back soon.' %></p>
 </div>
 <% } else { %>
 
@@ -154,7 +147,7 @@
 <section class="featured-section">
   <p class="section-heading">
     <span>&#9733;</span>
-    <%= lang==='DE'?'Ausgewählte Bewertungen':lang==='ES'?'Testimonios destacados':lang==='TR'?'Öne çıkan görüşler':lang==='FR'?'Témoignages à la une':'Featured Testimonials' %>
+    <%= lang === 'TR' ? 'Öne çıkan görüşler' : 'Featured Testimonials' %>
   </p>
   <div class="featured-grid">
     <% featured.forEach(function(t) { %>
@@ -172,7 +165,7 @@
     <%- renderCard(t, true) %>
     <% }) %>
     <div class="no-results" id="noResults">
-      <%= lang==='DE'?'Keine Bewertungen für diese Auswahl.':lang==='ES'?'No hay testimonios para esta selección.':lang==='TR'?'Bu seçim için görüş bulunamadı.':lang==='FR'?'Aucun témoignage pour cette sélection.':'No testimonials match your filters.' %>
+      <%= lang === 'TR' ? 'Bu seçim için görüş bulunamadı.' : 'No testimonials match your filters.' %>
     </div>
   </div>
 </section>

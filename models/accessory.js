@@ -24,17 +24,11 @@ const accessorySchema = new Schema({
   image:         { type: String, default: '' },
   description: {
     en: { type: String, default: '' },
-    es: { type: String, default: '' },
-    de: { type: String, default: '' },
-    tr: { type: String, default: '' },
-    fr: { type: String, default: '' }
+    tr: { type: String, default: '' }
   },
   langStatus: {
     en: { type: String, enum: langStatusEnum, default: 'none' },
-    es: { type: String, enum: langStatusEnum, default: 'none' },
-    de: { type: String, enum: langStatusEnum, default: 'none' },
-    tr: { type: String, enum: langStatusEnum, default: 'none' },
-    fr: { type: String, enum: langStatusEnum, default: 'none' }
+    tr: { type: String, enum: langStatusEnum, default: 'none' }
   },
   applicableProducts: [applicableProductSchema],
   status: {
@@ -45,10 +39,7 @@ const accessorySchema = new Schema({
 }, { timestamps: true });
 
 accessorySchema.index({ 'langStatus.en': 1 });
-accessorySchema.index({ 'langStatus.de': 1 });
-accessorySchema.index({ 'langStatus.es': 1 });
 accessorySchema.index({ 'langStatus.tr': 1 });
-accessorySchema.index({ 'langStatus.fr': 1 });
 accessorySchema.index({ 'applicableProducts.productSlug': 1 });
 accessorySchema.index({ 'applicableProducts.models.modelId': 1 });
 

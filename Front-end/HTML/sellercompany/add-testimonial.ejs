@@ -98,7 +98,7 @@
                 <% products.forEach(function(p) {
                    const pName = p.Language && p.Language.EN && p.Language.EN[0]
                      ? p.Language.EN[0].ProductName
-                     : (p.Language && p.Language.DE && p.Language.DE[0] ? p.Language.DE[0].ProductName : 'Unnamed');
+                     : (p.Language && p.Language.TR && p.Language.TR[0] ? p.Language.TR[0].ProductName : 'Unnamed');
                    const selected = editing && testimonial && testimonial.productId &&
                      testimonial.productId.toString() === p._id.toString();
                 %>
@@ -120,11 +120,11 @@
             return {
               id: p._id.toString(),
               name: p.Language && p.Language.EN && p.Language.EN[0] ? p.Language.EN[0].ProductName
-                    : (p.Language && p.Language.DE && p.Language.DE[0] ? p.Language.DE[0].ProductName : 'Unnamed'),
+                    : (p.Language && p.Language.TR && p.Language.TR[0] ? p.Language.TR[0].ProductName : 'Unnamed'),
               models: (p.Models || []).map(function(m) { return {
                 id: m._id.toString(),
                 name: m.Language && m.Language.EN && m.Language.EN[0] ? m.Language.EN[0].ModelName
-                      : (m.Language && m.Language.DE && m.Language.DE[0] ? m.Language.DE[0].ModelName : 'Unnamed Model')
+                      : (m.Language && m.Language.TR && m.Language.TR[0] ? m.Language.TR[0].ModelName : 'Unnamed Model')
               }; })
             };
           })) %></script>
@@ -155,10 +155,7 @@
           <%
             const LANGS = [
               { key: 'en', label: 'EN', name: 'English' },
-              { key: 'es', label: 'ES', name: 'Spanish' },
-              { key: 'de', label: 'DE', name: 'German' },
-              { key: 'tr', label: 'TR', name: 'Turkish' },
-              { key: 'fr', label: 'FR', name: 'French' }
+              { key: 'tr', label: 'TR', name: 'Turkish' }
             ];
           %>
           <div class="lang-tabs-header">

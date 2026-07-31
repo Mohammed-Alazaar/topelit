@@ -18,10 +18,7 @@ const testimonialSchema = new mongoose.Schema({
   // Multilingual quote + publish status per language
   translations: {
     en: { type: translationSchema, default: () => ({}) },
-    es: { type: translationSchema, default: () => ({}) },
-    de: { type: translationSchema, default: () => ({}) },
-    tr: { type: translationSchema, default: () => ({}) },
-    fr: { type: translationSchema, default: () => ({}) }
+    tr: { type: translationSchema, default: () => ({}) }
   },
   image:     { type: String, default: '' },
   logo:      { type: String, default: '' },

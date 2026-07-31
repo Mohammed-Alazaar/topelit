@@ -1,14 +1,13 @@
 <%- include('../../includes/customer/head.ejs') %>
 <link rel="stylesheet" href="/css/customer/case-studies.css">
 <%
-  const BASE = 'https://www.drag-lab.de';
+  const BASE = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/case-studies/' + (caseStudy.slug || caseStudy._id);
 %>
 
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= ogDescription %>">
 
-<link rel="canonical" href="<%= pageUrl %>">
 <meta property="og:title" content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
 <meta property="og:url" content="<%= pageUrl %>">
@@ -21,8 +20,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"@type":"ListItem","position":1,"name":(lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home'),"item": BASE + "/" + lang + "/"},
-    {"@type":"ListItem","position":2,"name":(lang==='DE'?'Fallstudien':lang==='ES'?'Casos de Estudio':lang==='TR'?'Vaka Çalışmaları':lang==='FR'?'Études de Cas':'Case Studies'),"item": BASE + "/" + lang + "/case-studies"},
+    {"@type":"ListItem","position":1,"name":(lang === 'TR' ? 'Ana Sayfa' : 'Home'),"item": BASE + "/" + lang + "/"},
+    {"@type":"ListItem","position":2,"name":(lang === 'TR' ? 'Vaka Çalışmaları' : 'Case Studies'),"item": BASE + "/" + lang + "/case-studies"},
     {"@type":"ListItem","position":3,"name": display.title,"item": pageUrl}
   ]
 }) %></script>

@@ -21,14 +21,13 @@ exports.uploadSingle = upload.single('productThumbnail');
 exports.uploadMultiple = upload.array('productPhotos', 5);
 
 // Dynamic field generation
-const languages = ['EN', 'ES', 'DE' , 'TR', 'FR'];
+const languages = ['EN', 'TR'];
 
 const uploadFields = [
   // Product fields
   { name: 'productThumbnail', maxCount: 1 },
   { name: 'productSketch', maxCount: 1 },
   { name: 'modelFile', maxCount: 1 },
-  { name: 'ModelThumbnail', maxCount: 1 },
   { name: 'ModelPhotos', maxCount: 10 },
   { name: 'overviewThumbnail', maxCount: 1 },
   { name: 'slideshowImage', maxCount: 1 },
@@ -192,7 +191,7 @@ async function uploadToCloudinaryDirectly(req, res, next) {
   }
 
   // ✅ Upload multilingual FeatureImage fields
-  const languages = ['EN', 'ES', 'DE', 'TR', 'FR'];
+  const languages = ['EN', 'TR'];
   for (const lang of languages) {
     for (let i = 0; i < 4; i++) {
       const files = req.files[`FeatureImage_${lang}[${i}]`];

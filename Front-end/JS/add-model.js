@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
     modelData = {};
   }
 
-  ['EN', 'ES', 'DE', 'TR', 'FR'].forEach(lang => {
+  ['EN', 'TR'].forEach(lang => {
     const langData = modelData[lang]?.[0];
     if (!langData) return;
 
@@ -135,7 +135,7 @@ function copySpecsToAllLanguages() {
     return { title: titleInput ? titleInput.value : '', rows };
   });
 
-  ['ES', 'DE', 'TR', 'FR'].forEach(lang => {
+  ['TR'].forEach(lang => {
     const container = document.getElementById(`specs_${lang}_container`);
     container.innerHTML = '';
     sections.forEach(section => addSpecSection(lang, section.title, section.rows));
@@ -336,13 +336,130 @@ document.addEventListener('click', function (e) {
   }
 });
 
-// ─── TinyMCE ──────────────────────────────────────────────────────────────────
+// ─── Model Photos: instant preview + unified drag-reorder (existing + new) ────
+// photoItems holds the full ordered list the admin sees and can reorder/remove.
+// Each item is either { type: 'existing', url } or { type: 'new', file, objectUrl }.
 
-tinymce.init({
-  selector: '.tinymce-textarea',
-  plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
-  toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat'
-});
+var photoItems = [];
+var MAX_MODEL_PHOTOS = 10;
+
+function renderModelPhotos() {
+  var preview = document.getElementById('modelPhotosPreview');
+  if (!preview) return;
+
+  preview.innerHTML = photoItems.map(function (item, index) {
+    var src = item.type === 'existing' ? item.url : item.objectUrl;
+    return '' +
+      '<div class="model-photo-thumb" draggable="true" data-index="' + index + '" ' +
+      'style="position:relative; width:100px; height:100px; cursor:grab; border:1px solid #ddd; border-radius:6px; overflow:hidden;">' +
+      '<img src="' + src + '" style="width:100%; height:100%; object-fit:cover;">' +
+      (index === 0 ? '<span style="position:absolute; bottom:2px; left:2px; background:rgba(0,0,0,.65); color:#fff; font-size:10px; padding:1px 5px; border-radius:3px;">Main</span>' : '') +
+      '<button type="button" class="model-photo-remove" data-index="' + index + '" ' +
+      'style="position:absolute; top:2px; right:2px; background:#d33; color:#fff; border:none; border-radius:50%; width:20px; height:20px; line-height:1; cursor:pointer;">&times;</button>' +
+      '</div>';
+  }).join('');
+
+  syncPhotoInputs();
+}
+
+function syncPhotoInputs() {
+  var orderInput = document.getElementById('photoOrder');
+  var fileInput = document.getElementById('ModelPhotosInput');
+  if (!orderInput || !fileInput) return;
+
+  var tokens = photoItems.map(function (item) {
+    return item.type === 'existing' ? ('existing:' + item.url) : 'new';
+  });
+  orderInput.value = JSON.stringify(tokens);
+
+  var dt = new DataTransfer();
+  photoItems.forEach(function (item) {
+    if (item.type === 'new') dt.items.add(item.file);
+  });
+  fileInput.files = dt.files;
+}
+
+function initModelPhotosManager() {
+  var preview = document.getElementById('modelPhotosPreview');
+  var fileInput = document.getElementById('ModelPhotosInput');
+  if (!preview || !fileInput) return;
+
+  try {
+    var existing = JSON.parse(preview.dataset.existing || '[]');
+    photoItems = existing.filter(Boolean).map(function (url) {
+      return { type: 'existing', url: url };
+    });
+  } catch (e) {
+    photoItems = [];
+  }
+  renderModelPhotos();
+
+  fileInput.addEventListener('change', function () {
+    var room = MAX_MODEL_PHOTOS - photoItems.length;
+    var files = Array.from(fileInput.files || []).slice(0, Math.max(room, 0));
+    if (files.length < fileInput.files.length) {
+      alert('Only ' + MAX_MODEL_PHOTOS + ' photos are allowed in total. Extra files were ignored.');
+    }
+    files.forEach(function (file) {
+      photoItems.push({ type: 'new', file: file, objectUrl: URL.createObjectURL(file) });
+    });
+    renderModelPhotos();
+  });
+
+  var dragIndex = null;
+
+  preview.addEventListener('dragstart', function (e) {
+    var thumb = e.target.closest('.model-photo-thumb');
+    if (!thumb) return;
+    dragIndex = Number(thumb.dataset.index);
+    e.dataTransfer.effectAllowed = 'move';
+    thumb.style.opacity = '0.4';
+  });
+
+  preview.addEventListener('dragend', function () {
+    dragIndex = null;
+    renderModelPhotos();
+  });
+
+  preview.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    var over = e.target.closest('.model-photo-thumb');
+    if (!over || dragIndex === null) return;
+    var overIndex = Number(over.dataset.index);
+    if (overIndex === dragIndex) return;
+    var moved = photoItems.splice(dragIndex, 1)[0];
+    photoItems.splice(overIndex, 0, moved);
+    dragIndex = overIndex;
+    renderModelPhotos();
+  });
+
+  preview.addEventListener('click', function (e) {
+    var btn = e.target.closest('.model-photo-remove');
+    if (!btn) return;
+    photoItems.splice(Number(btn.dataset.index), 1);
+    renderModelPhotos();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initModelPhotosManager);
+
+// ─── TinyMCE: lazy-init per language (avoids 0-width editors in collapsed sections) ──
+
+var tinyMceInitedIds = {};
+
+function initTinyMceFor(textarea) {
+  if (!textarea || !textarea.id || tinyMceInitedIds[textarea.id]) return;
+  tinyMceInitedIds[textarea.id] = true;
+  tinymce.init({
+    selector: '#' + textarea.id,
+    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+    toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat'
+  });
+}
+
+function initTinyMceInOpenSections() {
+  document.querySelectorAll('.language-section.is-open .tinymce-textarea').forEach(initTinyMceFor);
+}
 
 // ─── Language collapse ────────────────────────────────────────────────────────
 
@@ -385,6 +502,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Init TinyMCE only for sections that are open (avoids 0-width editors)
+  initTinyMceInOpenSections();
+
   // Toggle on click
   document.addEventListener("click", function (e) {
     const btn = e.target.closest(".language-toggle");
@@ -395,5 +515,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const collapsed = body.classList.toggle("collapse");
     section.classList.toggle("is-open", !collapsed);
     btn.setAttribute("aria-expanded", String(!collapsed));
+    if (!collapsed) initTinyMceInOpenSections();
   });
 });

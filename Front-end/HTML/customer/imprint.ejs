@@ -8,18 +8,6 @@
     desc: "View DragLab’s legal disclosure, registration details, and contact information for Germany.",
     hero: "Legal Notice (Imprint)",
     heading: "Company Legal Information"
-  },
-  ES: {
-    title: "Aviso Legal – DragLab",
-    desc: "Consulta la divulgación legal, detalles de registro e información de contacto de DragLab en Alemania.",
-    hero: "Aviso Legal",
-    heading: "Información Legal de la Empresa"
-  },
-  DE: {
-    title: "Impressum – DragLab",
-    desc: "Rechtliche Hinweise, Handelsregistereintrag und Kontaktdaten von DragLab in Deutschland.",
-    hero: "Impressum",
-    heading: "Rechtliche Unternehmensinformationen"
   }
 }; %>
 
@@ -30,20 +18,13 @@
 <meta property="og:description" content="<%= meta[lang]?.desc || meta.EN.desc %>">
 <meta property="og:url" content="<%= baseUrl %>/<%= lang %>/imprint">
 <meta property="og:image" content="<%= baseUrl %>/assets/Imgs/logo/logo.png">
-<meta property="og:locale" content="<%= lang === 'EN' ? 'en_US' : lang === 'ES' ? 'es_ES' : 'de_DE' %>">
+<meta property="og:locale" content="<%= lang === 'EN' ? 'en_US' : 'tr_TR' %>">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<%= meta[lang]?.title || meta.EN.title %>">
 <meta name="twitter:description" content="<%= meta[lang]?.desc || meta.EN.desc %>">
 <meta name="twitter:image" content="<%= baseUrl %>/assets/Imgs/logo/logo.png">
 
-<link rel="canonical" href="<%= baseUrl %>/<%= lang %>/imprint">
-<link rel="alternate" hreflang="x-default" href="<%= baseUrl %>/EN/imprint">
-<link rel="alternate" hreflang="en" href="<%= baseUrl %>/EN/imprint">
-<link rel="alternate" hreflang="es" href="<%= baseUrl %>/ES/imprint">
-<link rel="alternate" hreflang="de" href="<%= baseUrl %>/DE/imprint">
-<link rel="alternate" hreflang="tr" href="<%= baseUrl %>/TR/imprint">
-<link rel="alternate" hreflang="fr" href="<%= baseUrl %>/FR/imprint">
 <script type="application/ld+json" nonce="<%= nonce %>">
 <%- JSON.stringify({
   "@context": "https://schema.org",

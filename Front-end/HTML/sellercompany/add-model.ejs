@@ -37,18 +37,25 @@
                                 <% } %>
 
 
-                                    <form id="modelForm" onsubmit="return validateModelForm()" action="/admin/<%= editing ? ('edit-model/' + productId + '/' + modelId) : ('add-model/' + productId) %>" method="POST" enctype="multipart/form-data">
+                                    <form id="modelForm" action="/admin/<%= editing ? ('edit-model/' + productId + '/' + modelId) : ('add-model/' + productId) %>" method="POST" enctype="multipart/form-data">
 
+                                        <!-- Model Photos: the first one becomes the model's image everywhere (product table, OG, etc.) -->
                                         <div class="input-container">
-                                            <label for="overviewThumbnail">Overview Thumbnail</label>
-                                            <input type="file" name="overviewThumbnail" accept="image/*"
-                                                value="<%= model?.overviewThumbnail || '' %>">
-                                            <% if (model?.overviewThumbnail) { %>
-                                                <img src="<%= model.overviewThumbnail %>" style="max-width: 150px;">
-                                                <input type="hidden" name="oldOverviewThumbnail"
-                                                    value="<%= model.overviewThumbnail %>">
-                                                <% } %>
+                                            <label>Model Photos <small class="text-muted">(up to 10 &middot; first photo is used as the model's image &middot; drag to reorder &middot; click &times; to remove)</small></label>
+                                            <input type="hidden" id="photoOrder" name="photoOrder" value="[]">
+                                            <div id="modelPhotosPreview" class="model-photos-preview"
+                                                data-existing="<%= JSON.stringify(model?.ModelPhotos || []) %>"
+                                                style="display:flex; flex-wrap:wrap; gap:.75rem; margin:.5rem 0;"></div>
+                                            <input type="file" id="ModelPhotosInput" name="ModelPhotos" multiple
+                                                accept="image/*">
+                                            <% const photosErr=validationErrors.find(e=> e.path === 'ModelPhotos'); %>
+                                                <% if (photosErr) { %>
+                                                    <div class="form-error">
+                                                        <%= photosErr.msg %>
+                                                    </div>
+                                                    <% } %>
                                         </div>
+
                                         <div class="input-container">
                                             <label for="modelcapacity">Model Capacity</label>
                                             <textarea name="modelcapacity"
@@ -62,9 +69,44 @@
                                                     <% } %>
                                         </div>
 
+                                        <!-- === Identification & Pricing (global, not per-language) === -->
+                                        <div class="pricing-id-section" style="display:flex; flex-wrap:wrap; gap:1rem; margin: .5rem 0 1rem;">
+                                            <div class="input-container" style="flex:1 1 200px;">
+                                                <label for="articleNumber">Article Number</label>
+                                                <input type="text" id="articleNumber" name="articleNumber"
+                                                    value="<%= model?.articleNumber || '' %>" placeholder="e.g. 246n363c345">
+                                            </div>
+                                            <div class="input-container" style="flex:1 1 200px;">
+                                                <label for="brand">Brand</label>
+                                                <input type="text" id="brand" name="brand"
+                                                    value="<%= model?.brand || '' %>" placeholder="e.g. TopElit">
+                                            </div>
+                                            <div class="input-container" style="flex:1 1 160px;">
+                                                <label for="price">Price</label>
+                                                <input type="number" step="0.01" min="0" id="price" name="price"
+                                                    value="<%= (model?.price !== null && model?.price !== undefined) ? model.price : '' %>"
+                                                    placeholder="Leave empty to hide price">
+                                            </div>
+                                            <div class="input-container" style="flex:0 1 140px;">
+                                                <label for="currency">Currency</label>
+                                                <select id="currency" name="currency">
+                                                    <% ['TL','EURO','USD'].forEach(function(cur) { %>
+                                                        <option value="<%= cur %>" <%= (model?.currency || 'TL') === cur ? 'selected' : '' %>><%= cur %></option>
+                                                    <% }); %>
+                                                </select>
+                                            </div>
+                                            <div class="input-container" style="flex:0 1 160px; align-self:center;">
+                                                <label style="display:flex; gap:.5rem; align-items:center;">
+                                                    <input type="checkbox" name="includeTax" <%= model?.includeTax ? 'checked' : '' %>>
+                                                    Include Tax
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <!-- === /Identification & Pricing === -->
 
 
-                                        <% ['EN', 'ES' , 'DE' , 'TR' , 'FR' ].forEach(lang=> { %>
+
+                                        <% ['EN', 'TR'].forEach(lang=> { %>
                                             <div class="language-section" data-collapsible data-lang="<%= lang %>">
 
                                                 <h3 class="language-header">
@@ -96,8 +138,9 @@
                                                     </div>
                                                     <div class="input-container">
                                                         <label>Description</label>
-                                                        <input type="text" name="ModelDesc_<%= lang %>"
-                                                            value="<%= model?.Language?.[lang]?.[0]?.ModelDesc || '' %>">
+                                                        <textarea id="ModelDesc_<%= lang %>" name="ModelDesc_<%= lang %>" rows="6"
+                                                            class="tinymce-textarea"
+                                                            placeholder="Shown in the Description tab on the model page"><%= model?.Language?.[lang]?.[0]?.ModelDesc || '' %></textarea>
                                                     </div>
 <!-- === SEO: Tags + Meta (per language) === -->
 <div class="input-container">
@@ -135,39 +178,6 @@
 </div>
 <!-- === /SEO === -->
 
-
-
-
-                                                    <!-- Fixed Overview Inputs -->
-                                                    <div class="overview-section">
-                                                        <h4>Overview</h4>
-                                                        <% for (let i=0; i < 4; i++) { %>
-                                                            <div class="overview-item">
-                                                                <input type="text"
-                                                                    name="overview[<%= lang %>][<%= i %>][overviewName]"
-                                                                    placeholder="Name"
-                                                                    value="<%= model?.Language?.[lang]?.[0]?.overview?.[i]?.overviewName || '' %>">
-                                                                <input type="text"
-                                                                    name="overview[<%= lang %>][<%= i %>][overviewDesc]"
-                                                                    placeholder="Description"
-                                                                    value="<%= model?.Language?.[lang]?.[0]?.overview?.[i]?.overviewDesc || '' %>">
-
-                                                                <% if (lang==='EN' ) { %>
-                                                                    <% const imgPath = model?.Language?.[lang]?.[0]?.overview?.[i]?.overviewImage; %>
-                                                                        <% if (imgPath) { %>
-                                                                            <img src="<%= imgPath %>"
-                                                                                style="max-width: 100px;">
-                                                                            <input type="hidden"
-                                                                                name="oldOverviewImages_<%= i %>"
-                                                                                value="<%= imgPath %>">
-                                                                            <% } %>
-                                                                                <input type="file"
-                                                                                    name="overviewImages_EN[<%= i %>]"
-                                                                                    accept="image/*">
-                                                                                <% } %>
-                                                            </div>
-                                                            <% } %>
-                                                    </div>
 
 
 
@@ -213,68 +223,6 @@
                                                     <% } %>
 
                                                         <% }); %>
-
-                                                        <!-- Industry Selection -->
-                                                        <div class="input-container industry-checkbox-section">
-                                                            <h3>Industries <small style="font-weight:normal; color:#666;">(select up to 4)</small></h3>
-                                                            <% if (allIndustries && allIndustries.length) { %>
-                                                                <div class="industry-checkboxes" style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:.5rem;">
-                                                                    <% allIndustries.forEach(function(ind) { %>
-                                                                        <% const isChecked = model?.industrySlugs?.includes(ind.slug); %>
-                                                                        <label class="industry-checkbox-label" style="display:flex; align-items:center; gap:.5rem; cursor:pointer; border:1px solid #ddd; border-radius:8px; padding:.5rem .75rem; background: isChecked ? '#f0f4ff' : '#fff';">
-                                                                            <input type="checkbox"
-                                                                                name="industrySlugs"
-                                                                                value="<%= ind.slug %>"
-                                                                                <%= isChecked ? 'checked' : '' %>
-                                                                                class="industry-slug-checkbox">
-                                                                            <% if (ind.sharedImages?.introImage) { %>
-                                                                                <img src="<%= ind.sharedImages.introImage %>" alt="<%= ind.Language?.EN?.[0]?.slideTitle || ind.slug %>" style="width:50px; height:35px; object-fit:cover; border-radius:4px;">
-                                                                            <% } %>
-                                                                            <span><%= ind.Language?.EN?.[0]?.slideTitle || ind.slug %></span>
-                                                                        </label>
-                                                                    <% }); %>
-                                                                </div>
-                                                                <small class="text-muted" style="display:block; margin-top:.5rem;">Industries are displayed on the model page using their published images and titles.</small>
-                                                            <% } else { %>
-                                                                <p style="color:#888;">No published industries found. Please add industries first.</p>
-                                                            <% } %>
-                                                        </div>
-
-                                                            <!-- Model Thumbnail -->
-                                                            <div class="input-container">
-                                                                <label>Model Thumbnail</label>
-                                                                <input type="file" name="ModelThumbnail"
-                                                                    accept="image/*"
-                                                                    class="<%= validationErrors.find(e => e.path === 'ModelThumbnail') ? 'is-invalid' : '' %>">
-                                                                <% const thumbErr=validationErrors.find(e=> e.path ===
-                                                                    'ModelThumbnail'); %>
-                                                                    <% if (thumbErr) { %>
-                                                                        <div class="form-error">
-                                                                            <%= thumbErr.msg %>
-                                                                        </div>
-                                                                        <% } %>
-                                                                            <% if (model?.ModelThumbnail) { %>
-                                                                                <img src="<%= model.ModelThumbnail %>"
-                                                                                    style="max-width: 100px;">
-                                                                                <input type="hidden"
-                                                                                    name="oldModelThumbnail"
-                                                                                    value="<%= model.ModelThumbnail %>">
-                                                                                <% } %>
-                                                            </div>
-
-
-                                                            <!-- Model Photos -->
-                                                            <div class="input-container">
-                                                                <label>Model Photos</label>
-                                                                <input type="file" name="ModelPhotos" multiple
-                                                                    accept="image/*">
-                                                                <% if (model?.ModelPhotos?.length) { %>
-                                                                    <% model.ModelPhotos.forEach(photo=> { %>
-                                                                        <img src="<%= photo %>"
-                                                                            style="max-width: 100px;">
-                                                                        <% }) %>
-                                                                            <% } %>
-                                                            </div>
 
                                                             <div class="btn-form-container">
                                                                 <a href="/admin/Myproduct" class="btnBack">Cancel</a>

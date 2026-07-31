@@ -74,7 +74,7 @@
             <td class="quote-cell">"<%= t.quote %>"</td>
             <td>
               <div class="lang-statuses">
-                <% ['en','es','de','tr','fr'].forEach(function(l) {
+                <% ['en','tr'].forEach(function(l) {
                      const st = t.translations?.[l]?.status || 'none';
                 %>
                 <span class="status-badge <%= st === 'published' ? 'status-pub' : st === 'draft' ? 'status-dft' : 'status-none' %>">

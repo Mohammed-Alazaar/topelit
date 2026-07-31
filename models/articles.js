@@ -22,10 +22,7 @@ const ArticleSchema = new Schema({
   },
   translations: {
     en: { type: translationSchema, default: () => ({}) },
-    es: { type: translationSchema, default: () => ({}) },
-    de: { type: translationSchema, default: () => ({}) },
-    tr: { type: translationSchema, default: () => ({}) },
-    fr: { type: translationSchema, default: () => ({}) }
+    tr: { type: translationSchema, default: () => ({}) }
   }
 }, { timestamps: true });
 

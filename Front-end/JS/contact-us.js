@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
+﻿document.addEventListener('DOMContentLoaded', function () {
   const form = document.getElementById('contactus-form');
   if (!form) return;
 
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 10000);
 
     grecaptcha.enterprise.ready(function () {
-      grecaptcha.enterprise.execute('6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU', { action: 'submit' })
+      grecaptcha.enterprise.execute('6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk', { action: 'submit' })
         .then(function (token) {
           clearTimeout(fallback);
           form.querySelector('input[name="g-recaptcha-response"]').value = token;

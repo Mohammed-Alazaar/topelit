@@ -31,9 +31,9 @@ const bodyParser = require('body-parser');
 const { validationResult } = require('express-validator');
 const fs = require('fs');
 
-const languages = ['EN', 'ES', 'DE', 'TR', 'FR'];
+const languages = ['EN', 'TR'];
 
-const allanguages = ['EN', 'ES', 'DE', 'TR', 'FR'];
+const allanguages = ['EN', 'TR'];
 
 
 
@@ -53,61 +53,13 @@ exports.getAddProduct = (req, res, next) => {
           ProductName: '',
           ProductNameDesc: '',
           ProductDesc: '',
-          WhyProductDesc: '',
-          features: [
-            { FeatureImage: '', FeatureName: '', FeatureDesc: '' },
-            { FeatureImage: '', FeatureName: '', FeatureDesc: '' },
-            { FeatureImage: '', FeatureName: '', FeatureDesc: '' },
-            { FeatureImage: '', FeatureName: '', FeatureDesc: '' }
-          ]
-        }],
-        ES: [{
-          ProductName: '',
-          ProductNameDesc: '',
-          ProductDesc: '',
-          WhyProductDesc: '',
-          features: [
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' }
-          ]
-        }],
-        DE: [{
-          ProductName: '',
-          ProductNameDesc: '',
-          ProductDesc: '',
-          WhyProductDesc: '',
-          features: [
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' }
-          ]
+          WhyProductDesc: ''
         }],
         TR: [{
           ProductName: '',
           ProductNameDesc: '',
           ProductDesc: '',
-          WhyProductDesc: '',
-          features: [
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' }
-          ]
-        }],
-        FR: [{
-          ProductName: '',
-          ProductNameDesc: '',
-          ProductDesc: '',
-          WhyProductDesc: '',
-          features: [
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' },
-            { FeatureName: '', FeatureDesc: '' }
-          ]
+          WhyProductDesc: ''
         }],
       }
     },
@@ -178,8 +130,8 @@ const normalizeTags = (raw) => {
       // Effective publish (non-admins cannot publish)
       const publishLang = isAdmin ? requestedPublish[lang] : false;
 
-      // Validate EN always; other languages only if effectively published
-      const validateThisLanguage = (lang === 'EN') || publishLang;
+      // Validate TR always; other languages only if effectively published
+      const validateThisLanguage = (lang === 'TR') || publishLang;
 
       const productName = (req.body[`ProductName_${lang}`] || '').trim();
       const productNameDesc = (req.body[`ProductNameDesc_${lang}`] || '').trim();
@@ -203,63 +155,11 @@ const normalizeTags = (raw) => {
         if (!whyProductDesc) validationErrors.push({ path: `WhyProductDesc_${lang}`, msg: `Why Product Description (${lang}) is required.` });
       }
 
-      // Features (4 slots)
-      const names = req.body[`FeatureName_${lang}`] || [];
-      const descs = req.body[`FeatureDesc_${lang}`] || [];
-      const oldImages = req.body[`OldFeatureImage_${lang}`] || [];
-      const features = [];
-
-      const requireFeatureImage = (lang === 'EN') && !isDraft; // images required only for EN when publishing
-
-      for (let i = 0; i < 4; i++) {
-        const featureName = names[i]?.trim() || '';
-        const featureDesc = descs[i]?.trim() || '';
-
-        // pick image
-        let imagePath = '';
-        const file = req.files?.[`FeatureImage_${lang}[${i}]`]?.[0];
-
-        if (file) {
-          imagePath = file.cloudinaryUrl;
-        } else if (lang !== 'EN') {
-          // Non-EN: never required, but we can inherit EN or prior image if present
-          const enFile = req.files?.[`FeatureImage_EN[${i}]`]?.[0];
-          if (enFile) imagePath = enFile.cloudinaryUrl;
-          else if (Array.isArray(oldImages)) imagePath = oldImages[i] || '';
-          else imagePath = oldImages || '';
-        } else {
-          // EN: keep prior if any (usually empty for add)
-          imagePath = Array.isArray(oldImages) ? (oldImages[i] || '') : (oldImages || '');
-        }
-
-        if (!isDraft && validateThisLanguage) {
-          if (!featureName) {
-            validationErrors.push({
-              path: `FeatureName_${lang}_${i}`,
-              msg: `Feature Name ${i + 1} (${lang}) is required.`
-            });
-          }
-          if (requireFeatureImage && !imagePath) {
-            validationErrors.push({
-              path: `FeatureImage_${lang}_${i}`,
-              msg: `Feature Image ${i + 1} (${lang}) is required.`
-            });
-          }
-        }
-
-        features.push({
-          FeatureName: featureName,
-          FeatureDesc: featureDesc,
-          FeatureImage: imagePath
-        });
-      }
-
       languageData[lang] = [{
         ProductName: productName,
         ProductNameDesc: productNameDesc,
         ProductDesc: productDesc,
         WhyProductDesc: whyProductDesc,
-        features,
         publish: publishLang
       }];
     }
@@ -320,6 +220,7 @@ exports.getMyproduct = async (req, res, next) => {
     const totalItems = await Product.countDocuments();
     const totalPages = Math.ceil(totalItems / PAGE_SIZE);
     const products = await Product.find()
+      .sort({ createdAt: 1 }) // oldest added first
       .skip((page - 1) * PAGE_SIZE)
       .limit(PAGE_SIZE);
     res.render('sellercompany/my-products', {
@@ -353,8 +254,8 @@ exports.getEditProduct = async (req, res, next) => {
     if (!product) return res.redirect('/');
 
     // ✅ NEW: ensure tags/meta objects exist so EJS value bindings don't crash
-    const ensureLangObj = (obj) => obj || { EN: [], ES: [], DE: [], TR: [], FR: [] };
-    const ensureMetaObj = (obj) => obj || { EN: {}, ES: {}, DE: {}, TR: {}, FR: {} };
+    const ensureLangObj = (obj) => obj || { EN: [], TR: [] };
+    const ensureMetaObj = (obj) => obj || { EN: {}, TR: {} };
 
     product.tags = ensureLangObj(product.tags);
     product.meta = ensureMetaObj(product.meta);
@@ -447,9 +348,9 @@ exports.postEditProduct = async (req, res, next) => {
       const effectivePublish = !!effectivePublishMap[lang];
 
       // Validate this language only when something is being published:
-      // - EN always when publishing (even if EN isn't toggled)
+      // - TR always when publishing (even if TR isn't toggled)
       // - Any other lang only if its publish is toggled
-      const validateThisLanguage = anyLangPublished && (lang === 'EN' || effectivePublish);
+      const validateThisLanguage = anyLangPublished && (lang === 'TR' || effectivePublish);
 
       const productName = (req.body[`ProductName_${lang}`] || '').trim();
       const productNameDesc = (req.body[`ProductNameDesc_${lang}`] || '').trim();
@@ -477,60 +378,12 @@ exports.postEditProduct = async (req, res, next) => {
         if (!whyProductDesc) validationErrors.push({ path: `WhyProductDesc_${lang}`, msg: `Why Product Description (${lang}) is required.` });
       }
 
-      // Features (4)
-      const names = req.body[`FeatureName_${lang}`] || [];
-      const descs = req.body[`FeatureDesc_${lang}`] || [];
-      const oldImages = req.body[`OldFeatureImage_${lang}`] || [];
-      const features = [];
-
-      // Only EN feature images are required, and only when publishing
-      const requireFeatureImage = anyLangPublished && (lang === 'EN');
-
-      for (let i = 0; i < 4; i++) {
-        const featureName = names[i]?.trim() || '';
-        const featureDesc = descs[i]?.trim() || '';
-
-        let imagePath = '';
-        const file = req.files?.[`FeatureImage_${lang}[${i}]`]?.[0];
-
-        if (file) {
-          imagePath = file.cloudinaryUrl;
-        } else if (lang !== 'EN') {
-          // Non-EN: never required; try to inherit EN or keep previous if present
-          const enFile = req.files?.[`FeatureImage_EN[${i}]`]?.[0];
-          if (enFile) imagePath = enFile.cloudinaryUrl;
-          else if (Array.isArray(oldImages)) imagePath = oldImages[i] || '';
-          else imagePath = oldImages || '';
-        } else {
-          // EN: keep old if exists
-          imagePath = Array.isArray(oldImages) ? (oldImages[i] || '') : (oldImages || '');
-        }
-
-        if (validateThisLanguage) {
-          if (!featureName) {
-            validationErrors.push({
-              path: `FeatureName_${lang}_${i}`,
-              msg: `Feature Name ${i + 1} (${lang}) is required.`
-            });
-          }
-          if (requireFeatureImage && !imagePath) {
-            validationErrors.push({
-              path: `FeatureImage_${lang}_${i}`,
-              msg: `Feature Image ${i + 1} (${lang}) is required.`
-            });
-          }
-        }
-
-        features.push({ FeatureName: featureName, FeatureDesc: featureDesc, FeatureImage: imagePath });
-      }
-
       languageData[lang] = [{
         ProductName: productName,
         ProductNameDesc: productNameDesc,
         ProductDesc: productDesc,
         WhyProductDesc: whyProductDesc,
-        features,
-        publish: effectivePublish  // enforce server-side
+        publish: effectivePublish
       }];
     }
 
@@ -672,10 +525,7 @@ function buildDesiredName(inputName, extFallback, originalExt) {
 
 exports.getAddModel = (req, res, next) => {
   const productId = req.params.productId;
-  Promise.all([
-    Product.findById(productId),
-    IndustryPage.find({ isDraft: false }).lean()
-  ]).then(([product, allIndustries]) => {
+  Product.findById(productId).then((product) => {
     if (!product) return res.redirect('/admin/Myproduct');
     res.render('sellercompany/add-model', {
       pageTitle: 'Add Model',
@@ -687,18 +537,19 @@ exports.getAddModel = (req, res, next) => {
       validationErrors: [],
       hasError: false,
       isAuthenticated: req.session.isLoggedIn,
-      errorMessage: null,
-      allIndustries
+      errorMessage: null
     });
   }).catch(err => next(err));
 };
 
 exports.getEditModel = (req, res, next) => {
   const { productId, modelId } = req.params;
-  Promise.all([
-    Product.findById(productId),
-    IndustryPage.find({ isDraft: false }).lean()
-  ]).then(([product, allIndustries]) => {
+  // Loading the edit form fresh from the DB — any draft stashed from a previous
+  // abandoned/failed attempt is now stale and must not resurface on the next submit.
+  if (req.session?.editModelDraft?.[modelId]) {
+    delete req.session.editModelDraft[modelId];
+  }
+  Product.findById(productId).then((product) => {
     if (!product) return res.redirect('/admin/Myproduct');
     const model = product.Models.id(modelId);
     if (!model) return res.redirect('/admin/Myproduct');
@@ -713,8 +564,7 @@ exports.getEditModel = (req, res, next) => {
       validationErrors: [],
       hasError: false,
       isAuthenticated: req.session.isLoggedIn,
-      errorMessage: null,
-      allIndustries
+      errorMessage: null
     });
   }).catch(err => next(err));
 };
@@ -810,6 +660,44 @@ const toIndexedArray = (val) => {
 
 const clean = (s) => (typeof s === 'string' ? s.trim() : '');
 
+// Resolves the admin's final, ordered Model Photos list from the `photoOrder`
+// token array (built client-side in add-model.js) plus the freshly uploaded files.
+// Tokens are either "existing:<url>" or "new" (consumed in upload order).
+async function resolveModelPhotos(req, modelSlug, fallbackPhotos) {
+  let photoOrder = [];
+  try {
+    photoOrder = JSON.parse(req.body.photoOrder || '[]');
+  } catch (_) {
+    photoOrder = [];
+  }
+
+  const files = req.files?.ModelPhotos || [];
+  const uploadedUrls = [];
+  for (let i = 0; i < files.length; i++) {
+    const up = await uploadToCloudinary(files[i], {
+      folder: 'draglab/models/photos',
+      desiredFileName: `${modelSlug}-photo-${i + 1}`,
+      treatAsDownload: false,
+    });
+    uploadedUrls.push(up?.url || '');
+  }
+
+  if (!Array.isArray(photoOrder) || photoOrder.length === 0) {
+    // No JS / no order info: keep prior photos and append any new uploads.
+    return (fallbackPhotos || []).concat(uploadedUrls.filter(Boolean)).slice(0, 10);
+  }
+
+  let uploadedIdx = 0;
+  return photoOrder
+    .map((token) => {
+      if (token === 'new') return uploadedUrls[uploadedIdx++] || '';
+      if (typeof token === 'string' && token.startsWith('existing:')) return token.slice('existing:'.length);
+      return '';
+    })
+    .filter(Boolean)
+    .slice(0, 10);
+}
+
 const canonicalizeLangKey = (k) => {
   const up = String(k || '').toUpperCase();
   const m = up.match(/\b[A-Z]{2}\b/);
@@ -902,56 +790,29 @@ const collectSeoFromBody = (langs, body) => {
 
 exports.postAddModel = async (req, res) => {
   const productId = req.params.productId;
-  const languages = allanguages; // ['EN','ES','DE',...]
+  const languages = allanguages; // ['EN','TR']
   const languageData = {};
   const validationErrors = [];
-
-  // Read selected industry slugs (max 3)
-  const rawIndustrySlugs = req.body.industrySlugs;
-  const industrySlugs = (Array.isArray(rawIndustrySlugs)
-    ? rawIndustrySlugs
-    : rawIndustrySlugs ? [rawIndustrySlugs] : []
-  ).slice(0, 4);
-
-  const allIndustries = await IndustryPage.find({ isDraft: false }).lean();
 
   const requestedPublish = Object.fromEntries(
     languages.map(l => [l, req.body[`publish_${l}`] === 'on'])
   );
   const shouldValidate = Object.values(requestedPublish).some(Boolean);
-  const mustValidateLang = (lang) => shouldValidate && (lang === 'EN' || requestedPublish[lang]);
+  const mustValidateLang = (lang) => shouldValidate && (lang === 'TR' || requestedPublish[lang]);
 
     const { tags: modelTags, meta: modelMeta } = collectSeoFromBody(languages, req.body);
 
-    
+    // ✅ NEW: identification & pricing (global, not per-language)
+    const articleNumber = clean(req.body.articleNumber);
+    const brand = clean(req.body.brand);
+    const price = req.body.price !== undefined && req.body.price !== '' ? Number(req.body.price) : null;
+    const currency = ['TL', 'EURO', 'USD'].includes(req.body.currency) ? req.body.currency : 'TL';
+    const includeTax = req.body.includeTax === 'on';
+
   try {
     // Slug + top-level uploads
     // Slug first
     const modelSlug = slugify(req.body['ModelName_EN'] || 'model', { lower: true, strict: true });
-
-    // Model Thumbnail
-    const ModelThumbnail = req.files?.ModelThumbnail?.[0]
-      ? (await uploadToCloudinary(req.files.ModelThumbnail[0], {
-        folder: 'draglab/models/thumbnails',
-        desiredFileName: `${modelSlug}-thumbnail`,
-        treatAsDownload: false,
-      }))?.url || ''
-      : (req.body.oldModelThumbnail || '');
-
-    // Overview Thumbnail
-    const overviewThumbnail = req.files?.overviewThumbnail?.[0]
-      ? (await uploadToCloudinary(req.files.overviewThumbnail[0], {
-        folder: 'draglab/models/overview',
-        desiredFileName: `${modelSlug}-overview-thumb`,
-        treatAsDownload: false,
-      }))?.url || ''
-      : (req.body.oldOverviewThumbnail || '');
-
-
-    if (shouldValidate) {
-      if (!ModelThumbnail) validationErrors.push({ path: 'ModelThumbnail', msg: 'Model Thumbnail is required when publishing.' });
-      if (!overviewThumbnail) validationErrors.push({ path: 'overviewThumbnail', msg: 'Overview Thumbnail is required when publishing.' });
-    }
 
     // Normalize TS keys and group by lang variants
     const groupedTechSpecs = groupSpecsByLangVariants(req.body.technicalSpecifications || {});
@@ -971,39 +832,17 @@ exports.postAddModel = async (req, res) => {
         if (!ModelDesc) validationErrors.push({ path: `ModelDesc_${lang}`, msg: `Model Description (${lang}) is required.` });
       }
 
-      // Overview (4)
-      const overview = [];
-      for (let i = 0; i < 4; i++) {
-        const overviewName = clean(req.body.overview?.[lang]?.[i]?.overviewName);
-        const overviewDesc = clean(req.body.overview?.[lang]?.[i]?.overviewDesc);
-
-        const overviewImageFile = req.files?.[`overviewImages_${lang}[${i}]`] && req.files[`overviewImages_${lang}[${i}]`][0];
-        const oldOverviewImg = req.body[`oldOverviewImages_${i}`] || ''; // EJS emits this for EN only
-
-        const overviewImage = overviewImageFile
-          ? (await uploadToCloudinary(overviewImageFile, {
-            folder: `draglab/models/overview/${lang}`,
-            desiredFileName: `${modelSlug}-overview-${i + 1}`,
-            treatAsDownload: false,
-          }))?.url || ''
-          : (lang === 'EN' ? oldOverviewImg : '');
-
-        // ...validation as you already have for EN...
-        overview.push({ overviewName, overviewDesc, overviewImage });
-      }
-
-
       // Technical Specifications (merge by index across variants)
       const technicalSpecifications = buildFinalSpecsForLang(groupedTechSpecs, lang);
 
-      if (validateThis && lang === 'EN') {
+      if (validateThis && lang === 'TR') {
         const hasValidSection = technicalSpecifications.some(
           sec => sec.sectionTitle && toIndexedArray(sec.rows).some(r => r.title && r.value)
         );
         if (!hasValidSection) {
           validationErrors.push({
             path: `technicalSpecifications_${lang}`,
-            msg: 'At least one Technical Specifications section with one row is required (EN).'
+            msg: 'At least one Technical Specifications section with one row is required (TR).'
           });
         }
       }
@@ -1064,27 +903,20 @@ if (req.files?.[`downloadFiles_${lang}`]) {
         ModelName,
         ModelNameDesc,
         ModelDesc,
-        overview,
         technicalSpecifications,
         downloads,
         publish: shouldValidate && !!requestedPublish[lang],
       }];
     }
-    // Gallery photos: upload if new ones present, else reuse from session draft
-    let ModelPhotos = [];
-    if (req.files?.ModelPhotos) {
-      ModelPhotos = await Promise.all(
-        req.files.ModelPhotos.map(async (f, idx) => {
-          const up = await uploadToCloudinary(f, {
-            folder: 'draglab/models/photos',
-            desiredFileName: `${modelSlug}-photo-${idx + 1}`,
-            treatAsDownload: false,
-          });
-          return up?.url || '';
-        })
-      );
-    } else if (req.session?.addModelDraft?.[productId]?.ModelPhotos) {
-      ModelPhotos = req.session.addModelDraft[productId].ModelPhotos;
+    // Gallery photos: ordered per the admin's drag-reorder (existing + newly uploaded), capped at 10
+    const ModelPhotos = await resolveModelPhotos(
+      req,
+      modelSlug,
+      req.session?.addModelDraft?.[productId]?.ModelPhotos || []
+    );
+
+    if (shouldValidate && ModelPhotos.length === 0) {
+      validationErrors.push({ path: 'ModelPhotos', msg: 'At least one model photo is required when publishing.' });
     }
 
     // Debug (optional)
@@ -1107,17 +939,18 @@ if (req.files?.[`downloadFiles_${lang}`]) {
         isDraft: !shouldValidate,
         productId,
         languages,
-        allIndustries,
         model: {
           slug: modelSlug,
-          ModelThumbnail,
           ModelPhotos,
-          overviewThumbnail,
           modelcapacity: req.body.modelcapacity || '',
           Language: languageData,
           tags: modelTags,
           meta: modelMeta,
-          industrySlugs
+          articleNumber,
+          brand,
+          price,
+          currency,
+          includeTax
         }
       });
     }
@@ -1128,15 +961,17 @@ if (req.files?.[`downloadFiles_${lang}`]) {
 
     const newModel = product.Models.create({
       slug: modelSlug,
-      ModelThumbnail,
       ModelPhotos,
-      overviewThumbnail,
       modelcapacity: req.body.modelcapacity || '',
       Language: languageData,
       isPublished: shouldValidate,
       tags: modelTags,
       meta: modelMeta,
-      industrySlugs
+      articleNumber,
+      brand,
+      price,
+      currency,
+      includeTax
     });
 
     product.Models.push(newModel);
@@ -1161,9 +996,7 @@ if (req.files?.[`downloadFiles_${lang}`]) {
         languages,
         model: {
           slug: slugify(req.body['ModelName_EN'] || 'model', { lower: true, strict: true }),
-          ModelThumbnail: '',
           ModelPhotos: [],
-          overviewThumbnail: '',
           modelcapacity: req.body.modelcapacity || '',
           Language: languageData,
           tags: modelTags,
@@ -1185,23 +1018,21 @@ exports.postEditModel = async (req, res) => {
   const languages = allanguages;
   const validationErrors = [];
 
-  // Read selected industry slugs (max 3)
-  const rawIndustrySlugs = req.body.industrySlugs;
-  const industrySlugs = (Array.isArray(rawIndustrySlugs)
-    ? rawIndustrySlugs
-    : rawIndustrySlugs ? [rawIndustrySlugs] : []
-  ).slice(0, 4);
-
-  const allIndustries = await IndustryPage.find({ isDraft: false }).lean();
-
   // publish intent: if any lang checked => publishing => validate; else draft
   const requestedPublish = Object.fromEntries(
     languages.map(l => [l, req.body[`publish_${l}`] === 'on'])
   );
   const shouldValidate = Object.values(requestedPublish).some(Boolean);
-  const mustValidateLang = (lang) => shouldValidate && (lang === 'EN' || requestedPublish[lang]);
+  const mustValidateLang = (lang) => shouldValidate && (lang === 'TR' || requestedPublish[lang]);
 
   const { tags: modelTags, meta: modelMeta } = collectSeoFromBody(languages, req.body);
+
+  // ✅ NEW: identification & pricing (global, not per-language)
+  const articleNumber = clean(req.body.articleNumber);
+  const brand = clean(req.body.brand);
+  const price = req.body.price !== undefined && req.body.price !== '' ? Number(req.body.price) : null;
+  const currency = ['TL', 'EURO', 'USD'].includes(req.body.currency) ? req.body.currency : 'TL';
+  const includeTax = req.body.includeTax === 'on';
 
   try {
     const product = await Product.findById(productId);
@@ -1213,56 +1044,18 @@ exports.postEditModel = async (req, res) => {
     // ---------- TOP-LEVEL ----------
     const modelSlug = model.slug || slugify(req.body['ModelName_EN'] || 'model', { lower: true, strict: true });
 
-    // ModelThumbnail (new -> session -> prev)
-    let ModelThumbnail;
-    if (req.files?.ModelThumbnail?.[0]) {
-      ModelThumbnail = (await uploadToCloudinary(req.files.ModelThumbnail[0], {
-        folder: 'draglab/models/thumbnails',
-        desiredFileName: `${modelSlug}-thumbnail`,
-        treatAsDownload: false,
-      }))?.url || '';
-    } else if (req.session?.editModelDraft?.[modelId]?.ModelThumbnail) {
-      ModelThumbnail = req.session.editModelDraft[modelId].ModelThumbnail;
-    } else {
-      ModelThumbnail = model.ModelThumbnail || '';
-    }
+    // Gallery photos: ordered per the admin's drag-reorder (existing + newly uploaded), capped at 10.
+    // Always resolve from THIS request's photoOrder/files — the session draft (if any, from an
+    // earlier failed validation attempt) is only a fallback for when photoOrder itself is missing,
+    // never a substitute for what the admin just submitted.
+    const ModelPhotos = await resolveModelPhotos(
+      req,
+      modelSlug,
+      req.session?.editModelDraft?.[modelId]?.ModelPhotos || model.ModelPhotos || []
+    );
 
-    // Overview Thumbnail (new -> session -> prev)
-    let overviewThumbnail;
-    if (req.files?.overviewThumbnail?.[0]) {
-      overviewThumbnail = (await uploadToCloudinary(req.files.overviewThumbnail[0], {
-        folder: 'draglab/models/overview',
-        desiredFileName: `${modelSlug}-overview-thumb`,
-        treatAsDownload: false,
-      }))?.url || '';
-    } else if (req.session?.editModelDraft?.[modelId]?.overviewThumbnail) {
-      overviewThumbnail = req.session.editModelDraft[modelId].overviewThumbnail;
-    } else {
-      overviewThumbnail = model.overviewThumbnail || '';
-    }
-
-    // Gallery photos (new -> session -> prev)
-    let ModelPhotos = [];
-    if (req.files?.ModelPhotos) {
-      ModelPhotos = await Promise.all(
-        req.files.ModelPhotos.map(async (f, idx) => {
-          const up = await uploadToCloudinary(f, {
-            folder: 'draglab/models/photos',
-            desiredFileName: `${modelSlug}-photo-${idx + 1}`,
-            treatAsDownload: false,
-          });
-          return up?.url || '';
-        })
-      );
-    } else if (req.session?.editModelDraft?.[modelId]?.ModelPhotos) {
-      ModelPhotos = req.session.editModelDraft[modelId].ModelPhotos;
-    } else {
-      ModelPhotos = model.ModelPhotos || [];
-    }
-
-    if (shouldValidate) {
-      if (!ModelThumbnail)    validationErrors.push({ path: 'ModelThumbnail',    msg: 'Model Thumbnail is required when publishing.' });
-      if (!overviewThumbnail) validationErrors.push({ path: 'overviewThumbnail', msg: 'Overview Thumbnail is required when publishing.' });
+    if (shouldValidate && ModelPhotos.length === 0) {
+      validationErrors.push({ path: 'ModelPhotos', msg: 'At least one model photo is required when publishing.' });
     }
 
     // ---------- TECH SPECS (merge weird lang keys, e.g. "EN ▸") ----------
@@ -1288,30 +1081,6 @@ exports.postEditModel = async (req, res) => {
         if (!ModelDesc)     validationErrors.push({ path: `ModelDesc_${lang}`,     msg: `Model Description (${lang}) is required.` });
       }
 
-      // ---- Overview (4)
-      const overview = [];
-      for (let i = 0; i < 4; i++) {
-        const overviewName = clean(req.body.overview?.[lang]?.[i]?.overviewName) || prev.overview?.[i]?.overviewName || '';
-        const overviewDesc = clean(req.body.overview?.[lang]?.[i]?.overviewDesc) || prev.overview?.[i]?.overviewDesc || '';
-
-        const newOverviewFile = req.files?.[`overviewImages_${lang}[${i}]`]?.[0];
-        const overviewImage = newOverviewFile
-          ? (await uploadToCloudinary(newOverviewFile, {
-              folder: `draglab/models/overview/${lang}`,
-              desiredFileName: `${modelSlug}-overview-${i + 1}`,
-              treatAsDownload: false,
-            }))?.url || ''
-          : (prev.overview?.[i]?.overviewImage || '');
-
-        if (validateThis && lang === 'EN') {
-          if (!overviewName) validationErrors.push({ path: `overview_${lang}_${i}_name`, msg: `Overview ${i + 1} name (${lang}) is required.` });
-          if (!overviewDesc) validationErrors.push({ path: `overview_${lang}_${i}_desc`, msg: `Overview ${i + 1} description (${lang}) is required.` });
-          if (!overviewImage) validationErrors.push({ path: `overview_${lang}_${i}_image`, msg: `Overview ${i + 1} image (EN) is required.` });
-        }
-
-        overview.push({ overviewName, overviewDesc, overviewImage });
-      }
-
       // ---- Technical Specifications (merged by index across variants)
       let technicalSpecifications = [];
       const built = buildFinalSpecsForLang(groupedTechSpecs, lang);
@@ -1321,14 +1090,14 @@ exports.postEditModel = async (req, res) => {
         technicalSpecifications = prev.technicalSpecifications;
       }
 
-      if (validateThis && lang === 'EN') {
+      if (validateThis && lang === 'TR') {
         const hasValidSection = (technicalSpecifications || []).some(
           sec => sec.sectionTitle && toIndexedArray(sec.rows).some(r => r.title && r.value)
         );
         if (!hasValidSection) {
           validationErrors.push({
             path: `technicalSpecifications_${lang}`,
-            msg: 'At least one Technical Specifications section with one row is required (EN).'
+            msg: 'At least one Technical Specifications section with one row is required (TR).'
           });
         }
       }
@@ -1383,7 +1152,6 @@ exports.postEditModel = async (req, res) => {
         ModelName,
         ModelNameDesc,
         ModelDesc,
-        overview,
         technicalSpecifications,
         downloads,
         publish
@@ -1393,11 +1161,7 @@ exports.postEditModel = async (req, res) => {
     // ---------- If validation fails, re-render (and stash images/photos in session) ----------
     if (validationErrors.length > 0) {
       req.session.editModelDraft = req.session.editModelDraft || {};
-      req.session.editModelDraft[modelId] = {
-        ModelThumbnail,
-        overviewThumbnail,
-        ModelPhotos
-      };
+      req.session.editModelDraft[modelId] = { ModelPhotos };
 
       return res.status(422).render('sellercompany/add-model', {
         pageTitle: 'Edit Model',
@@ -1411,32 +1175,35 @@ exports.postEditModel = async (req, res) => {
         productId,
         modelId,
         languages,
-        allIndustries,
         model: {
           _id: modelId,
           slug: modelSlug,
-          ModelThumbnail,
-          overviewThumbnail,
           ModelPhotos,
           modelcapacity: req.body.modelcapacity || model.modelcapacity || '',
           Language: languageData,
           tags: modelTags,
           meta: modelMeta,
-          industrySlugs
+          articleNumber,
+          brand,
+          price,
+          currency,
+          includeTax
         }
       });
     }
 
     // ---------- Persist ----------
-    model.ModelThumbnail = ModelThumbnail;
-    model.overviewThumbnail = overviewThumbnail;
     model.ModelPhotos = ModelPhotos;
     model.modelcapacity = req.body.modelcapacity || model.modelcapacity;
     model.Language = languageData;
     model.isPublished = anyLangPublished;
     model.tags = modelTags;
     model.meta = modelMeta;
-    model.industrySlugs = industrySlugs.length > 0 ? industrySlugs : (model.industrySlugs || []);
+    model.articleNumber = articleNumber;
+    model.brand = brand;
+    model.price = price;
+    model.currency = currency;
+    model.includeTax = includeTax;
     await product.save();
 
     // clear session stash on success
@@ -1457,7 +1224,7 @@ exports.postEditModel = async (req, res) => {
 
 
 
-const SLIDE_LANGS = ['en', 'es', 'de', 'tr', 'fr'];
+const SLIDE_LANGS = ['en', 'tr'];
 
 exports.getAllSlides = async (req, res) => {
   try {
@@ -1595,7 +1362,7 @@ async function generateUniqueSlug(title, articleId, lang) {
   return slug;
 }
 
-const ARTICLE_LANGS = ['en', 'es', 'de', 'tr', 'fr'];
+const ARTICLE_LANGS = ['en', 'tr'];
 
 exports.getAllArticles = async (req, res, next) => {
   try {
@@ -1870,7 +1637,7 @@ exports.getDashboard = async (req, res, next) => {
       isAuthenticated: req.session.isLoggedIn,
       faqSchema: {
         EN: {
-          url: "https://www.drag-lab.de/EN"
+          url: "https://topelit.com/EN"
         }
       }
     });
@@ -2591,8 +2358,8 @@ exports.exportContactUsToPDF = async (req, res) => {
 
     /* ── Header ── */
     doc.rect(0, 0, doc.page.width, 55).fill(PRIMARY);
-    doc.fillColor('#ffffff').font('Bold').fontSize(18).text('DragLab Technologies', 50, 16);
-    doc.fillColor('rgba(255,255,255,0.6)').font('Regular').fontSize(9).text('www.drag-lab.de', 50, 38);
+    doc.fillColor('#ffffff').font('Bold').fontSize(18).text('TopElit Technologies', 50, 16);
+    doc.fillColor('rgba(255,255,255,0.6)').font('Regular').fontSize(9).text('topelit.com', 50, 38);
     doc.fillColor('#ffffff').font('Bold').fontSize(12).text('CONTACT MESSAGE', 50, 20, { align: 'right' });
     doc.fillColor('rgba(255,255,255,0.6)').font('Regular').fontSize(8)
        .text(`ID: ${contact._id}`, 50, 38, { align: 'right' });
@@ -2660,7 +2427,7 @@ exports.exportContactUsToPDF = async (req, res) => {
       if (i > 0) {
         doc.rect(0, 0, doc.page.width, 40).fill(PRIMARY);
         doc.page.margins.top = 0;
-        doc.fillColor('#ffffff').font('Bold').fontSize(12).text('DragLab Technologies', 50, 14);
+        doc.fillColor('#ffffff').font('Bold').fontSize(12).text('TopElit Technologies', 50, 14);
         doc.fillColor('rgba(255,255,255,0.6)').font('Regular').fontSize(8)
            .text('CONTACT MESSAGE — continued', 50, 14, { align: 'right' });
         doc.page.margins.top = 50;
@@ -2672,7 +2439,7 @@ exports.exportContactUsToPDF = async (req, res) => {
       const fy = doc.page.height - FOOTER_H;
       doc.moveTo(50, fy).lineTo(50 + pageW, fy).strokeColor('#dee2e6').lineWidth(0.5).stroke();
       doc.fillColor(GREY).font('Regular').fontSize(7.5)
-         .text('DragLab Technologies  ·  www.drag-lab.de  ·  Generated by DragLab Admin',
+         .text('TopElit Technologies  ·  topelit.com  ·  Generated by TopElit Admin',
                50, fy + 7, { width: pageW / 2, lineBreak: false });
       doc.fillColor(GREY).font('Regular').fontSize(7.5)
          .text(`Page ${i + 1} of ${totalPages}`, 50, fy + 7,
@@ -2692,7 +2459,7 @@ exports.exportContactUsToPDF = async (req, res) => {
 
 exports.getAddIndustry = async (req, res) => {
   try {
-    const allProducts = await Product.find({}, 'slug Language'); // only fetch necessary fields
+    const allProducts = await Product.find({}, 'slug Language').sort({ createdAt: 1 }); // only fetch necessary fields
 
     res.render('sellercompany/add-industry', {
       pageTitle: 'Add Industry Page',
@@ -2744,11 +2511,11 @@ exports.postAddIndustry = async (req, res) => {
 
       for (let i = 0; i < 3; i++) {
         let FeatureImage = '';
-        if (lang === 'EN') {
+        if (lang === 'TR') {
           FeatureImage = req.files?.[`FeatureImage_${lang}[${i}]`]?.[0]?.cloudinaryUrl || oldFeatureImages[i] || '';
         }
 
-        if (!isDraft && lang === 'EN') {
+        if (!isDraft && lang === 'TR') {
           if (!featureNames[i]) {
             validationErrors.push({ path: `FeatureName_${lang}_${i}`, msg: `Feature Name ${i + 1} (${lang}) is required.` });
           }
@@ -2760,7 +2527,7 @@ exports.postAddIndustry = async (req, res) => {
         features.push({
           FeatureName: featureNames[i] || '',
           FeatureDesc: featureDescs[i] || '',
-          ...(lang === 'EN' ? { FeatureImage } : {})
+          ...(lang === 'TR' ? { FeatureImage } : {})
         });
       }
 
@@ -2803,7 +2570,7 @@ exports.postAddIndustry = async (req, res) => {
     }
 
     if (validationErrors.length > 0) {
-      const allProducts = await Product.find({ isDraft: false });
+      const allProducts = await Product.find({ isDraft: false }).sort({ createdAt: 1 });
 
       return res.status(422).render('sellercompany/add-industry', {
         pageTitle: 'Add Industry Page',
@@ -2849,7 +2616,7 @@ exports.getEditIndustryPage = async (req, res) => {
 
   try {
     const industry = await IndustryPage.findOne({ slug });
-    const allProducts = await Product.find({}, 'slug ProductThumbnail Language');
+    const allProducts = await Product.find({}, 'slug ProductThumbnail Language').sort({ createdAt: 1 });
 
     if (!industry) {
       return res.status(404).render('404', {
@@ -2879,7 +2646,7 @@ exports.postEditIndustryPage = async (req, res) => {
   try {
     const { industryId, slug, saveType } = req.body;
     const isDraft = saveType === 'draft';
-    const languages = ['EN', 'ES', 'DE', 'TR', 'FR'];
+    const languages = ['EN', 'TR'];
     const validationErrors = [];
     const languageData = {};
 
@@ -2891,7 +2658,7 @@ exports.postEditIndustryPage = async (req, res) => {
     if (!industry) {
       return res.status(404).send('Industry page not found.');
     }
-    const allProducts = await Product.find({ isDraft: false }); // ✅ FIX HERE
+    const allProducts = await Product.find({ isDraft: false }).sort({ createdAt: 1 }); // ✅ FIX HERE
 
     // ✅ Build language data
     const frequentlyUsedProducts = {};
@@ -2910,12 +2677,12 @@ exports.postEditIndustryPage = async (req, res) => {
 
       for (let i = 0; i < 3; i++) {
         let FeatureImage = '';
-        if (lang === 'EN') {
+        if (lang === 'TR') {
           const file = req.files?.[`FeatureImage_${lang}[${i}]`]?.[0];
           FeatureImage = file?.cloudinaryUrl || oldFeatureImages[i] || '';
         }
 
-        if (!isDraft && lang === 'EN') {
+        if (!isDraft && lang === 'TR') {
           if (!featureNames[i]) {
             validationErrors.push({
               path: `FeatureName_${lang}_${i}`,
@@ -2933,7 +2700,7 @@ exports.postEditIndustryPage = async (req, res) => {
         features.push({
           FeatureName: featureNames[i] || '',
           FeatureDesc: featureDescs[i] || '',
-          ...(lang === 'EN' ? { FeatureImage } : {})
+          ...(lang === 'TR' ? { FeatureImage } : {})
         });
       }
       // ✅ Save frequently used products for this language
@@ -3355,30 +3122,32 @@ exports.postChangeUserPassword = async (req, res, next) => {
 
 /**
  * Builds two lookup maps for a given language:
- *   modelMap:   { [localizedModelName]   → englishModelName }
- *   productMap: { [localizedProductName] → englishProductName }
- * Returns empty maps when lang is 'EN' (no lookup needed).
+ *   modelMap:   { [localizedModelName]   → turkishModelName }
+ *   productMap: { [localizedProductName] → turkishProductName }
+ * Turkish is the staff's guaranteed-filled-in language, so non-Turkish quote
+ * submissions get a Turkish cross-reference next to them. Returns empty maps
+ * when lang is 'TR' (no lookup needed).
  */
 async function buildEnNameMaps(lang) {
-  if (!lang || lang === 'EN') return { modelMap: {}, productMap: {} };
+  if (!lang || lang === 'TR') return { modelMap: {}, productMap: {} };
   const products = await Product.find(
     { isDraft: false },
-    { [`Language.${lang}`]: 1, 'Language.EN': 1, [`Models.Language.${lang}`]: 1, 'Models.Language.EN': 1 }
+    { [`Language.${lang}`]: 1, 'Language.TR': 1, [`Models.Language.${lang}`]: 1, 'Models.Language.TR': 1 }
   ).lean();
 
   const modelMap = {};
   const productMap = {};
   products.forEach(p => {
     const langProdName = p.Language?.[lang]?.[0]?.ProductName;
-    const enProdName   = p.Language?.EN?.[0]?.ProductName;
-    if (langProdName && enProdName && langProdName !== enProdName) {
-      productMap[langProdName] = enProdName;
+    const trProdName    = p.Language?.TR?.[0]?.ProductName;
+    if (langProdName && trProdName && langProdName !== trProdName) {
+      productMap[langProdName] = trProdName;
     }
     (p.Models || []).forEach(m => {
       const langName = m.Language?.[lang]?.[0]?.ModelName;
-      const enName   = m.Language?.EN?.[0]?.ModelName;
-      if (langName && enName && langName !== enName) {
-        modelMap[langName] = enName;
+      const trName    = m.Language?.TR?.[0]?.ModelName;
+      if (langName && trName && langName !== trName) {
+        modelMap[langName] = trName;
       }
     });
   });
@@ -3410,7 +3179,7 @@ exports.getQuoteDetail = async (req, res) => {
     const quote = await Quote.findById(req.params.id).lean();
     if (!quote) return res.status(404).send('Quote not found');
 
-    // Build EN-name lookup maps for non-English quotes
+    // Build Turkish-name lookup maps for non-Turkish quotes
     const { modelMap, productMap } = await buildEnNameMaps(quote.lang);
 
     // Parse model lines and attach English names
@@ -3483,9 +3252,9 @@ exports.getQuotePdf = async (req, res) => {
     /* ── Header ── */
     doc.rect(0, 0, doc.page.width, 70).fill(PRIMARY);
     doc.fillColor('#ffffff').font('Bold').fontSize(20)
-       .text('DragLab Technologies', 50, 22);
+       .text('TopElit Technologies', 50, 22);
     doc.fillColor('rgba(255,255,255,0.75)').font('Regular').fontSize(10)
-       .text('www.drag-lab.de', 50, 46);
+       .text('topelit.com', 50, 46);
     doc.fillColor('#ffffff').font('Bold').fontSize(13)
        .text('QUOTE REQUEST', 50, 26, { align: 'right' });
     doc.fillColor('rgba(255,255,255,0.75)').font('Regular').fontSize(9)
@@ -3546,7 +3315,7 @@ exports.getQuotePdf = async (req, res) => {
     doc.moveDown(0.8);
     sectionTitle('Products & Models Requested');
 
-    // Build EN name maps for non-English quotes
+    // Build Turkish name maps for non-Turkish quotes
     const { modelMap: pdfModelMap, productMap: pdfProductMap } = await buildEnNameMaps(quote.lang);
 
     if (quote.productCategory) {
@@ -3650,7 +3419,7 @@ exports.getQuotePdf = async (req, res) => {
     doc.moveTo(50, doc.y).lineTo(50 + pageW, doc.y).strokeColor('#dee2e6').lineWidth(0.5).stroke();
     doc.moveDown(0.4);
     doc.fillColor(GREY).font('Regular').fontSize(8)
-       .text('DragLab Technologies  ·  www.drag-lab.de  ·  info@drag-lab.de',
+       .text('TopElit Technologies  ·  topelit.com  ·  info@topelit.com',
              { align: 'center', width: pageW });
 
     doc.end();
@@ -3767,7 +3536,7 @@ exports.deleteDistributorApplication = async (req, res) => {
 // ADMIN: FAQs
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const FAQ_LANGS = ['en', 'es', 'de', 'tr', 'fr'];
+const FAQ_LANGS = ['en', 'tr'];
 
 exports.getAllFaqs = async (req, res) => {
   try {
@@ -3821,7 +3590,7 @@ exports.postAddFaq = async (req, res) => {
     const relatedProductNames = typeof relatedProductNamesRaw === 'string'
       ? relatedProductNamesRaw.split(',').map(s => s.trim()).filter(Boolean)
       : [];
-    const baseQuestion = translations.en.question || translations.de.question || '';
+    const baseQuestion = translations.en.question || translations.tr.question || '';
     const faq = new FAQ({
       translations,
       category: category || 'General',
@@ -3879,7 +3648,7 @@ exports.postEditFaq = async (req, res) => {
     const relatedProductNames = typeof relatedProductNamesRaw === 'string'
       ? relatedProductNamesRaw.split(',').map(s => s.trim()).filter(Boolean)
       : [];
-    const baseQuestion = translations.en.question || translations.de.question || '';
+    const baseQuestion = translations.en.question || translations.tr.question || '';
     await FAQ.findByIdAndUpdate(req.params.id, {
       translations,
       category: category || 'General',
@@ -3932,7 +3701,7 @@ exports.getDistributorApplicationPdf = async (req, res) => {
       const fy = PAGE_H - FOOTER_H;
       doc.moveTo(50, fy).lineTo(545, fy).strokeColor('#d1d8e0').lineWidth(0.5).stroke();
       doc.fontSize(7.5).font('Helvetica').fillColor(GRAY)
-         .text('DragLab Technologies · www.drag-lab.de · info@drag-lab.de', 50, fy + 6, { align: 'center', width: 495 });
+         .text('TopElit Technologies · topelit.com · info@topelit.com', 50, fy + 6, { align: 'center', width: 495 });
       doc.y = 50; // reset cursor to top so PDFKit stays calm
     };
 
@@ -4120,7 +3889,7 @@ exports.getAddCaseStudy = (req, res) => {
 exports.postAddCaseStudy = async (req, res) => {
   try {
     const { slug, clientType, clientLocation, clientSize, industry, problem, solution, results, status } = req.body;
-    const langs = ['en', 'es', 'de', 'tr', 'fr'];
+    const langs = ['en', 'tr'];
     const translations = {};
     langs.forEach(l => {
       translations[l] = {
@@ -4169,7 +3938,7 @@ exports.getEditCaseStudy = async (req, res) => {
 exports.postEditCaseStudy = async (req, res) => {
   try {
     const { slug, clientType, clientLocation, clientSize, industry, problem, solution, results, status } = req.body;
-    const langs = ['en', 'es', 'de', 'tr', 'fr'];
+    const langs = ['en', 'tr'];
     const translations = {};
     langs.forEach(l => {
       translations[l] = {
@@ -4253,7 +4022,7 @@ exports.postAddGlossary = async (req, res) => {
     const slug = req.body.slug || term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const letter = term.charAt(0).toUpperCase();
     const translations = { en: { term, definition, description: description || '', status: status || 'draft' } };
-    ['es', 'de', 'tr', 'fr'].forEach(l => {
+    ['tr'].forEach(l => {
       translations[l] = {
         term:        req.body[`term_${l}`]        || '',
         definition:  req.body[`definition_${l}`]  || '',
@@ -4302,7 +4071,7 @@ exports.postEditGlossary = async (req, res) => {
     const slug = req.body.slug || term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const letter = term.charAt(0).toUpperCase();
     const translations = { en: { term, definition, description: description || '', status: status || 'draft' } };
-    ['es', 'de', 'tr', 'fr'].forEach(l => {
+    ['tr'].forEach(l => {
       translations[l] = {
         term:        req.body[`term_${l}`]        || '',
         definition:  req.body[`definition_${l}`]  || '',
@@ -4399,7 +4168,8 @@ exports.getAllTestimonials = async (req, res) => {
 exports.getAddTestimonial = async (req, res) => {
   try {
     const products = await Product.find({ isDraft: false })
-      .select('Language.EN Language.DE Models._id Models.Language.EN Models.Language.DE slug')
+      .select('Language.EN Language.TR Models._id Models.Language.EN Models.Language.TR slug')
+      .sort({ createdAt: 1 })
       .lean();
     res.render('sellercompany/add-testimonial', {
       pageTitle: 'Add Testimonial',
@@ -4415,7 +4185,7 @@ exports.getAddTestimonial = async (req, res) => {
   }
 };
 
-const TESTIMONIAL_LANGS = ['en', 'es', 'de', 'tr', 'fr'];
+const TESTIMONIAL_LANGS = ['en', 'tr'];
 
 exports.postAddTestimonial = async (req, res) => {
   try {
@@ -4488,7 +4258,8 @@ exports.getEditTestimonial = async (req, res) => {
     const testimonial = await Testimonial.findById(req.params.id).lean();
     if (!testimonial) return res.status(404).send('Testimonial not found');
     const products = await Product.find({ isDraft: false })
-      .select('Language.EN Language.DE Models._id Models.Language.EN Models.Language.DE slug')
+      .select('Language.EN Language.TR Models._id Models.Language.EN Models.Language.TR slug')
+      .sort({ createdAt: 1 })
       .lean();
     res.render('sellercompany/add-testimonial', {
       pageTitle: 'Edit Testimonial',
@@ -4612,6 +4383,7 @@ exports.getAddAccessory = async (req, res, next) => {
   try {
     const rawProducts = await Product.find({ isDraft: false })
       .select('_id slug Language.EN')
+      .sort({ createdAt: 1 })
       .lean();
 
     const productList = rawProducts.map(p => ({
@@ -4649,7 +4421,7 @@ exports.postAddAccessory = async (req, res) => {
       });
     }
 
-    const LANGS = ['en', 'es', 'de', 'tr', 'fr'];
+    const LANGS = ['en', 'tr'];
     const validStatuses = ['none', 'draft', 'published'];
 
     const description = {};
@@ -4698,6 +4470,7 @@ exports.getEditAccessory = async (req, res, next) => {
 
     const rawProducts = await Product.find({ isDraft: false })
       .select('_id slug Language.EN')
+      .sort({ createdAt: 1 })
       .lean();
 
     const productList = rawProducts.map(p => ({
@@ -4743,7 +4516,7 @@ exports.postEditAccessory = async (req, res) => {
       });
     }
 
-    const LANGS = ['en', 'es', 'de', 'tr', 'fr'];
+    const LANGS = ['en', 'tr'];
     const validStatuses = ['none', 'draft', 'published'];
 
     const description = {};

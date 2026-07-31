@@ -8,10 +8,6 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="<%= ogTitle %>">
 <meta name="twitter:description" content="<%= ogDescription %>">
-<link rel="canonical" href="https://www.drag-lab.de/<%= lang %>/quality-policy">
-<link rel="alternate" hreflang="en" href="https://www.drag-lab.de/EN/quality-policy">
-<link rel="alternate" hreflang="es" href="https://www.drag-lab.de/ES/quality-policy">
-<link rel="alternate" hreflang="de" href="https://www.drag-lab.de/DE/quality-policy">
 <title><%= pageTitle %> | DragLab</title>
 
 <link rel="stylesheet" href="/css/customer/quality-policy.css">
@@ -36,7 +32,7 @@
     <div class="quality-policy-content">
       <p class="intro"><%- intro %></p>
 
-      <h2><%= lang === 'EN' ? 'Key Elements of Our Quality Policy' : lang === 'ES' ? 'Elementos clave de nuestra Política de Calidad' : 'Schlüsselelemente unserer Qualitätspolitik' %></h2>
+      <h2><%= lang === 'EN' ? 'Key Elements of Our Quality Policy' : 'Kalite Politikamızın Temel Unsurları' %></h2>
 
       <% sections.forEach((section) => { %>
         <div class="quality-policy-section">

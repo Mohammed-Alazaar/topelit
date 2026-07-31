@@ -1,26 +1,19 @@
 <%- include('../../includes/customer/head.ejs') %>
 <link rel="stylesheet" href="/css/customer/accessories.css">
 <%
-  const BASE    = 'https://www.drag-lab.de';
+  const BASE    = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/accessories';
 %>
 
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= metaDescription %>">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="<%= pageUrl %>">
-<link rel="alternate" hreflang="x-default" href="<%= BASE %>/EN/accessories">
-<link rel="alternate" hreflang="en"         href="<%= BASE %>/EN/accessories">
-<link rel="alternate" hreflang="de"         href="<%= BASE %>/DE/accessories">
-<link rel="alternate" hreflang="es"         href="<%= BASE %>/ES/accessories">
-<link rel="alternate" hreflang="fr"         href="<%= BASE %>/FR/accessories">
-<link rel="alternate" hreflang="tr"         href="<%= BASE %>/TR/accessories">
 
 <meta property="og:type"         content="website">
 <meta property="og:title"        content="<%= pageTitle %>">
 <meta property="og:description"  content="<%= metaDescription %>">
 <meta property="og:url"          content="<%= pageUrl %>">
-<meta property="og:site_name"    content="DragLab">
+<meta property="og:site_name"    content="TopElit">
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="<%= pageTitle %>">
 <meta name="twitter:description" content="<%= metaDescription %>">
@@ -30,7 +23,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1,
-      "name": (lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home'),
+      "name": (lang === 'TR' ? 'Ana Sayfa' : 'Home'),
       "item": BASE + "/" + lang + "/" },
     { "@type": "ListItem", "position": 2, "name": ui.hero, "item": pageUrl }
   ]
@@ -47,7 +40,7 @@
     <p><%= ui.heroCta %></p>
   </div>
   <img src="/assets/Imgs/Icons/products/contactus-BC.png"
-       alt="<%= ui.hero %> – DragLab"
+       alt="<%= ui.hero %> – TopElit"
        loading="eager">
 </header>
 
@@ -105,9 +98,9 @@
     <!-- Header row -->
     <div class="acc-list-header">
       <div class="acc-hdr-img"></div>
-      <div class="acc-hdr-name"><%= lang==='DE'?'Name':lang==='ES'?'Nombre':lang==='TR'?'İsim':lang==='FR'?'Nom':'Name' %></div>
-      <div class="acc-hdr-artnr"><%= lang==='DE'?'Artikelnummer':lang==='ES'?'N.º Artículo':lang==='TR'?'Makale No.':lang==='FR'?'Référence':'Article No.' %></div>
-      <div class="acc-hdr-models"><%= lang==='DE'?'Kompatible Modelle':lang==='ES'?'Modelos compatibles':lang==='TR'?'Uyumlu Modeller':lang==='FR'?'Modèles compatibles':'Compatible Models' %></div>
+      <div class="acc-hdr-name"><%= lang === 'TR' ? 'İsim' : 'Name' %></div>
+      <div class="acc-hdr-artnr"><%= lang === 'TR' ? 'Makale No.' : 'Article No.' %></div>
+      <div class="acc-hdr-models"><%= lang === 'TR' ? 'Uyumlu Modeller' : 'Compatible Models' %></div>
       <div class="acc-hdr-action"></div>
     </div>
 

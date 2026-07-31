@@ -1,7 +1,7 @@
 exports.get404 = (req, res, next) => {
-    const supportedLangs = ['EN', 'ES', 'DE'];
-    const rawLang = req.params?.lang?.toUpperCase() || 'EN';
-    const lang = supportedLangs.includes(rawLang) ? rawLang : 'EN';
+    const supportedLangs = ['EN', 'TR'];
+    const rawLang = req.params?.lang?.toUpperCase() || 'TR';
+    const lang = supportedLangs.includes(rawLang) ? rawLang : 'TR';
 
     res.status(404).render('404', {
         pageTitle: 'Page Not Found',

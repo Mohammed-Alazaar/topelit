@@ -44,7 +44,7 @@
             <td><code style="font-size:0.8rem;color:#6c757d;"><%= term.slug %></code></td>
             <td><span class="status-badge <%= term.status === 'published' ? 'status-pub' : 'status-dft' %>"><%= term.status %></span></td>
             <td>
-              <% ['en','es','de','tr','fr'].forEach(l => {
+              <% ['en','tr'].forEach(l => {
                  const hasTr = term.translations && term.translations[l] && term.translations[l].term;
               %>
               <span style="display:inline-block;padding:1px 6px;border-radius:8px;font-size:0.72rem;font-weight:700;margin:1px;background:<%= hasTr ? '#d1e7dd' : '#f8d7da' %>;color:<%= hasTr ? '#0f5132' : '#842029' %>"><%= l.toUpperCase() %></span>

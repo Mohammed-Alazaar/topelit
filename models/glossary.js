@@ -24,10 +24,7 @@ const glossarySchema = new Schema({
   },
   translations: {
     en: translationBlock,
-    es: translationBlock,
-    de: translationBlock,
-    tr: translationBlock,
-    fr: translationBlock
+    tr: translationBlock
   },
   createdAt: { type: Date, default: Date.now }
 });

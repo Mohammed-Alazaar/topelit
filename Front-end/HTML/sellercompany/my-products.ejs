@@ -99,9 +99,9 @@
                                                     <div class="products-section-product">
 
                                                         <div class="model-section-model-photo">
-                                                            <% if (model.ModelThumbnail) { %>
-                                                                <img src="<%=model.ModelThumbnail %>"
-                                                                    alt="Model Thumbnail">
+                                                            <% if (model.ModelPhotos && model.ModelPhotos[0]) { %>
+                                                                <img src="<%=model.ModelPhotos[0] %>"
+                                                                    alt="Model Photo">
                                                                 <% } else { %>
                                                                     <img src="/assets/Imgs/Icons/default-thumbnail.png"
                                                                         alt="Default Thumbnail">

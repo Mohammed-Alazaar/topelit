@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   const html = document.documentElement;
   const lang = (html.getAttribute('data-lang') || 'EN').toUpperCase();
   const selectOptionText = html.getAttribute('data-select-option') || 'Select';
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       grecaptcha.enterprise.ready(function () {
         grecaptcha.enterprise
-          .execute('6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU', { action: 'submit' })
+          .execute('6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk', { action: 'submit' })
           .then(function (token) {
             clearTimeout(fallback);
             if (tokenField) tokenField.value = token;

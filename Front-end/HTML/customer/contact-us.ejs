@@ -1,15 +1,15 @@
-<%- include('../../includes/customer/head.ejs') %>
+﻿<%- include('../../includes/customer/head.ejs') %>
   <link rel="stylesheet" href="/css/customer/conact-us.css">
 <%
   // Build canonical and shared values once
-  const BASE = 'https://www.drag-lab.de';
+  const BASE = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/contactus';
 
   // Safe check for state query flags without optional chaining
   const hasStateParams = (typeof req !== 'undefined') && req && req.query && (req.query.success || req.query.error);
 
   // Localized pieces
-  const ogLocale = (lang === 'EN' ? 'en_US' : lang === 'ES' ? 'es_ES' : lang === 'TR' ? 'tr_TR' : lang === 'DE' ? 'de_DE' : lang === 'FR' ? 'fr_FR' : 'de_DE');
+  const ogLocale = (lang === 'EN' ? 'en_US' : 'tr_TR');
 %>
 
 <% if (hasStateParams) { %>
@@ -21,19 +21,12 @@
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= metaDescription %>">
 
-<link rel="canonical" href="https://www.drag-lab.de/<%= lang %>/contactus">
-<link rel="alternate" hreflang="x-default" href="https://www.drag-lab.de/EN/contactus">
-<link rel="alternate" hreflang="en" href="https://www.drag-lab.de/EN/contactus">
-<link rel="alternate" hreflang="de" href="https://www.drag-lab.de/DE/contactus">
-<link rel="alternate" hreflang="es" href="https://www.drag-lab.de/ES/contactus">
-<link rel="alternate" hreflang="fr" href="https://www.drag-lab.de/FR/contactus">
-<link rel="alternate" hreflang="tr" href="https://www.drag-lab.de/TR/contactus">
 
 <meta property="og:title" content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
 <meta property="og:image" content="<%= ogImage %>">
 <meta property="og:image:alt" content="<%= pageTitle %>">
-<meta property="og:url" content="https://www.drag-lab.de/<%= lang %>/contactus">
+<meta property="og:url" content="https://topelit.com/<%= lang %>/contactus">
 <meta property="og:type" content="website">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -41,14 +34,14 @@
 <meta name="twitter:description" content="<%= ogDescription %>">
 <meta name="twitter:image" content="<%= ogImage %>">
 
-<script src="https://www.google.com/recaptcha/enterprise.js?render=6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU" defer></script>
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk" defer></script>
 
 <script type="application/ld+json" nonce="<%= nonce %>"><%- JSON.stringify({
   "@context":"https://schema.org",
   "@type":"BreadcrumbList",
   "itemListElement":[
-    {"@type":"ListItem","position":1,"name":(lang==='EN'?'Home':lang==='ES'?'Inicio': lang==='TR'?'Ana Sayfa':lang==='DE'?'Startseite':lang==='FR'?'Accueil':'Startseite'),"item":"https://www.drag-lab.de/"+lang+"/"},
-    {"@type":"ListItem","position":2,"name":(lang==='EN'?'Contact Us':lang==='ES'?'Contáctanos':lang==='TR'?'İletişim':lang==='DE'?'Kontaktieren Sie uns':lang==='FR'?'Nous Contacter':'Kontaktieren Sie uns'),"item":"https://www.drag-lab.de/"+lang+"/contactus"}
+    {"@type":"ListItem","position":1,"name":(lang==='EN'?'Home':'Ana Sayfa'),"item":"https://topelit.com/"+lang+"/"},
+    {"@type":"ListItem","position":2,"name":(lang==='EN'?'Contact Us':'İletişim'),"item":"https://topelit.com/"+lang+"/contactus"}
   ]
 }) %></script>
 
@@ -56,15 +49,15 @@
   "@context":"https://schema.org",
   "@type":"ContactPage",
   "name": pageTitle,
-  "url":"https://www.drag-lab.de/"+lang+"/contactus",
-  "inLanguage":(lang==='EN'?'en':lang==='ES'?'es':lang==='TR'?'tr':lang==='DE'?'de':lang==='FR'?'fr':'de'),
+  "url":"https://topelit.com/"+lang+"/contactus",
+  "inLanguage":(lang==='EN'?'en':'tr'),
   "image": ogImage,
   "about":{
     "@type":"Organization",
-    "name":"DragLab",
-    "url":"https://www.drag-lab.de/",
-    "logo":"https://www.drag-lab.de/assets/Imgs/logo/logo.png",
-    "contactPoint":[{"@type":"ContactPoint","telephone":"+49 6196 400816","contactType":"customer service","email":"info@drag-lab.de","availableLanguage":["en","de","es","tr","fr"],"areaServed":["DE","ES","GB","US","EU"]}],
+    "name":"TopElit",
+    "url":"https://topelit.com/",
+    "logo":"https://topelit.com/assets/Imgs/logo/logo.png",
+    "contactPoint":[{"@type":"ContactPoint","telephone":"+49 6196 400816","contactType":"customer service","email":"info@topelit.com","availableLanguage":["en","tr"],"areaServed":["DE","ES","GB","US","EU"]}],
     "address":{"@type":"PostalAddress","streetAddress":"Alfred-Herrhausen-Allee 3-5","postalCode":"65760","addressLocality":"Eschborn","addressCountry":"DE"}
   }
 }) %></script>
@@ -170,7 +163,7 @@
                 </div>
                 <div class="info-box">
                   <img src="/assets/Imgs/Icons/products/email-vector.png" alt="Email icon">
-                  <span><a href="mailto:info@drag-lab.de">info@drag-lab.de</a></span>
+                  <span><a href="mailto:info@topelit.com">info@topelit.com</a></span>
                 </div>
                 <div class="info-box">
                   <img src="/assets/Imgs/Icons/products/map-Vector.png" alt="Location icon">
@@ -183,7 +176,7 @@
             <!-- Embedded Google Map -->
             <div style="width: 100%; height: 400px;">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1278.7375735863695!2d8.575659556692225!3d50.13354253361766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd0941bdcfb47d%3A0xda5a70222b134090!2sDragLab%20Technologies%20-%20Nanodrag%20Technology%20GmbH!5e0!3m2!1sen!2sus!4v1743626791829!5m2!1sen!2sus"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1278.7375735863695!2d8.575659556692225!3d50.13354253361766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd0941bdcfb47d%3A0xda5a70222b134090!2sTopElit%20Technologies%20-%20Nanodrag%20Technology%20GmbH!5e0!3m2!1sen!2sus!4v1743626791829!5m2!1sen!2sus"
                 width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>

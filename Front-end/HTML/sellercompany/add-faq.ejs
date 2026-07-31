@@ -70,7 +70,7 @@
                   <% (products || []).forEach(function(p) {
                        const pName = p.Language && p.Language.EN && p.Language.EN[0]
                          ? p.Language.EN[0].ProductName
-                         : (p.Language && p.Language.DE && p.Language.DE[0] ? p.Language.DE[0].ProductName : 'Unnamed');
+                         : (p.Language && p.Language.TR && p.Language.TR[0] ? p.Language.TR[0].ProductName : 'Unnamed');
                        const isSelected = editing && faq && faq.relatedProducts &&
                          faq.relatedProducts.map(String).indexOf(p._id.toString()) !== -1;
                   %>
@@ -86,10 +86,7 @@
           <%
             const LANGS = [
               { key: 'en', label: 'EN', name: 'English' },
-              { key: 'es', label: 'ES', name: 'Spanish' },
-              { key: 'de', label: 'DE', name: 'German' },
-              { key: 'tr', label: 'TR', name: 'Turkish' },
-              { key: 'fr', label: 'FR', name: 'French' }
+              { key: 'tr', label: 'TR', name: 'Turkish' }
             ];
           %>
           <div class="lang-tabs-header">

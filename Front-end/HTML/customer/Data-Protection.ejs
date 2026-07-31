@@ -3,8 +3,8 @@
 
 <%
   // Localized labels for JSON-LD
-  const homeLabel = (lang==='EN'?'Home':lang==='ES'?'Inicio':lang==='DE'?'Startseite':lang==='TR'?'Ana Sayfa':'Accueil');
-  const pageLabel = (lang==='EN'?'Data Protection':lang==='ES'?'Protección de Datos':lang==='DE'?'Datenschutz':lang==='TR'?'Veri Koruma':'Protection des Données');
+  const homeLabel = (lang==='EN'?'Home':'Ana Sayfa');
+  const pageLabel = (lang==='EN'?'Data Protection':'Veri Koruma');
   const inLang    = (lang||'EN').toLowerCase();
 %>
 
@@ -12,13 +12,6 @@
 <meta name="description" content="<%= metaDescription %>">
 
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.drag-lab.de/<%= lang %>/DataProtection">
-<link rel="alternate" hreflang="x-default" href="https://www.drag-lab.de/EN/DataProtection">
-<link rel="alternate" hreflang="en" href="https://www.drag-lab.de/EN/DataProtection">
-<link rel="alternate" hreflang="de" href="https://www.drag-lab.de/DE/DataProtection">
-<link rel="alternate" hreflang="es" href="https://www.drag-lab.de/ES/DataProtection">
-<link rel="alternate" hreflang="tr" href="https://www.drag-lab.de/TR/DataProtection">
-<link rel="alternate" hreflang="fr" href="https://www.drag-lab.de/FR/DataProtection">
 
 <meta property="og:title" content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
@@ -79,7 +72,7 @@
       <span class="highlighted">If you have any questions, please reach out at 
         <a href="mailto:info@drag-lab.de">info@drag-lab.de</a>.
       </span><br>
-      <%= lang === 'DE' ? 'Ihre Privatsphäre ist uns wichtig.' : lang === 'ES' ? 'Tu privacidad es importante para nosotros.' : 'Your privacy matters to NanoDrag, and we are committed to safeguarding it.' %>
+      Your privacy matters to NanoDrag, and we are committed to safeguarding it.
     </div>
   </div>
 

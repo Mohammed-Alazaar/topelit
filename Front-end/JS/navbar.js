@@ -6,25 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // ────────────────────────────
     //  📦 Utility Functions
     // ────────────────────────────
-    // Returns the current language as UPPERCASE (EN/DE/…) for internal lookups.
+    // Returns the current language as UPPERCASE (EN/TR) for internal lookups.
     // Works with both old uppercase URLs (/EN/) and new lowercase URLs (/en/).
     function getCurrentLang() {
         const path = window.location.pathname;
-        const langMatch = path.match(/\/(en|es|de|tr|fr)/i);
+        const langMatch = path.match(/\/(en|tr)/i);
         return langMatch ? langMatch[1].toUpperCase() : 'EN';
     }
 
-    // Returns the canonical lowercase lang code used in URLs (/en/, /de/, …)
+    // Returns the canonical lowercase lang code used in URLs (/en/, /tr/)
     function getCurrentLangLower() {
         return getCurrentLang().toLowerCase();
     }
 
     const langNames = {
         EN: 'English',
-        ES: 'Español',
-        DE: 'Deutsch',
-        TR: 'Türkçe',
-        FR: 'Français'
+        TR: 'Türkçe'
     };
 
     function updateCurrentLangDisplay() {
@@ -63,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         const currentPath = window.location.pathname;
-        const updatedPath = currentPath.replace(/\/(en|es|de|tr|fr)/i, '/' + lower);
+        const updatedPath = currentPath.replace(/\/(en|tr)/i, '/' + lower);
         window.location.href = updatedPath === currentPath ? '/' + lower : updatedPath;
     }
 
@@ -77,30 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             window.location.href = `/${lang}/products/${productSlug}/${modelSlug}`;
         }, 100);
-    }
-
-    function updateModels(productId) {
-        const productEl = document.querySelector(`.productContainer[data-id="${productId}"]`);
-        if (!productEl) return;
-
-        const container = productEl.closest('.ProductsDivContainer');
-        const modelsContainer = container?.querySelector(".modelsContainer ul");
-        const imageContainer = container?.querySelector(".productImgContainer img");
-
-        if (modelsContainer && imageContainer) {
-            imageContainer.src = productEl.getAttribute('data-sketch');
-            const models = JSON.parse(productEl.getAttribute('data-models'));
-            modelsContainer.innerHTML = models.length
-                ? models.map(m => `<li style="cursor:pointer">${m.name}</li>`).join('')
-                : "<li>No models available</li>";
-
-            modelsContainer.querySelectorAll("li").forEach((li, i) => {
-                li.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    goToModel(productId, models[i].id);
-                });
-            });
-        }
     }
 
     function updateAllLinksForLang() {
@@ -196,15 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(".close-menu").forEach(btn => {
         btn.addEventListener("click", closeNav);
     });
-
-    // Product hover update (desktop)
-    document.querySelectorAll('[data-update-models]').forEach(el => {
-        el.addEventListener('mouseenter', () => updateModels(el.getAttribute('data-update-models')));
-    });
-
-    // Preload first product models
-    const firstProduct = document.querySelector(".productContainer");
-    if (firstProduct) updateModels(firstProduct.getAttribute("data-id"));
 
     // Update all internal links based on language
     updateAllLinksForLang();
@@ -317,10 +281,10 @@ function buildQuoteUrl() {
     var base = '/' + lang + '/request-a-quote';
     var path = window.location.pathname;
     // Model page: /{lang}/products/{productSlug}/{modelSlug}
-    var modelMatch = path.match(/\/(?:en|es|de|tr|fr)\/products\/([^/]+)\/([^/]+?)\/?$/i);
+    var modelMatch = path.match(/\/(?:en|tr)\/products\/([^/]+)\/([^/]+?)\/?$/i);
     if (modelMatch) return base + '?product=' + modelMatch[1] + '&model=' + modelMatch[2];
     // Product page: /{lang}/products/{productSlug}
-    var productMatch = path.match(/\/(?:en|es|de|tr|fr)\/products\/([^/]+?)\/?$/i);
+    var productMatch = path.match(/\/(?:en|tr)\/products\/([^/]+?)\/?$/i);
     if (productMatch) return base + '?product=' + productMatch[1];
     return base;
 }

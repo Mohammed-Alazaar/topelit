@@ -8,26 +8,13 @@
   const pageUrl = base + pagePath;
 
   // Fallbacks
-  const desc = (metaDescription || '').trim() || (
-    lang === 'ES' ? 'Código de Ética de DragLab.' :
-    lang === 'DE' ? 'Verhaltenskodex von DragLab.' :
-    'DragLab Code of Ethics.'
-  );
+  const desc = (metaDescription || '').trim() || 'DragLab Code of Ethics.';
   const ogTitleSafe = ogTitle || pageTitle;
   const ogDescSafe  = ogDescription || desc;
   const ogImgSafe   = (ogImage && ogImage.startsWith('http')) ? ogImage : (base + '/assets/Imgs/logo/logo.png');
 %>
 
 <meta name="description" content="<%= desc %>">
-
-<!-- Canonical & hreflang -->
-<link rel="canonical" href="<%= pageUrl %>">
-<link rel="alternate" hreflang="en" href="https://www.drag-lab.de/EN/CodeofEthics">
-<link rel="alternate" hreflang="es" href="https://www.drag-lab.de/ES/CodeofEthics">
-<link rel="alternate" hreflang="de" href="https://www.drag-lab.de/DE/CodeofEthics">
-<link rel="alternate" hreflang="tr" href="https://www.drag-lab.de/TR/CodeofEthics">
-<link rel="alternate" hreflang="fr" href="https://www.drag-lab.de/FR/CodeofEthics">
-<link rel="alternate" hreflang="x-default" href="https://www.drag-lab.de/EN/CodeofEthics">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -50,8 +37,8 @@
   "@context":"https://schema.org",
   "@type":"BreadcrumbList",
   "itemListElement":[
-    {"@type":"ListItem","position":1,"name": (lang==='EN'?'Home':lang==='ES'?'Inicio':'Startseite'), "item": base + '/' + lang + '/'},
-    {"@type":"ListItem","position":2,"name": (lang==='EN'?'Code of Ethics':lang==='ES'?'Código de Ética':'Verhaltenskodex'), "item": pageUrl}
+    {"@type":"ListItem","position":1,"name": (lang==='EN'?'Home':'Ana Sayfa'), "item": base + '/' + lang + '/'},
+    {"@type":"ListItem","position":2,"name": (lang==='EN'?'Code of Ethics':'Etik Kurallar'), "item": pageUrl}
   ]
 }) %>
 </script>
@@ -63,7 +50,7 @@
   "@type":"WebPage",
   "name": pageTitle,
   "url": pageUrl,
-  "inLanguage": (lang==='EN'?'en':lang==='ES'?'es':'de'),
+  "inLanguage": (lang==='EN'?'en':'tr'),
   "description": desc
 }) %>
 </script>
@@ -77,7 +64,7 @@
       <h1><%= sectionHeading %></h1>
     </div>
     <img src="/assets/Imgs/Icons/products/contactus-BC.png"
-         alt="<%= lang==='ES'?'Portada del Código de Ética':lang==='DE'?'Titelbild Verhaltenskodex':'Code of Ethics cover' %>">
+         alt="Code of Ethics cover">
   </div>
 
   <div class="PrivacyPolicycontainer">

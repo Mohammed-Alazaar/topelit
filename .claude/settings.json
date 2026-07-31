@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where msedge *)",
+      "Bash(where chrome *)",
+      "Bash(\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\" --version)",
+      "Bash(\"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\" --version)",
+      "Bash(python --version)",
+      "Read(//c/Program Files/Google/Chrome/Application//**)",
+      "Read(//c/Program Files \\(x86\\)/Microsoft/Edge/Application//**)",
+      "Read(//c/Program Files/Microsoft/Edge/**)",
+      "Bash(\"/c/Program Files/Google/Chrome/Application/chrome.exe\" --headless --disable-gpu --no-sandbox --screenshot=\"/c/Users/marke/AppData/Local/Temp/model-page-mockup.png\" --window-size=1920,2257 --default-background-color=FFFFFFFF \"file:///c:/draglab marketıng mohammed/GitHub/topelit/Group 1000001934.svg\")",
+      "Read(//c/Users/marke/AppData/Local/Temp/**)",
+      "Bash(\"/c/Program Files/Google/Chrome/Application/chrome.exe\" --headless --disable-gpu --no-sandbox --screenshot=\"/c/Users/marke/AppData/Local/Temp/model-page-mockup-2x.png\" --window-size=3840,4514 --force-device-scale-factor=2 --default-background-color=FFFFFFFF \"file:///c:/draglab marketıng mohammed/GitHub/topelit/Group 1000001934.svg\")",
+      "Read(//c/draglab marketıng mohммد/GitHub/topelit/Front-end/includes/customer/**)"
+    ]
+  }
+}

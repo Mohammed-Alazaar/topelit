@@ -1,4 +1,4 @@
-
+﻿
 
 document.addEventListener("DOMContentLoaded", () => {
   console.log("✅ technical-service.js loaded");
@@ -115,7 +115,7 @@ if (submitBtn) {
 
     grecaptcha.enterprise.ready(function () {
       grecaptcha.enterprise
-        .execute("6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU", { action: "submit" })
+        .execute("6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk", { action: "submit" })
         .then(function (token) {
           clearTimeout(fallback);
           const tokenInput = document.createElement("input");

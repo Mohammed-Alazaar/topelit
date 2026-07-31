@@ -11,10 +11,7 @@ const translationSchema = new Schema({
 const faqSchema = new Schema({
   translations: {
     en: { type: translationSchema, default: () => ({}) },
-    es: { type: translationSchema, default: () => ({}) },
-    de: { type: translationSchema, default: () => ({}) },
-    tr: { type: translationSchema, default: () => ({}) },
-    fr: { type: translationSchema, default: () => ({}) }
+    tr: { type: translationSchema, default: () => ({}) }
   },
   category: {
     type: String,

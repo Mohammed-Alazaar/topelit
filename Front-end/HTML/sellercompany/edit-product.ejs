@@ -54,7 +54,7 @@
                                         <input type="hidden" name="productId" value="<%= product._id %>">
 
                                         <!-- Multilingual Input Fields -->
-                                        <% ['EN', 'ES' , 'DE' , 'TR' , 'FR' ].forEach(lang=> { %>
+                                        <% ['EN', 'TR'].forEach(lang=> { %>
                                             <div class="language-section" data-collapsible>
                                                 <h3 class="language-header">
                                                     <button class="language-toggle" type="button">
@@ -139,80 +139,6 @@
                                                     </div>
                                                     <!-- SEO RELATED INPUTS  -->
 
-                                                    <!-- Language-based Feature Input Section -->
-                                                    <div class="language-section">
-                                                        <h3>Features (<%= lang %>)</h3>
-                                                        <% const langData=product.Language?.[lang]?.[0]; %>
-                                                            <% for (let i=0; i < 4; i++) { const
-                                                                feature=langData?.features?.[i] || {}; %>
-
-                                                                <div class="feature-block">
-
-                                                                    <% if (lang==='EN' ) { %>
-                                                                        <% if (feature.FeatureImage) { %>
-                                                                            <img src="<%=feature.FeatureImage %>"
-                                                                                style="max-width: 100px;">
-                                                                            <% } %>
-                                                                                <input type="hidden"
-                                                                                    name="OldFeatureImage_<%= lang %>[]"
-                                                                                    value="<%= feature.FeatureImage || '' %>">
-
-                                                                                <label>Feature Image</label>
-                                                                                <input type="file"
-                                                                                    name="FeatureImage_<%= lang %>[<%= i %>]"
-                                                                                    accept="image/*"
-                                                                                    onchange="previewImage(event, this)"
-                                                                                    class="<%= validationErrors.find(e => e.path === `FeatureImage_${lang}_${i}`) ? 'is-invalid' : '' %>">
-                                                                                <% const
-                                                                                    imgErr=validationErrors.find(e=>
-                                                                                    e.path ===
-                                                                                    `FeatureImage_${lang}_${i}`); %>
-                                                                                    <% if (imgErr) { %>
-                                                                                        <div class="form-error">
-                                                                                            <%= imgErr.msg %>
-                                                                                        </div>
-                                                                                        <% } %>
-                                                                                            <% } else { %>
-                                                                                                <p
-                                                                                                    style="margin-bottom: 10px; color: #888;">
-                                                                                                    * Image shared from
-                                                                                                    EN language</p>
-                                                                                                <input type="hidden"
-                                                                                                    name="OldFeatureImage_<%= lang %>[]"
-                                                                                                    value="">
-                                                                                                <% } %>
-
-                                                                                                    <label>Feature
-                                                                                                        Name</label>
-                                                                                                    <input type="text"
-                                                                                                        name="FeatureName_<%= lang %>[]"
-                                                                                                        class="<%= validationErrors.find(e => e.path === `FeatureName_${lang}_${i}`) ? 'is-invalid' : '' %>"
-                                                                                                        value="<%= feature.FeatureName || '' %>"
-                                                                                                        required>
-                                                                                                    <% const
-                                                                                                        nameErr=validationErrors.find(e=>
-                                                                                                        e.path ===
-                                                                                                        `FeatureName_${lang}_${i}`);
-                                                                                                        %>
-                                                                                                        <% if (nameErr)
-                                                                                                            { %>
-                                                                                                            <div
-                                                                                                                class="form-error">
-                                                                                                                <%= nameErr.msg
-                                                                                                                    %>
-                                                                                                            </div>
-                                                                                                            <% } %>
-
-                                                                                                                <label>Feature
-                                                                                                                    Description</label>
-                                                                                                                <input
-                                                                                                                    type="text"
-                                                                                                                    name="FeatureDesc_<%= lang %>[]"
-                                                                                                                    value="<%= feature.FeatureDesc || '' %>">
-
-                                                                </div>
-                                                                <% } %>
-                                                    </div>
 
                                                 </div>
 

@@ -40,20 +40,14 @@
 
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#005bac">
-  <meta name="author" content="DragLab">
+  <meta name="author" content="TopElit">
   <meta name="twitter:site" content="@DraglabGermany">
-  <meta property="og:locale" content="<%= lang === 'EN' ? 'en_US' : lang === 'ES' ? 'es_ES' : lang === 'TR' ? 'tr_TR' : lang === 'FR' ? 'fr_FR' : 'de_DE' %>">
+  <meta property="og:locale" content="<%= lang === 'EN' ? 'en_US' : 'tr_TR' %>">
 
   <% const metaKeywords={
-    EN: "DragLab, laboratory equipment, medical equipment, incubators, ovens, distillers, water baths, drying ovens, quality policy, privacy policy, code of ethics, terms and conditions, contact us, technical service, warranty registration, download center, multilingual support, global distribution, ISO certified, CE compliant, quality assurance, customer support, research equipment, healthcare devices, lab technology, lab instruments, medical instruments, scientific equipment, biotech equipment, lab solutions, medical supplies, laboratory solutions provider"
+    EN: "TopElit, laboratory equipment, medical equipment, incubators, ovens, distillers, water baths, drying ovens, quality policy, privacy policy, code of ethics, terms and conditions, contact us, technical service, warranty registration, download center, multilingual support, global distribution, ISO certified, CE compliant, quality assurance, customer support, research equipment, healthcare devices, lab technology, lab instruments, medical instruments, scientific equipment, biotech equipment, lab solutions, medical supplies, laboratory solutions provider"
     ,
-    ES: "DragLab, equipos de laboratorio, equipos médicos, incubadoras, hornos, destiladores, baños maría, hornos de secado, política de calidad, política de privacidad, código de ética, términos y condiciones, contáctenos, servicio técnico, registro de garantía, centro de descargas, soporte multilingüe, distribución global, certificado ISO, cumplimiento CE, aseguramiento de calidad, atención al cliente, equipos de investigación, dispositivos médicos, tecnología de laboratorio, instrumentos médicos, instrumentos científicos, soluciones de laboratorio, proveedor de soluciones médicas"
-    ,
-    DE: "DragLab, Laborausrüstung, medizinische Geräte, Inkubatoren, Öfen, Destillierer, Wasserbäder, Trockenschränke, Qualitätspolitik, Datenschutzrichtlinie, Ethikkodex, Allgemeine Geschäftsbedingungen, Kontakt, technischer Support, Garantieanmeldung, Download-Center, mehrsprachiger Support, weltweiter Vertrieb, ISO-zertifiziert, CE-konform, Qualitätssicherung, Kundenservice, Forschungsausrüstung, medizinische Lösungen, Labortechnologie, medizinische Instrumente, wissenschaftliche Geräte, Laborbedarf, Anbieter von Laborausrüstung"
-    ,
-    TR: "DragLab, laboratuvar ekipmanları, tıbbi cihazlar, inkübatörler, fırınlar, damıtıcılar, su banyoları, kurutma fırınları, kalite politikası, gizlilik politikası, etik kuralları, hizmet şartları, bize ulaşın, teknik servis, garanti kaydı, indirme merkezi, çok dilli destek, küresel dağıtım, ISO sertifikalı, CE uyumlu, kalite güvencesi, müşteri desteği, araştırma ekipmanları, laboratuvar teknolojisi, tıbbi enstrümanlar, bilimsel ekipmanlar, laboratuvar çözümleri"
-    ,
-    FR: "DragLab, équipements de laboratoire, équipements médicaux, incubateurs, fours, distillateurs, bains-marie, étuves de séchage, politique qualité, politique de confidentialité, code d'éthique, conditions d'utilisation, contactez-nous, service technique, enregistrement de garantie, centre de téléchargement, support multilingue, distribution mondiale, certifié ISO, conforme CE, assurance qualité, support client, équipements de recherche, technologie de laboratoire, instruments médicaux, équipements scientifiques, solutions de laboratoire"
+    TR: "TopElit, laboratuvar ekipmanları, tıbbi cihazlar, inkübatörler, fırınlar, damıtıcılar, su banyoları, kurutma fırınları, kalite politikası, gizlilik politikası, etik kuralları, hizmet şartları, bize ulaşın, teknik servis, garanti kaydı, indirme merkezi, çok dilli destek, küresel dağıtım, ISO sertifikalı, CE uyumlu, kalite güvencesi, müşteri desteği, araştırma ekipmanları, laboratuvar teknolojisi, tıbbi enstrümanlar, bilimsel ekipmanlar, laboratuvar çözümleri"
     }; %>
     <meta name="keywords" content="<%= metaKeywords[lang] %>">
     <!-- speed up 3rd-party requests -->
@@ -70,9 +64,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "DragLab",
-  "url": "https://www.drag-lab.de/",
-  "logo": "https://www.drag-lab.de/assets/Imgs/logo/logo.png",
+  "name": "TopElit",
+  "url": "https://topelit.com/",
+  "logo": "https://topelit.com/assets/Imgs/logo/logo.png",
   "sameAs": [
     "https://www.linkedin.com/company/draglab-technologies",
     "https://www.facebook.com/draglabde/",
@@ -81,12 +75,10 @@
 }
 </script>
 
-        <link rel="alternate" type="application/rss+xml" title="DragLab Articles (EN)"
-          href="https://www.drag-lab.de/EN/feed.xml">
-        <link rel="alternate" type="application/rss+xml" title="DragLab Articles (ES)"
-          href="https://www.drag-lab.de/ES/feed.xml">
-        <link rel="alternate" type="application/rss+xml" title="DragLab Articles (DE)"
-          href="https://www.drag-lab.de/DE/feed.xml">
+        <link rel="alternate" type="application/rss+xml" title="TopElit Articles (EN)"
+          href="https://topelit.com/en/feed.xml">
+        <link rel="alternate" type="application/rss+xml" title="TopElit Articles (TR)"
+          href="https://topelit.com/tr/feed.xml">
 
 
         <style nonce="<%= nonce %>">
@@ -138,16 +130,19 @@
 
         <%
           // ── Canonical + hreflang ────────────────────────────────────────
-          const _SITE      = 'https://www.drag-lab.de';
-          const _HREFLANG  = { EN: 'en', ES: 'es', DE: 'de', TR: 'tr', FR: 'fr' };
+          // Lowercase lang segments match the real serving URL (middleware/validate-lang.js
+          // 301-redirects uppercase → lowercase), so these must use the lowercase code too —
+          // otherwise every canonical/hreflang tag points at a URL that immediately redirects.
+          const _SITE      = 'https://topelit.com';
+          const _HREFLANG  = { EN: 'en', TR: 'tr' };
           // Strip the leading /:lang segment so we can rebuild for each language
           const _rawPath   = (typeof currentPath !== 'undefined' ? currentPath : '/' + lang) || '/';
-          const _pathNoLang = _rawPath.replace(/^\/(EN|ES|DE|TR|FR)(\/|$)/i, '$2') || '/';
-          const _canonicalUrl = _SITE + '/' + lang + (_pathNoLang === '/' ? '' : ('/' + _pathNoLang).replace('//', '/'));
+          const _pathNoLang = _rawPath.replace(/^\/(EN|TR)(\/|$)/i, '$2') || '/';
+          const _canonicalUrl = _SITE + '/' + lang.toLowerCase() + (_pathNoLang === '/' ? '' : ('/' + _pathNoLang).replace('//', '/'));
         %>
         <link rel="canonical" href="<%= _canonicalUrl %>">
         <% Object.entries(_HREFLANG).forEach(([_l, _code]) => { %>
-        <link rel="alternate" hreflang="<%= _code %>" href="<%= _SITE + '/' + _l + (_pathNoLang === '/' ? '' : ('/' + _pathNoLang).replace('//', '/')) %>">
+        <link rel="alternate" hreflang="<%= _code %>" href="<%= _SITE + '/' + _code + (_pathNoLang === '/' ? '' : ('/' + _pathNoLang).replace('//', '/')) %>">
         <% }); %>
-        <link rel="alternate" hreflang="x-default" href="<%= _SITE + '/EN' + (_pathNoLang === '/' ? '' : ('/' + _pathNoLang).replace('//', '/')) %>"
+        <link rel="alternate" hreflang="x-default" href="<%= _SITE + '/tr' + (_pathNoLang === '/' ? '' : ('/' + _pathNoLang).replace('//', '/')) %>"
         >

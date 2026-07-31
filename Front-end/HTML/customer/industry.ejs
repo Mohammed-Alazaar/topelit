@@ -3,21 +3,15 @@
     <%
 const langLc = (lang || 'EN').toLowerCase();
 const pageTitle =
-  lang === 'ES' ? 'Soluciones por Industria | DragLab'
-  : lang === 'DE' ? 'Branchenlösungen | DragLab'
-  : lang === 'TR' ? 'Endüstri Çözümleri | DragLab'
-  : lang === 'FR' ? 'Solutions par Secteur | DragLab'
-  : 'Industry Solutions | DragLab';
+  lang === 'TR' ? 'Endüstri Çözümleri | TopElit'
+  : 'Industry Solutions | TopElit';
 
 const metaDesc =
-  lang === 'ES' ? 'Descubra cómo DragLab ofrece equipos de laboratorio fiables para múltiples industrias, desde investigación hasta producción.'
-  : lang === 'DE' ? 'Entdecken Sie, wie DragLab zuverlässige Laborgeräte für zahlreiche Branchen liefert – von Forschung bis Produktion.'
-  : lang === 'TR' ? 'DragLab\'ın araştırmadan üretime kadar pek çok sektör için güvenilir laboratuvar ekipmanları nasıl sunduğunu keşfedin.'
-  : lang === 'FR' ? 'Découvrez comment DragLab fournit des équipements de laboratoire fiables pour de nombreux secteurs, de la recherche à la production.'
-  : 'Discover how DragLab provides reliable lab equipment solutions for a wide range of industries, from research to production.';
+  lang === 'TR' ? 'TopElit\'ın araştırmadan üretime kadar pek çok sektör için güvenilir laboratuvar ekipmanları nasıl sunduğunu keşfedin.'
+  : 'Discover how TopElit provides reliable lab equipment solutions for a wide range of industries, from research to production.';
 
-const canonicalUrl = `https://www.drag-lab.de/${lang}/Industry`;
-const ogImage = 'https://www.drag-lab.de/assets/Imgs/thumbnils/industry-thumbnail.webp';
+const canonicalUrl = `https://topelit.com/${lang}/Industry`;
+const ogImage = 'https://topelit.com/assets/Imgs/thumbnils/industry-thumbnail.webp';
 const ogImageWidth = 1200;
 const ogImageHeight = 630;
 %>
@@ -29,25 +23,18 @@ const ogImageHeight = 630;
         </title>
         <meta name="description" content="<%= metaDesc %>">
         <meta name="robots" content="index, follow">
-        <link rel="canonical" href="<%= canonicalUrl %>">
 
         <!-- Hreflang cluster (self + alternates) -->
-        <link rel="alternate" hreflang="x-default" href="https://www.drag-lab.de/EN/Industry">
-        <link rel="alternate" hreflang="en" href="https://www.drag-lab.de/EN/Industry">
-        <link rel="alternate" hreflang="es" href="https://www.drag-lab.de/ES/Industry">
-        <link rel="alternate" hreflang="de" href="https://www.drag-lab.de/DE/Industry">
-        <link rel="alternate" hreflang="tr" href="https://www.drag-lab.de/TR/Industry">
-        <link rel="alternate" hreflang="fr" href="https://www.drag-lab.de/FR/Industry">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
-        <meta property="og:site_name" content="DragLab">
+        <meta property="og:site_name" content="TopElit">
         <meta property="og:title" content="<%= pageTitle %>">
         <meta property="og:description" content="<%= metaDesc %>">
         <meta property="og:url" content="<%= canonicalUrl %>">
-        <meta property="og:locale" content="<%= lang === 'ES' ? 'es_ES' : lang === 'DE' ? 'de_DE' : lang === 'TR' ? 'tr_TR' : lang === 'FR' ? 'fr_FR' : 'en_US' %>">
+        <meta property="og:locale" content="<%= lang === 'TR' ? 'tr_TR' : 'en_US' %>">
         <meta property="og:image" content="<%= ogImage %>">
-        <meta property="og:image:alt" content="DragLab Industry Solutions">
+        <meta property="og:image:alt" content="TopElit Industry Solutions">
         <meta property="og:image:width" content="<%= ogImageWidth %>">
         <meta property="og:image:height" content="<%= ogImageHeight %>">
 
@@ -67,7 +54,7 @@ const ogImageHeight = 630;
   const industryItems = (industryCards || []).map((ind, idx) => ({
     "@type": "ListItem",
     "position": idx + 1,
-    "url": `https://www.drag-lab.de/${lang}/industry/${ind.slug}`,
+    "url": `https://topelit.com/${lang}/industry/${ind.slug}`,
     "name": ind.title
   }));
 %>
@@ -78,11 +65,11 @@ const ogImageHeight = 630;
   "inLanguage": langLc,
   "url": canonicalUrl,
   "description": metaDesc,
-  "isPartOf": { "@type": "WebSite", "name": "DragLab", "url": "https://www.drag-lab.de" },
+  "isPartOf": { "@type": "WebSite", "name": "TopElit", "url": "https://topelit.com" },
   "primaryImageOfPage": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 },
   "mainEntity": {
     "@type": "ItemList",
-    "name": (lang === 'ES') ? "Industrias" : (lang === 'DE' ? "Branchen" : "Industries"),
+    "name": (lang === 'TR') ? "Sektörler" : "Industries",
     "itemListOrder": "http://schema.org/ItemListOrderAscending",
     "numberOfItems": industryItems.length,
     "itemListElement": industryItems
@@ -97,11 +84,10 @@ const ogImageHeight = 630;
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name":
-      (lang === 'ES') ? 'Inicio' : (lang === 'DE' ? 'Startseite' : 'Home'),
-      "item": `https://www.drag-lab.de/${lang}` },
+      (lang === 'TR') ? 'Ana Sayfa' : 'Home',
+      "item": `https://topelit.com/${lang}` },
     { "@type": "ListItem", "position": 2, "name":
-      (lang === 'ES') ? 'Soluciones por Industria' :
-      (lang === 'DE') ? 'Branchenlösungen' : 'Industry Solutions',
+      (lang === 'TR') ? 'Endüstri Çözümleri' : 'Industry Solutions',
       "item": canonicalUrl }
   ]
 }, null, 2) %>
@@ -115,7 +101,7 @@ const ogImageHeight = 630;
   "description": metaDesc,
   "url": canonicalUrl,
   "inLanguage": langLc,
-  "publisher": { "@type": "Organization", "name": "DragLab", "url": "https://www.drag-lab.de/" }
+  "publisher": { "@type": "Organization", "name": "TopElit", "url": "https://topelit.com/" }
 }) %>
 </script>
 
@@ -138,7 +124,7 @@ const ogImageHeight = 630;
 
                             </h3>
                             <p>
-                                Discover how DragLab provides reliable laboratory equipment solutions for a wide range
+                                Discover how TopElit provides reliable laboratory equipment solutions for a wide range
                                 of
                                 industries, from research to production. </p>
 
@@ -162,7 +148,7 @@ const ogImageHeight = 630;
                                 Our Goal
                             </h3>
                             <p>
-                                At DragLab, our goal is to empower laboratories and industries with cutting-edge
+                                At TopElit, our goal is to empower laboratories and industries with cutting-edge
                                 equipment
                                 that enhances precision, efficiency, and safety in scientific research and production
                                 processes. We are committed to innovation, quality, and sustainability, providing
@@ -228,7 +214,7 @@ const ogImageHeight = 630;
                             <p>
                                 Different industries face unique challenges in their laboratory processes—whether it’s
                                 precision in chemical synthesis, sterility in pharmaceuticals, or compliance in food
-                                testing. At DragLab, we understand these needs and deliver tailored solutions that
+                                testing. At TopElit, we understand these needs and deliver tailored solutions that
                                 improve
                                 safety, efficiency, and data reliability.
 

@@ -6,7 +6,7 @@ const User = require('../models/user');
 const Slideshow = require('../models/slideshow'); // ✅ Make sure this is imported at the top
 const axios = require('axios'); // ✅ Import axios for HTTP requests
 
-const allanguages = ['EN', 'ES', 'DE', 'TR', 'FR'];
+const allanguages = ['EN', 'TR'];
 
 
 
@@ -73,116 +73,6 @@ exports.getTearmCondition = (req, res, next) => {
                 }
             ]
         },
-        ES: {
-            pageTitle: 'Condiciones Generales de Venta',
-            metaDescription: 'Lea los Términos y Condiciones completos de NanoDrag, incluidas las definiciones legales, precios, garantías y términos de responsabilidad.',
-            heroTitle: 'Condiciones Generales de Venta',
-            sections: [
-                {
-                    "title": "Definiciones",
-                    "body": "<strong>Nanodrag</strong> significa Nanodrag Technology GmbH, la empresa que suministra los bienes o servicios, o una de sus filiales.<br><strong>Cliente</strong> significa la persona física, empresa u otra parte con la que el vendedor celebra el contrato.<br><strong>Contrato</strong> significa el pedido contractual para la compra de bienes o servicios."
-                },
-                {
-                    "title": "1. General",
-                    "body": "1.1 Cualquier entrega de bienes y servicios por parte de Nanodrag como vendedor al cliente (“Cliente”) estará sujeta a las Condiciones establecidas en este documento, salvo que se hayan hecho otros acuerdos explícitos. Las condiciones generales del Cliente que sean incompatibles con estas Condiciones solo serán aplicables en la medida en que Nanodrag las haya aprobado expresamente por escrito.<br>1.2 Las reclamaciones contra Nanodrag no podrán ser cedidas a terceros. El artículo 354a del Código de Comercio Alemán (HGB) no se verá afectado.<br>1.3 La venta, reventa y disposición de bienes y servicios, incluida cualquier tecnología o documentación asociada, puede estar sujeta a regulaciones de control de exportaciones alemanas, de la UE, de EE. UU. y de otros países. Cualquier reventa de bienes a países embargados o a personas denegadas o personas que utilicen o puedan utilizar los bienes con fines militares, armas ABC o tecnología nuclear está sujeta a una licencia oficial. El Cliente declara con su pedido que cumple con dichas leyes y regulaciones y que los bienes no se entregarán directa o indirectamente a países que prohíban o restrinjan la importación de dichos bienes. El Cliente declara haber obtenido todas las licencias necesarias para la exportación e importación."
-                },
-                {
-                    "title": "2. Información y Consultoría",
-                    "body": "La información y consultoría relacionada con los bienes y servicios de Nanodrag se proporciona según se considere apropiado a partir de la experiencia existente. Los valores citados, especialmente los datos de rendimiento, representan valores promedio determinados mediante ensayos en condiciones estándar de laboratorio. Nanodrag no asume ningún compromiso de que sus productos cumplan con exactitud los valores citados ni con las áreas de aplicación mencionadas. La sección 10 de estas Condiciones regula cualquier cuestión relativa a la responsabilidad."
-                },
-                {
-                    "title": "3. Precios",
-                    "body": "3.1 Solo serán aplicables los precios indicados en la confirmación del pedido de Nanodrag. Los servicios adicionales se facturarán por separado.<br>3.2 Todos los precios se indican como precios netos y no incluyen el impuesto sobre el valor añadido, que deberá ser abonado adicionalmente por el Cliente en la cuantía establecida por la legislación aplicable.<br>3.3 A menos que se acuerde expresamente lo contrario, los precios se cotizan franco fábrica (ex works) de la empresa Nanodrag que utiliza estas Condiciones. El Cliente asumirá todos los costes adicionales de transporte, costes de embalaje superiores al estándar, tasas públicas (incluidos impuestos retenidos) y derechos."
-                },
-                {
-                    "title": "4. Entrega",
-                    "body": "4.1 A menos que se acuerde expresamente lo contrario, Nanodrag entregará los productos ex works (EXW INCOTERMS 2010) desde la empresa Nanodrag que utiliza estas Condiciones.<br>4.2 Los plazos de entrega solo serán vinculantes si se acuerdan expresamente por escrito. Los plazos de entrega comenzarán en la fecha de la confirmación del pedido por parte de Nanodrag, pero nunca antes de haberse resuelto todos los detalles del pedido, incluida la presentación de los certificados oficiales necesarios. Los plazos de entrega se considerarán cumplidos si se notifica puntualmente la disposición para el envío, incluso si no se puede realizar el despacho de los bienes por causas no imputables a Nanodrag.<br>4.3 Con respecto a los plazos y fechas de entrega que no estén definidos expresamente como fijos en la confirmación del pedido, el Cliente podrá —dos semanas después del vencimiento de dicho plazo o fecha— fijar un plazo de gracia adecuado para la entrega. Nanodrag solo se considerará en mora tras el vencimiento de dicho plazo de gracia.<br>4.4 Sin perjuicio de los derechos de Nanodrag derivados del incumplimiento del Cliente, los plazos y fechas de entrega se entenderán prorrogados por el periodo en que el Cliente incumpla sus obligaciones frente a Nanodrag. En caso de que Nanodrag incumpla sus obligaciones, solo será responsable de los daños conforme a lo dispuesto en la sección 10 de estas Condiciones.<br>4.5 Nanodrag se reserva el derecho de efectuar la entrega utilizando su propia organización de transporte.<br>4.6 Nanodrag podrá realizar entregas y prestaciones parciales si ello no afecta de manera irrazonable al Cliente.<br>4.7 El Cliente podrá rescindir el contrato tras dos plazos de gracia fallidos, salvo que el impedimento sea meramente temporal y un retraso no afecte de manera irrazonable al Cliente.<br>4.8 Cualquier derecho contractual o legal del Cliente para rescindir el contrato que no se ejerza en un plazo razonable fijado por Nanodrag se considerará perdido."
-                },
-                {
-                    "title": "5. Envío, Transmisión del Riesgo",
-                    "body": "5.1 A menos que se acuerde expresamente lo contrario, el envío se realizará siempre por cuenta y riesgo del Cliente. El riesgo se transmitirá al Cliente tan pronto como los bienes se hayan entregado a la persona encargada del envío.<br>5.2 Si el envío se retrasa por causas imputables al Cliente, el riesgo de deterioro, pérdida y destrucción accidental se transmitirá al Cliente en el momento de la notificación de la disponibilidad de los bienes por parte de Nanodrag. Los costes de almacenamiento tras la transmisión del riesgo correrán a cargo del Cliente. Esto no afectará a otros posibles derechos.<br>5.3 Si el Cliente incurre en mora de aceptación, Nanodrag tendrá derecho a reclamar el reembolso de los gastos derivados, y el riesgo de deterioro, pérdida y destrucción accidental se transmitirá al Cliente."
-                },
-                {
-                    "title": "6. Pago",
-                    "body": "6.1 El pago deberá realizarse íntegramente en un plazo de 30 días a partir de la fecha de la factura. El pago se considerará efectuado el día en que Nanodrag reciba la cantidad correspondiente. Las letras de cambio y los cheques no se considerarán como pago hasta que hayan sido efectivamente cobrados y serán aceptados sin obligación de presentación o protesta oportuna.<br>6.2 Inmediatamente en caso de mora —o desde la fecha de vencimiento si el Cliente es un comerciante en el sentido del Código de Comercio Alemán (HGB)—, Nanodrag se reserva el derecho de reclamar un daño mayor real.<br>6.3 El Cliente solo podrá retener o compensar pagos vencidos con sus propias reclamaciones si estas no son controvertidas o han sido reconocidas legalmente.<br>6.4 Todas las cuentas por cobrar de Nanodrag serán exigibles de inmediato en caso de mora en el pago, protesta de una letra de cambio o suspensión de pagos del Cliente, independientemente del plazo de vencimiento de las letras de cambio previamente aceptadas. En cualquiera de estos casos, Nanodrag también podrá realizar las entregas restantes solo contra pago anticipado o prestación de garantía, y si no se realiza dicho pago o garantía dentro de un plazo de dos semanas, cancelar el contrato sin establecer otro plazo adicional. Esto no afecta otros posibles derechos adicionales."
-                },
-                {
-                    "title": "7. Reserva de Dominio",
-                    "body": "7.1 Los bienes entregados seguirán siendo propiedad de Nanodrag (bienes vendidos con reserva de dominio) hasta que se hayan pagado completamente todas las cuentas pendientes, sea cual sea el fundamento legal.<br>7.2 En caso de procesamiento, combinación o mezcla de bienes sujetos a reserva de dominio con bienes del Cliente, Nanodrag tendrá derecho a la copropiedad del nuevo bien en la medida en que el valor facturado de los bienes vendidos con reserva de dominio guarde proporción con el valor de los otros bienes involucrados. Si la copropiedad de Nanodrag quedara anulada debido al procesamiento, combinación o mezcla, el Cliente cede inmediatamente a Nanodrag sus derechos de propiedad sobre el nuevo bien o conjunto resultante en la medida correspondiente al valor de los bienes sujetos a reserva de dominio por parte de Nanodrag. El Cliente será responsable de conservar dichos derechos en nombre de Nanodrag y por su propia cuenta. Cualquier derecho de copropiedad creado como resultado del procesamiento, combinación o mezcla estará sujeto a la cláusula 7.1 de estas Condiciones.<br>7.3 El Cliente podrá revender, procesar, combinar o mezclar con otros bienes, o integrar de otro modo los bienes sujetos a reserva de dominio en operaciones comerciales normales, siempre que no incurra en mora. El Cliente no podrá disponer de otra forma sobre los bienes cuya titularidad conserva Nanodrag. Se deberá notificar de inmediato a Nanodrag cualquier embargo u otra incautación de los bienes por parte de terceros. Todos los costos de intervención correrán a cargo del Cliente si no pueden ser recuperados del tercero. Si el Cliente concede a su comprador un plazo adicional para el pago del precio de venta, deberá reservarse la propiedad de los bienes revendidos bajo las mismas condiciones que aplicó Nanodrag al entregar los bienes con reserva de dominio. El Cliente no podrá revender los bienes en otras condiciones.<br>7.4 El Cliente cede inmediatamente a Nanodrag los créditos derivados de la reventa de bienes inicialmente vendidos con reserva de dominio por Nanodrag. Estos servirán como garantía en sustitución de los bienes con reserva de dominio por el importe equivalente. El Cliente solo estará autorizado a revender dichos bienes si los créditos derivados de ello se transfieren a Nanodrag.<br>7.5 Si el Cliente revende los bienes sujetos a nuestra reserva de dominio junto con bienes de otros proveedores por un precio total determinado, cederá a Nanodrag los créditos de dicha reventa por el importe que figure en la factura de los bienes inicialmente vendidos con reserva de dominio por Nanodrag.<br>7.6 Si un crédito cedido se incluye en una cuenta corriente, el Cliente cederá inmediatamente a Nanodrag la parte del saldo correspondiente al importe de dicho crédito, incluido el saldo final de las operaciones en cuenta corriente.<br>7.7 Hasta que Nanodrag notifique su revocación, el Cliente estará autorizado a cobrar los créditos cedidos a Nanodrag. Nanodrag podrá ejercer dicha revocación si el Cliente no cumple puntualmente sus obligaciones de pago en la relación comercial con Nanodrag. Si se cumplen las condiciones para ejercer el derecho de revocación, el Cliente deberá informar de inmediato a Nanodrag sobre los créditos cedidos y sus respectivos deudores, facilitar todos los datos necesarios para su cobro, entregar toda la documentación relacionada y notificar a los deudores sobre la cesión. Nanodrag se reserva el derecho de informar directamente a los deudores sobre la cesión.<br>7.8 Si el valor de las garantías constituidas a favor de Nanodrag excede el importe de los créditos garantizados en más de un 50 %, el Cliente tendrá derecho a exigir a Nanodrag la liberación de garantías, a elección de Nanodrag.<br>7.9 Si Nanodrag hace valer la reserva de dominio, esto solo se considerará una rescisión del contrato si Nanodrag lo declara expresamente por escrito. El derecho del Cliente a poseer bienes sujetos a reserva de dominio quedará anulado si no cumple con sus obligaciones contractuales."
-                },
-                {
-                    "title": "8. Garantía",
-                    "body": "8.1 Los bienes reclamados como defectuosos deberán devolverse a Nanodrag para su examen en su embalaje original o equivalente. Nanodrag subsanará los defectos si la reclamación de garantía es válida y dentro del período de garantía. Nanodrag decidirá a su discreción si subsana el defecto mediante reparación o reemplazo. Nanodrag solo asumirá los costes necesarios para subsanar el defecto.<br>8.2 Nanodrag tendrá derecho a negarse a subsanar defectos conforme a sus derechos legales. Podrá negarse si el Cliente no ha cumplido con la solicitud de Nanodrag de devolver los bienes reclamados como defectuosos.<br>8.3 El Cliente tendrá derecho a rescindir el contrato o reducir el precio conforme a sus derechos legales. Sin embargo, no podrá hacerlo a menos que haya concedido previamente a Nanodrag dos plazos razonables para subsanar el defecto y estos hayan transcurrido sin éxito, salvo que no sea necesario fijar un plazo. En caso de rescisión, el Cliente será responsable por acciones intencionales o negligentes que causen la destrucción o pérdida de los bienes, así como por no aprovechar los beneficios de los mismos.<br>8.4 Si Nanodrag oculta maliciosamente un defecto o garantiza ciertas cualidades conforme al artículo 444 del Código Civil Alemán (una declaración de que los bienes tendrán ciertas cualidades en el momento de la transferencia del riesgo), los derechos del Cliente se regirán exclusivamente por las disposiciones legales.<br>8.5 Cualquier derecho del Cliente a recibir indemnización estará regulado por lo dispuesto en la sección 10 de estas Condiciones Generales.<br>8.6 Las especificaciones de los bienes de Nanodrag, en particular imágenes, dibujos, datos sobre peso, medida y capacidad incluidos en ofertas y folletos, deben considerarse datos promedio. Estas especificaciones no constituyen una garantía de calidad, sino únicamente una descripción o denominación de los bienes.<br>8.7 A menos que se acuerden expresamente límites de variación en la confirmación del pedido, se permitirán las variaciones habituales en el comercio.<br>8.8 Nanodrag no asumirá responsabilidad alguna por defectos derivados del desgaste normal. El Cliente no tendrá derechos contra Nanodrag respecto a bienes vendidos como de segunda clase o usados.<br>8.9 Toda garantía será inválida si no se observan las instrucciones de uso o mantenimiento, si se realizan modificaciones en las entregas o servicios, si se sustituyen piezas o se utilizan materiales no conformes con las especificaciones originales del producto de Nanodrag, salvo que el Cliente demuestre que el defecto se debió a otra causa.<br>8.10 Siempre que el Cliente sea un comerciante, estará obligado a notificar los defectos a Nanodrag por escrito o por fax.<br>8.11 El plazo de prescripción para reclamaciones por defectos será de 12 meses (24 meses si el Cliente es consumidor). Esto no se aplicará a las reclamaciones por daños corporales o a la salud causados por defectos cuya responsabilidad recae en Nanodrag ni a las reclamaciones por conductas dolosas o gravemente negligentes de Nanodrag."
-                },
-                {
-                    "title": "9. Responsabilidad Limitada",
-                    "body": "9.1 En caso de incumplimiento de obligaciones contractuales, entregas defectuosas o actos ilícitos, Nanodrag solo estará obligado a compensar daños o gastos –sujeto a otras condiciones contractuales o legales de responsabilidad– si ha actuado con dolo o negligencia grave, o en casos de negligencia leve cuando tal negligencia resulte en el incumplimiento de una obligación contractual esencial (una obligación cuyo incumplimiento pone en riesgo el cumplimiento del propósito del contrato). Sin embargo, en caso de negligencia leve, la responsabilidad de Nanodrag se limitará a los daños típicos previsibles al momento de la celebración del contrato.<br>9.2 La responsabilidad de Nanodrag por pérdidas causadas por retraso en la entrega debido a negligencia leve estará limitada al 5% del precio de compra acordado.<br>9.3 Las exclusiones y limitaciones de responsabilidad de las secciones 9.1 y 9.2 no se aplicarán en caso de una garantía de calidad conforme al artículo 444 del Código Civil Alemán (ver sección 9.4), ni en caso de ocultamiento doloso de un defecto, ni en caso de daños resultantes de fallecimiento, lesiones personales o daños a la salud, ni cuando la legislación sobre responsabilidad del producto imponga responsabilidades que no pueden ser excluidas.<br>9.4 El plazo de prescripción para reclamaciones contra Nanodrag –independientemente del fundamento legal– será de 12 meses (24 meses si el Cliente es consumidor) desde la fecha de entrega al Cliente, y en caso de reclamaciones extracontractuales, 12 meses (24 meses si el Cliente es consumidor) desde la fecha en que el Cliente tenga o podría haber tenido conocimiento de los hechos que dan lugar a la reclamación y de la persona responsable, a menos que haya actuado con negligencia grave. Estas disposiciones no se aplicarán en caso de incumplimiento intencionado o gravemente negligente ni en los casos contemplados en la sección 9.3.<br>9.5 Si el Cliente revende los bienes adquiridos a Nanodrag y el comprador final es un consumidor, el plazo de prescripción para cualquier acción de recurso contra Nanodrag será el establecido legalmente."
-                },
-                {
-                    "title": "10. Derechos de Propiedad Industrial y Derechos de Autor",
-                    "body": "10.1 En caso de que se presenten reclamaciones contra el Cliente por infracción de un derecho de propiedad industrial o de autor debido al uso de entregas o servicios suministrados por Nanodrag conforme al uso definido contractualmente, Nanodrag se responsabilizará de obtener el derecho para que el Cliente pueda continuar utilizando dichas entregas o servicios, siempre que el Cliente notifique inmediatamente por escrito dichas reclamaciones de terceros y se reserven los derechos de Nanodrag de adoptar todas las medidas defensivas y extrajudiciales adecuadas. Si, a pesar de estas medidas, resulta imposible continuar utilizando las entregas o servicios suministrados por Nanodrag en condiciones económicas razonables, se considerará acordado que Nanodrag, a su discreción, podrá modificar o reemplazar dicha entrega o servicio para eliminar la deficiencia legal, o bien retirar dicha entrega o servicio reembolsando el precio de venta previamente pagado a Nanodrag, deduciendo una cantidad razonable en función de la antigüedad del bien o servicio.<br>10.2 El Cliente no tendrá más reclamaciones por supuestas infracciones de derechos de propiedad industrial o de autor, salvo que Nanodrag haya incumplido obligaciones contractuales esenciales o haya actuado con dolo o negligencia grave. Nanodrag no tendrá obligaciones conforme a la sección 10.1 si las infracciones son causadas por el uso de las entregas o servicios de Nanodrag de forma distinta a la definida contractualmente o por su operación junto con productos o servicios no suministrados por Nanodrag."
-                },
-                {
-                    "title": "11. Confidencialidad",
-                    "body": "11.1 Salvo estipulación expresa por escrito en contrario, ninguna información proporcionada a Nanodrag en relación con pedidos será considerada confidencial, a menos que su naturaleza confidencial sea evidente.<br>11.2 Nanodrag señala que los datos personales relacionados con la relación contractual podrán ser almacenados por Nanodrag y transferidos a empresas asociadas del Grupo Nanodrag."
-                }
-            ]
-        },
-        DE: {
-            pageTitle: 'Allgemeine Verkaufsbedingungen',
-            metaDescription: 'Lesen Sie die vollständigen Allgemeinen Geschäftsbedingungen von NanoDrag mit rechtlichen Definitionen, Preisen, Garantien und Haftungshinweisen.',
-            heroTitle: 'Allgemeine Verkaufsbedingungen',
-            sections: [
-                {
-                    "title": "Begriffsbestimmungen",
-                    "body": "<strong>Nanodrag</strong> bezeichnet die Nanodrag Technology GmbH, das Unternehmen, das die Waren oder Dienstleistungen liefert, oder eine Tochtergesellschaft.<br><strong>Kunde</strong> bezeichnet die natürliche oder juristische Person oder sonstige Partei, mit der der Verkäufer einen Vertrag schließt.<br><strong>Vertrag</strong> bezeichnet die vertragliche Bestellung zum Kauf von Waren oder Dienstleistungen."
-                },
-                {
-                    "title": "1. Allgemeines",
-                    "body": "1.1 Jede Lieferung von Waren und Dienstleistungen durch Nanodrag als Verkäufer an den Kunden („Kunde“) unterliegt den nachstehenden Allgemeinen Geschäftsbedingungen, sofern keine abweichenden Vereinbarungen ausdrücklich getroffen wurden. Allgemeinen Geschäftsbedingungen des Kunden, die von diesen Bedingungen abweichen, wird nur Geltung beigemessen, wenn Nanodrag diesen ausdrücklich schriftlich zugestimmt hat.<br>1.2 Ansprüche gegen Nanodrag dürfen nicht an Dritte abgetreten werden. § 354a HGB bleibt hiervon unberührt.<br>1.3 Der Verkauf, Weiterverkauf und die Entsorgung von Waren und Dienstleistungen einschließlich etwaiger zugehöriger Technologie oder Dokumentation kann den deutschen, EU- und US-amerikanischen Exportkontrollvorschriften sowie denen weiterer Länder unterliegen. Der Weiterverkauf in Embargoländer oder an gesperrte Personen oder an Personen, die die Waren für militärische Zwecke, ABC-Waffen oder Nukleartechnologie verwenden oder verwenden könnten, unterliegt einer behördlichen Genehmigung. Der Kunde erklärt mit seiner Bestellung die Einhaltung solcher Gesetze und Vorschriften und dass die Waren weder direkt noch indirekt in Länder geliefert werden, die deren Einfuhr verbieten oder einschränken. Der Kunde erklärt, alle für den Export und Import erforderlichen Genehmigungen eingeholt zu haben."
-                },
-                {
-                    "title": "2. Informationen, Beratung",
-                    "body": "Informationen und Beratungen in Bezug auf Waren und Dienstleistungen von Nanodrag erfolgen nach bestem Wissen und auf Grundlage bestehender Erfahrungen. Alle dabei angegebenen Werte, insbesondere Leistungsdaten, stellen Durchschnittswerte dar, die unter Standardlaborbedingungen ermittelt wurden. Nanodrag übernimmt keine Verpflichtung, dass die Produkte exakt den angegebenen Werten oder Anwendungsbereichen entsprechen. Fragen der Haftung regelt Abschnitt 10 dieser Bedingungen."
-                },
-                {
-                    "title": "3. Preise",
-                    "body": "3.1 Es gelten ausschließlich die in der Auftragsbestätigung von Nanodrag angegebenen Preise. Zusatzleistungen werden gesondert in Rechnung gestellt.<br>3.2 Alle Preise verstehen sich als Nettopreise und enthalten keine gesetzliche Mehrwertsteuer, die vom Kunden zusätzlich in gesetzlicher Höhe zu entrichten ist.<br>3.3 Sofern nicht ausdrücklich anders vereinbart, gelten die Preise ab Werk des Unternehmens Nanodrag, das diese Bedingungen verwendet. Der Kunde trägt sämtliche zusätzlichen Frachtkosten, Verpackungskosten über die Standardverpackung hinaus, öffentliche Abgaben (einschließlich Quellensteuer) und Zölle."
-                },
-                {
-                    "title": "4. Lieferung",
-                    "body": "4.1 Sofern nicht ausdrücklich anders vereinbart, liefert Nanodrag ab Werk (EXW INCOTERMS 2010) des Unternehmens Nanodrag, das diese Bedingungen verwendet.<br>4.2 Lieferfristen sind nur verbindlich, wenn sie ausdrücklich schriftlich vereinbart wurden. Die Fristen beginnen mit dem Datum der Auftragsbestätigung durch Nanodrag, jedoch niemals vor Klärung aller für die Bestellung relevanten Details, einschließlich der Vorlage etwaiger erforderlicher behördlicher Genehmigungen. Eine Lieferfrist gilt als eingehalten, wenn die Versandbereitschaft rechtzeitig mitgeteilt wird, selbst wenn die Ware aus von Nanodrag nicht zu vertretenden Gründen nicht rechtzeitig versendet werden kann.<br>4.3 Bei nicht ausdrücklich als fest vereinbarten Lieferfristen kann der Kunde zwei Wochen nach Ablauf der Lieferfrist eine angemessene Nachfrist setzen. Ein Verzug von Nanodrag liegt erst nach Ablauf dieser Nachfrist vor.<br>4.4 Unbeschadet der Rechte von Nanodrag aus einem Verzug des Kunden verlängern sich Lieferfristen und -termine um den Zeitraum, in dem der Kunde seinen Verpflichtungen gegenüber Nanodrag nicht nachkommt. Bei einem Versäumnis seitens Nanodrag haftet das Unternehmen nur im Rahmen von Abschnitt 10 dieser Bedingungen.<br>4.5 Nanodrag behält sich vor, Lieferungen mit eigenem Lieferservice durchzuführen.<br>4.6 Teillieferungen und Teilleistungen sind zulässig, sofern sie dem Kunden zumutbar sind.<br>4.7 Der Kunde kann nach zwei erfolglosen Nachfristen vom Vertrag zurücktreten, es sei denn, das Leistungshindernis ist nur vorübergehend und eine Verzögerung ist für den Kunden nicht unzumutbar.<br>4.8 Vertrags- oder gesetzliche Rücktrittsrechte des Kunden verfallen, wenn sie nicht innerhalb einer von Nanodrag gesetzten angemessenen Frist ausgeübt werden."
-                },
-                {
-                    "title": "5. Versand, Gefahrübergang",
-                    "body": "5.1 Sofern nicht ausdrücklich anders vereinbart, erfolgt der Versand stets auf Gefahr des Kunden. Die Gefahr geht auf den Kunden über, sobald die Ware der mit dem Versand beauftragten Person übergeben wurde.<br>5.2 Verzögert sich der Versand aus vom Kunden zu vertretenden Gründen, geht die Gefahr des zufälligen Untergangs, Verlusts oder der Verschlechterung der Ware mit Anzeige der Versandbereitschaft auf den Kunden über. Nach Gefahrübergang anfallende Lagerkosten trägt der Kunde. Weitere Ansprüche bleiben unberührt.<br>5.3 Gerät der Kunde in Annahmeverzug, ist Nanodrag berechtigt, Ersatz der durch die Verzögerung entstandenen Kosten zu verlangen. Auch in diesem Fall geht die Gefahr des zufälligen Untergangs, Verlusts oder der Verschlechterung auf den Kunden über."
-                },
-                {
-                    "title": "6. Zahlung",
-                    "body": "6.1 Die Zahlung ist innerhalb von 30 Tagen nach Rechnungsdatum vollständig zu leisten. Eine Zahlung gilt als erfolgt, sobald der fällige Betrag bei Nanodrag eingegangen ist. Wechsel und Schecks gelten erst nach Einlösung als Zahlung und werden ohne Verpflichtung zur rechtzeitigen Vorlage und Protestannahme akzeptiert.<br>6.2 Bei Zahlungsverzug – oder ab Fälligkeit, wenn der Kunde Kaufmann im Sinne des HGB ist – ist Nanodrag berechtigt, einen höheren tatsächlichen Verzugsschaden geltend zu machen.<br>6.3 Der Kunde darf fällige Zahlungen nur mit unbestrittenen oder rechtskräftig festgestellten Gegenforderungen aufrechnen oder zurückhalten.<br>6.4 Sämtliche Forderungen von Nanodrag werden sofort fällig, wenn sich der Kunde im Zahlungsverzug befindet, ein Wechselprotest vorliegt oder der Kunde seine Zahlungen einstellt, unabhängig von der Laufzeit etwaiger bereits akzeptierter Wechsel. In diesen Fällen ist Nanodrag berechtigt, ausstehende Lieferungen nur gegen Vorauszahlung oder Sicherheitsleistung durchzuführen. Erfolgt diese nicht innerhalb von zwei Wochen, kann Nanodrag vom Vertrag zurücktreten. Weitere Ansprüche bleiben unberührt."
-                },
-                {
-                    "title": "7. Eigentumsvorbehalt",
-                    "body": "7.1 Die gelieferten Waren bleiben bis zur vollständigen Bezahlung sämtlicher Forderungen aus der Geschäftsbeziehung Eigentum von Nanodrag.<br>7.2 Bei Verarbeitung, Verbindung oder Vermischung der unter Eigentumsvorbehalt stehenden Waren mit anderen, dem Kunden gehörenden Waren, steht Nanodrag ein Miteigentumsanteil an der neuen Sache zu, entsprechend dem Verhältnis des Rechnungswerts der Vorbehaltsware zum Wert der anderen verwendeten Waren. Erlischt das Miteigentum durch Verarbeitung, Verbindung oder Vermischung, überträgt der Kunde bereits jetzt die ihm zustehenden Eigentumsrechte an der neuen Sache in Höhe des Rechnungswerts der Vorbehaltsware an Nanodrag und verwahrt diese unentgeltlich für Nanodrag.<br>7.3 Der Kunde darf die Vorbehaltsware im ordentlichen Geschäftsgang weiterveräußern, verarbeiten oder vermischen, solange er nicht in Verzug ist. Andere Verfügungen über die Ware sind unzulässig. Verpfändungen oder Sicherungsübereignungen sind unzulässig. Der Kunde hat Nanodrag über Zwangsvollstreckungsmaßnahmen Dritter in die Vorbehaltsware unverzüglich schriftlich zu unterrichten. Der Kunde trägt alle Kosten, die zur Aufhebung des Zugriffs und zur Wiederbeschaffung der Ware aufgewendet werden müssen, soweit diese nicht von Dritten erstattet werden.<br>7.4 Der Kunde tritt sämtliche Forderungen aus der Weiterveräußerung der Vorbehaltsware schon jetzt in Höhe des Rechnungswerts der Vorbehaltsware an Nanodrag ab. Diese Abtretung dient der Sicherung in demselben Umfang wie die Vorbehaltsware.<br>7.5 Wird die Vorbehaltsware vom Kunden zusammen mit anderen, nicht Nanodrag gehörenden Waren zu einem Gesamtpreis veräußert, tritt der Kunde schon jetzt seine Forderung aus der Weiterveräußerung in Höhe des Anteils der Vorbehaltsware an Nanodrag ab.<br>7.6 Wird die abgetretene Forderung in ein Kontokorrent aufgenommen, tritt der Kunde seine Forderung aus dem Kontokorrentverhältnis in Höhe des Betrags ab, der dem ursprünglich abgetretenen Forderungsbetrag entspricht.<br>7.7 Der Kunde ist bis zum Widerruf durch Nanodrag berechtigt, die an Nanodrag abgetretenen Forderungen einzuziehen. Der Widerruf ist zulässig, wenn der Kunde seinen Zahlungsverpflichtungen nicht ordnungsgemäß nachkommt. Nach Widerruf hat der Kunde Nanodrag alle zur Geltendmachung der Forderung notwendigen Angaben zu machen, Unterlagen auszuhändigen und den Schuldnern die Abtretung mitzuteilen.<br>7.8 Übersteigt der realisierbare Wert der für Nanodrag bestehenden Sicherheiten die Forderungen von Nanodrag insgesamt um mehr als 50 %, ist Nanodrag auf Verlangen des Kunden zur Freigabe von Sicherheiten nach eigener Wahl verpflichtet.<br>7.9 Die Geltendmachung des Eigentumsvorbehalts durch Nanodrag gilt nur dann als Rücktritt vom Vertrag, wenn dies ausdrücklich schriftlich erklärt wird. Das Besitzrecht des Kunden an der Vorbehaltsware erlischt, wenn er seine vertraglichen Verpflichtungen nicht erfüllt."
-                },
-                {
-                    "title": "8. Gewährleistung",
-                    "body": "8.1 Die als mangelhaft beanstandeten Waren sind in der Originalverpackung oder einer gleichwertigen Verpackung an Nanodrag zur Prüfung zurückzusenden. Nanodrag wird Mängel beheben, sofern der Gewährleistungsanspruch berechtigt und innerhalb der Gewährleistungsfrist geltend gemacht wurde. Es liegt im Ermessen von Nanodrag, ob der Mangel durch Reparatur oder Ersatzlieferung behoben wird. Nanodrag übernimmt nur die zur Mängelbehebung erforderlichen Kosten.<br>8.2 Nanodrag ist berechtigt, die Mängelbeseitigung gemäß den gesetzlichen Vorschriften abzulehnen. Eine Mängelbeseitigung kann auch abgelehnt werden, wenn der Kunde der Aufforderung von Nanodrag zur Rücksendung der beanstandeten Ware nicht nachkommt.<br>8.3 Der Kunde ist berechtigt, vom Vertrag zurückzutreten oder den Kaufpreis zu mindern, soweit dies gesetzlich vorgesehen ist. Der Kunde ist jedoch nur dann zum Rücktritt oder zur Minderung berechtigt, wenn er Nanodrag zuvor zweimal eine angemessene Frist zur Mängelbeseitigung gesetzt hat und diese Fristen erfolglos verstrichen sind, es sei denn, eine Fristsetzung ist entbehrlich. Im Falle des Rücktritts haftet der Kunde für vorsätzliche oder fahrlässige Beschädigungen oder Verluste sowie für die unterlassene Nutzung der Ware.<br>8.4 Hat Nanodrag einen Mangel arglistig verschwiegen oder eine Beschaffenheitsgarantie gemäß § 444 BGB übernommen, richten sich die Rechte des Kunden ausschließlich nach den gesetzlichen Bestimmungen.<br>8.5 Etwaige Ansprüche des Kunden auf Schadensersatz oder Aufwendungsersatz richten sich nach den Bestimmungen in Abschnitt 9 dieser Allgemeinen Geschäftsbedingungen.<br>8.6 Angaben zu den Produkten von Nanodrag, insbesondere Abbildungen, Zeichnungen, Gewichts-, Maß- und Leistungsangaben in Angeboten und Broschüren, sind als Durchschnittswerte zu verstehen. Solche Angaben stellen keine zugesicherten Eigenschaften dar, sondern dienen lediglich der Beschreibung oder Kennzeichnung der Produkte.<br>8.7 Sofern im Auftrag nicht ausdrücklich Abweichungstoleranzen vereinbart wurden, sind handelsübliche Abweichungen zulässig.<br>8.8 Für Mängel, die durch normale Abnutzung entstehen, übernimmt Nanodrag keine Haftung. Bei als mindere Qualität oder gebrauchte Ware verkauften Produkten bestehen gegenüber Nanodrag keine Mängelansprüche.<br>8.9 Eine Gewährleistung entfällt, wenn Betriebs- oder Wartungsanweisungen nicht beachtet werden, Änderungen an den Lieferungen oder Leistungen vorgenommen werden, Teile ersetzt oder Materialien verwendet werden, die nicht den Originalspezifikationen von Nanodrag entsprechen, es sei denn, der Kunde weist nach, dass der Mangel nicht hierauf zurückzuführen ist.<br>8.10 Ist der Kunde Kaufmann, so hat er Mängel schriftlich oder per Fax anzuzeigen.<br>8.11 Die Verjährungsfrist für Mängelansprüche beträgt 12 Monate (bei Verbrauchern 24 Monate). Dies gilt nicht für Schadensersatzansprüche des Kunden wegen Verletzung von Leben, Körper oder Gesundheit infolge eines Mangels, für den Nanodrag verantwortlich ist, oder für Schadensersatzansprüche aufgrund vorsätzlichen oder grob fahrlässigen Verhaltens seitens Nanodrag."
-                },
-                {
-                    "title": "9. Haftungsbeschränkung",
-                    "body": "9.1 Bei Verletzungen vertraglicher Pflichten, mangelhafter Lieferung oder unerlaubter Handlung haftet Nanodrag – vorbehaltlich anderer vertraglicher oder gesetzlicher Haftungsvoraussetzungen – nur bei Vorsatz oder grober Fahrlässigkeit oder bei einfacher Fahrlässigkeit, wenn dadurch eine wesentliche Vertragspflicht verletzt wurde (eine Pflicht, deren Verletzung die Erreichung des Vertragszwecks gefährdet). Im Falle einfacher Fahrlässigkeit ist die Haftung von Nanodrag jedoch auf vorhersehbare, vertragstypische Schäden begrenzt.<br>9.2 Die Haftung von Nanodrag für Schäden aufgrund verspäteter Lieferung infolge einfacher Fahrlässigkeit ist auf 5 % des vereinbarten Kaufpreises begrenzt.<br>9.3 Die in Abschnitt 9.1 – 9.2 genannten Haftungsausschlüsse und -beschränkungen gelten nicht bei einer Beschaffenheitsgarantie im Sinne des § 444 BGB (siehe Abschnitt 9.4), bei arglistigem Verschweigen eines Mangels, bei Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie bei gesetzlich vorgeschriebener, nicht abdingbarer Produkthaftung.<br>9.4 Die Verjährungsfrist für Ansprüche gegen Nanodrag – gleich aus welchem Rechtsgrund – beträgt 12 Monate (bei Verbrauchern 24 Monate) ab Lieferung an den Kunden. Bei deliktischen Ansprüchen beträgt die Verjährungsfrist 12 Monate (bei Verbrauchern 24 Monate) ab dem Zeitpunkt, an dem der Kunde von den anspruchsbegründenden Umständen und der haftenden Person Kenntnis erlangt oder ohne grobe Fahrlässigkeit hätte erlangen müssen. Diese Regelung gilt nicht bei vorsätzlicher oder grob fahrlässiger Pflichtverletzung sowie in den in Abschnitt 9.3 genannten Fällen.<br>9.5 Ist der Kunde Zwischenhändler und erfolgt der Endverkauf an einen Verbraucher, so gelten für Rückgriffsansprüche des Kunden gegen Nanodrag die gesetzlichen Verjährungsfristen."
-                },
-                {
-                    "title": "10. Gewerbliche Schutzrechte und Urheberrechte",
-                    "body": "10.1 Wird der Kunde aufgrund der vertragsgemäßen Nutzung der von Nanodrag gelieferten Produkte oder Dienstleistungen wegen der Verletzung eines gewerblichen Schutzrechts oder Urheberrechts in Anspruch genommen, so wird Nanodrag dem Kunden das Recht zum weiteren Gebrauch verschaffen, sofern der Kunde Nanodrag unverzüglich schriftlich über derartige Ansprüche Dritter informiert und Nanodrag sämtliche Verteidigungsmaßnahmen – sowohl gerichtlich als auch außergerichtlich – vorbehalten bleiben. Ist es unter wirtschaftlich vertretbaren Bedingungen nicht möglich, die vertragsgemäße Nutzung der Lieferung oder Leistung aufrechtzuerhalten, ist Nanodrag berechtigt, die betroffene Lieferung oder Leistung nach eigener Wahl zu ändern oder zu ersetzen, um die Rechtsverletzung zu beseitigen, oder die Lieferung oder Leistung zurückzunehmen und den Kaufpreis abzüglich eines Nutzungsabschlags zu erstatten.<br>10.2 Weitere Ansprüche des Kunden wegen der Verletzung gewerblicher Schutzrechte oder Urheberrechte bestehen nicht, sofern Nanodrag keine wesentlichen Vertragspflichten vorsätzlich oder grob fahrlässig verletzt hat. Eine Haftung von Nanodrag gemäß Abschnitt 10.1 besteht insbesondere nicht, wenn die Rechtsverletzung durch eine nicht vertragsgemäße Nutzung der Lieferung oder Leistung oder durch deren Kombination mit anderen nicht von Nanodrag gelieferten Produkten oder Dienstleistungen verursacht wurde."
-                },
-                {
-                    "title": "11. Vertraulichkeit",
-                    "body": "11.1 Sofern nicht ausdrücklich schriftlich anders vereinbart, gelten Informationen, die dem Kunden im Zusammenhang mit Bestellungen an Nanodrag übermittelt werden, nicht als vertraulich, es sei denn, deren vertraulicher Charakter ist offensichtlich.<br>11.2 Nanodrag weist darauf hin, dass personenbezogene Daten im Zusammenhang mit der Vertragsbeziehung gespeichert und an mit Nanodrag verbundene Unternehmen innerhalb der Nanodrag-Gruppe übermittelt werden können."
-                }
-            ]
-        },
         TR: {
             pageTitle: 'Genel Satış Koşulları',
             metaDescription: 'NanoDrag\'ın tam Genel İşletme Koşullarını yasal tanımlar, fiyatlandırma, garantiler ve sorumluluk beyanları ile okuyun.',
@@ -238,61 +128,6 @@ exports.getTearmCondition = (req, res, next) => {
                 }
             ]
         },
-        FR: {
-            pageTitle: 'Conditions Générales de Vente',
-            metaDescription: 'Lisez les Conditions Générales Complètes de NanoDrag, y compris les définitions légales, la tarification, les garanties et les clauses de responsabilité.',
-            heroTitle: 'Conditions Générales de Vente',
-            sections: [
-                {
-                    "title": "Termes",
-                    "body": "<strong>Nanodrag</strong> désigne la société Nanodrag Technology GmbH ou une de ses filiales, qui fournit des biens ou des services en tant que vendeur.<br><strong>Client</strong> désigne la personne physique ou morale ou toute autre partie contractante qui conclut un contrat avec le vendeur.<br><strong>Contrat</strong> désigne la commande contractuelle passée pour l'achat de biens ou de services."
-                },
-                {
-                    "title": "1. Dispositions Générales",
-                    "body": "1.1 Toutes les livraisons de biens et de services effectuées par Nanodrag en tant que vendeur au client sont soumises aux présentes Conditions Générales de Vente, sauf accord contraire explicite. Les conditions générales du client qui diffèrent de celles-ci ne sont valables qu'avec l'approbation écrite de Nanodrag.<br>1.2 Les réclamations du client contre Nanodrag ne peuvent être cédées à des tiers. L'article 354a du HGB n'est pas affecté.<br>1.3 La vente, la revente et l'élimination des biens et services peuvent être soumises aux lois d'exportation allemandes, de l'UE et des États-Unis ainsi qu'à d'autres lois nationales. La revente vers des pays sous embargo ou à des personnes ou entités interdites, ou à des personnes qui utilisent ou pourraient utiliser les biens à des fins militaires, des armes NBC ou de la technologie nucléaire, est soumise à une autorisation officielle. Le client déclare, par la présente commande, qu'il se conformera à ces lois et règlements et que les biens ne seront pas livrés directement ou indirectement à des pays qui interdisent ou restreignent l'importation, ni à des personnes qui utilisent ou pourraient utiliser les biens à des fins militaires, des armes NBC ou de la technologie nucléaire. Le client déclare qu'il a obtenu toutes les autorisations nécessaires pour l'exportation et l'importation."
-                },
-                {
-                    "title": "2. Informations et Conseils",
-                    "body": "Les informations et conseils concernant les biens et services de Nanodrag sont fournis au mieux des connaissances et de l'expérience actuelles. Toutes les valeurs indiquées, en particulier les données de performance, sont des valeurs moyennes déterminées dans des conditions de laboratoire standard. Nanodrag ne garantit pas que les produits correspondent exactement aux valeurs ou aux domaines d'application indiqués. Les questions de responsabilité sont régies par la section 10 des présentes conditions."
-                },
-                {
-                    "title": "3. Prix",
-                    "body": "3.1 Seuls les prix indiqués dans la confirmation de commande de Nanodrag sont valables. Les services supplémentaires sont facturés séparément.<br>3.2 Tous les prix sont des prix nets et n'incluent pas la TVA légale ; celle-ci est un montant que le client doit payer en sus au taux légal.<br>3.3 Sauf accord contraire explicite, les prix sont valables à partir de l'usine de la société Nanodrag utilisant ces conditions (EXW INCOTERMS 2010). Le client paie tous les frais supplémentaires de transport, d'emballage, de taxes publiques (y compris la retenue à la source) et de douane au-delà de l'emballage standard."
-                },
-                {
-                    "title": "4. Livraison",
-                    "body": "4.1 Sauf accord contraire explicite, Nanodrag effectue la livraison à partir de l'usine de la société Nanodrag utilisant ces conditions (EXW INCOTERMS 2010).<br>4.2 Les délais de livraison ne sont contraignants que s'ils ont été expressément convenus par écrit. Les délais commencent à partir de la date de la confirmation de commande de Nanodrag, mais ne commencent jamais avant que tous les détails relatifs à la commande, y compris la fourniture des autorisations officielles nécessaires, n'aient été clarifiés. Le délai de livraison est considéré comme respecté même si les marchandises ne peuvent pas être expédiées à temps.<br>4.3 Sauf pour les délais de livraison expressément fixés, le client doit accorder à Nanodrag un délai supplémentaire raisonnable deux semaines après l'expiration du délai de livraison."
-                },
-                {
-                    "title": "5. Transport, Transfert de Risque",
-                    "body": "5.1 Sauf accord contraire explicite, le transport est toujours aux risques du client. Le risque est transféré au client lorsque les marchandises sont remises à la personne chargée du transport.<br>5.2 Si le transport est retardé pour des raisons imputables au client, le risque de perte, de dommage ou de détérioration fortuite des marchandises est transféré au client dès que Nanodrag informe le client que les marchandises sont prêtes pour l'expédition. Les coûts de stockage survenant après le transfert du risque sont à la charge du client. Les autres réclamations restent réservées.<br>5.3 Si le client se trouve dans une situation de refus d'acceptation, Nanodrag a le droit de réclamer une indemnisation pour les frais résultant du refus d'acceptation."
-                },
-                {
-                    "title": "6. Paiement",
-                    "body": "6.1 Le paiement doit être effectué intégralement dans les 30 jours suivant la date de facturation. Le paiement est considéré comme effectué lorsque le montant dû parvient à Nanodrag. Les lettres de change et les chèques ne sont considérés comme un paiement qu'après encaissement et sont acceptés sans obligation de présentation ou d'acceptation en temps voulu.<br>6.2 En cas de retard de paiement, Nanodrag se réserve le droit de facturer des intérêts de retard au taux légal en vigueur. Les frais de recouvrement sont à la charge du client."
-                },
-                {
-                    "title": "7. Responsabilité",
-                    "body": "7.1 La responsabilité de Nanodrag est limitée aux dommages directs et prévisibles résultant d'une violation des obligations contractuelles. Nanodrag n'est pas responsable des dommages indirects, consécutifs ou accessoires, y compris, mais sans s'y limiter, la perte de profits, la perte d'exploitation ou la perte de données.<br>7.2 En cas de responsabilité de Nanodrag, celle-ci est limitée au montant total payé par le client pour les marchandises concernées, sauf en cas de faute intentionnelle ou de négligence grave de la part de Nanodrag."
-                },
-                {
-                    "title": "8. Dispositions Finales",
-                    "body": "8.1 Les présentes conditions générales de vente et toutes les relations entre Nanodrag et le client sont régies par le droit allemand, à l'exclusion de la Convention des Nations Unies sur les contrats de vente internationale de marchandises (CVIM).<br>8.2 Si une disposition des présentes conditions générales de vente est ou devient invalide ou inapplicable, cela n'affectera pas la validité des autres dispositions. La disposition invalide ou inapplicable sera remplacée par une disposition valide et applicable qui se rapproche le plus de l'intention économique de la disposition invalide ou inapplicable."
-                },
-                {
-                    "title": "9. Juridiction Compétente",
-                    "body": "Le tribunal compétent pour tous les litiges découlant de ou en relation avec les présentes conditions générales de vente est, si le client est un commerçant, le siège social de Nanodrag. Nanodrag a également le droit d'intenter une action contre le client à son siège social."
-                },
-                {
-                    "title": "10. Protection des Données",
-                    "body": "10.1 Sauf accord écrit contraire, les informations transmises au client dans le cadre des commandes avec Nanodrag ne sont pas considérées comme confidentielles, à moins que leur caractère confidentiel ne soit évident.<br>10.2 Nanodrag indique que des données personnelles sont stockées dans le cadre de la relation contractuelle et peuvent être transmises aux sociétés affiliées du groupe Nanodrag."
-                },
-                {
-                    "title": "11. Confidentialité",
-                    "body": "11.1 Sauf accord écrit contraire, les informations transmises au client dans le cadre des commandes avec Nanodrag ne sont pas considérées comme confidentielles, à moins que leur caractère confidentiel ne soit évident.<br>11.2 Nanodrag indique que des données personnelles sont stockées dans le cadre de la relation contractuelle et peuvent être transmises aux sociétés affiliées du groupe Nanodrag."
-                }
-            ]
-        }
     };
 
 
@@ -660,175 +495,7 @@ The current version of this Privacy Policy is always available at <a class="high
         },
 
 
-        ES: {
-            pageTitle: "Política de Privacidad",
-            metaDescription: "Lea la política de privacidad de DragLab y descubra cómo recopilamos, usamos y protegemos su información.",
-            dataPolicyTitle: "Política de Protección de Datos",
-            status: "Estado:",
-            statusDate: "02 - Última actualización: junio de 2025",
-            contactInfo: `
-                    DragLab Technology GmbH<br>
-                    Mergenthalerallee 10-12<br>
-                    D-65760 Eschborn, Alemania<br>
-                    Tel: +49 6196 400816<br>
-                    Fax: +49 6196 400910<br>
-                    Correo electrónico: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>
-                    Sitio web: <a href="https://www.drag-lab.de">www.drag-lab.de</a><br>
-                    Oficina central: Eschborn<br>
-                    Registro mercantil: Amtsgericht Eschborn - HRB 97258<br>
-                    Forma jurídica: Sociedad de responsabilidad limitada (GmbH)<br>
-                    Registro comercial: Eschborn HRB 97258<br>
-                    Lugar de registro: Eschborn<br>
-                    `,
-            sections: [
-                {
-                    "title": "1. Recopilación de información general",
-                    "body": "Cuando visitas nuestro sitio web, cierta información general se recopila y almacena automáticamente en archivos de registro del servidor. Esto puede incluir:\n<ul>\n<li>Tipo y versión del navegador</li>\n<li>Sistema operativo utilizado</li>\n<li>URL de referencia</li>\n<li>Nombre del host del ordenador que accede (dirección IP)</li>\n<li>Fecha y hora de la solicitud del servidor</li>\n<li>Otros datos similares necesarios para el funcionamiento seguro y estable del sitio web</li>\n</ul>\n<br>\nEsta información es técnicamente necesaria para garantizar una conexión fluida, la seguridad del sistema y la entrega adecuada del contenido del sitio.\n<br>\nAunque estos datos no identifican directamente a una persona específica, pueden considerarse datos personales según la legislación de protección de datos aplicable.\n<br><br>\n<strong>Base legal:</strong> El tratamiento de estos datos se basa en el Art. 6(1)(f) del RGPD. Nuestro interés legítimo radica en mantener la funcionalidad, seguridad y optimización de nuestro sitio web.\n<br><br>\n<strong>Duración del almacenamiento:</strong> Los datos de registro se almacenan temporalmente y se eliminan automáticamente después de un máximo de 14 días, a menos que se requiera una retención más prolongada por motivos de seguridad o legales."
-                },
-                {
-                    "title": "2. Cookies",
-                    "body": "Utilizamos cookies en nuestro sitio web. Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas nuestro sitio. Nos ayudan a ofrecer, mejorar y personalizar nuestros servicios.\n<br><br>\nDistinguimos entre:\n<ul>\n<li><span class=\"text-bold\">Cookies esenciales:</span> Requeridas para el funcionamiento básico del sitio web (por ejemplo, configuración de idioma, gestión de sesiones).</li>\n<li><span class=\"text-bold\">Cookies analíticas:</span> Utilizadas para recopilar datos anónimos sobre cómo los usuarios interactúan con el sitio (por ejemplo, Google Analytics).</li>\n<li><span class=\"text-bold\">Cookies de marketing:</span> Utilizadas por terceros para mostrar anuncios personalizados o rastrear el comportamiento del usuario en diferentes sitios web.</li>\n</ul>\n<br>\n<span class=\"text-bold\">Base legal:</span>\n<ul>\n<li>Las cookies esenciales se procesan en base a nuestro interés legítimo en garantizar la funcionalidad del sitio web (Art. 6(1)(f) RGPD).</li>\n<li>Las demás cookies (analíticas, marketing) se procesan solo con tu consentimiento explícito (Art. 6(1)(a) RGPD), que proporcionas a través de nuestro banner de cookies.</li>\n</ul>\n<br>\nPuedes gestionar o retirar tu consentimiento en cualquier momento mediante el enlace de configuración de cookies al final de nuestro sitio web.\n<br><br>\nLa mayoría de los navegadores aceptan cookies por defecto. Puedes configurar tu navegador para rechazarlas o notificarte antes de que se almacenen. Sin embargo, desactivar las cookies puede afectar la funcionalidad total del sitio.\n<br><br>\nPara más información, consulta nuestra [Política de Cookies]."
-                },
-                {
-                    "title": "3. Boletín informativo",
-                    "body": "Si te suscribes a nuestro boletín informativo, utilizaremos los datos personales que proporciones (normalmente tu dirección de correo electrónico) exclusivamente para enviarte información sobre nuestra empresa, productos, servicios y actualizaciones.\n<br><br>\n<span class=\"text-bold\">Proceso de suscripción:</span>\n<br>\nUtilizamos un procedimiento de doble confirmación (double opt-in) para verificar tu identidad. Después de introducir tu correo electrónico, recibirás un mensaje con un enlace de confirmación para finalizar tu suscripción. Solo después de confirmar serás añadido a nuestra lista de correo.\n<br><br>\n<span class=\"text-bold\">Base legal:</span>\n<br>\nEl tratamiento de tus datos se basa en tu consentimiento (Art. 6(1)(a) RGPD). Puedes retirar tu consentimiento en cualquier momento con efecto futuro haciendo clic en el enlace de cancelación de suscripción o escribiendo a <a class=\"highlighted\" href=\"mailto:info@drag-lab.de\">info@drag-lab.de</a>.\n<br><br>\n<span class=\"text-bold\">Almacenamiento de datos y servicios de terceros:</span>\n<br>\nTus datos se almacenan de forma segura y no se comparten con terceros, salvo que utilicemos un proveedor de servicios de correo electrónico (por ejemplo, Mailchimp, Brevo). Estos proveedores procesan los datos exclusivamente en nuestro nombre y bajo acuerdos de protección de datos.\n<br><br>\n<span class=\"text-bold\">Análisis opcional (si se utiliza):</span>\n<br>\nNuestros boletines pueden contener píxeles de seguimiento para ayudarnos a comprender la interacción del usuario. Puedes darte de baja en cualquier momento para desactivar este seguimiento."
-                }, {
-                    "title": "4. Datos recopilados a través de formularios",
-                    "body": "Nuestro sitio web ofrece varios formularios mediante los cuales puedes contactarnos, solicitar soporte técnico o registrar la garantía de tu producto. Al utilizarlos, recopilamos los datos personales que proporciones para responder a tu solicitud.\n<br><br>\n<span class=\"text-bold\">Los tipos de datos recopilados pueden incluir:</span>\n<ul>\n<li><span class=\"text-bold\">Formulario de contacto:</span> Nombre, apellidos, dirección de correo electrónico, asunto y mensaje</li>\n<li><span class=\"text-bold\">Formulario de soporte técnico:</span> Tipo de contacto (particular/empresa), nombre de la empresa, departamento, tratamiento, nombre completo, dirección, teléfono, fax, correo electrónico, fecha del fallo, categoría y modelo del dispositivo, número de serie y descripción del problema</li>\n<li><span class=\"text-bold\">Formulario de registro de garantía:</span> Nombre, dirección de correo electrónico, fecha de compra, categoría y modelo del dispositivo, número de serie, problema técnico y mensaje adicional</li>\n</ul>\n<br>\n<span class=\"text-bold\">Finalidad del tratamiento:</span>\nUtilizamos los datos únicamente para procesar tu solicitud, ofrecer soporte al cliente y gestionar el seguimiento relacionado con garantías o servicios.\n<br><br>\n<span class=\"text-bold\">Base legal:</span>\n<ul>\n<li>Basado en tu consentimiento (Art. 6(1)(a) RGPD), otorgado al enviar el formulario; o</li>\n<li>Cuando sea aplicable, para la ejecución de un contrato o medidas precontractuales (Art. 6(1)(b) RGPD).</li>\n</ul>\n<br><br>\n<span class=\"text-bold\">Conservación de datos:</span>\nConservamos tus datos únicamente el tiempo necesario para cumplir con la finalidad de la solicitud, salvo que existan obligaciones legales de retención (por ejemplo, requisitos legales, de garantía o fiscales).\n<br><br>\n<span class=\"text-bold\">Procesadores externos:</span>\nTus datos pueden ser tratados por empleados autorizados de DragLab o por proveedores de servicios de confianza (por ejemplo, alojamiento, correo electrónico o plataformas CRM) que estén sujetos a acuerdos de protección de datos y confidencialidad."
-                },
-                {
-                    "title": "5. Uso de Microsoft Clarity",
-                    "body": "Utilizamos Microsoft Clarity, una herramienta de análisis del comportamiento del usuario proporcionada por:<br><br>\n<span class=\"text-bold\">Microsoft Corporation</span><br>\n<span class=\"text-bold\">One Microsoft Way, Redmond, WA 98052-6399, USA</span><br><br>\nClarity utiliza cookies y tecnologías similares para recopilar y procesar datos de uso como movimientos del ratón, desplazamientos en la página, clics, información del dispositivo y URL de referencia. Esto nos ayuda a entender cómo los usuarios interactúan con nuestro sitio web y mejorar su usabilidad y estructura de contenido.\n<br><br>\nMicrosoft puede utilizar los datos recopilados para sus propios fines, como se describe en la <a class=\"highlighted\" href=\"https://privacy.microsoft.com/\">Declaración de privacidad de Microsoft</a>.\n<br><br>\n<span class=\"text-bold\">Base legal:</span>\nEl uso de Microsoft Clarity se basa en tu consentimiento según el Art. 6(1)(a) RGPD, otorgado a través de nuestro banner de cookies. Puedes retirar tu consentimiento en cualquier momento mediante el enlace de configuración de cookies al pie de nuestra web.\n<br><br>\n<span class=\"text-bold\">Transferencia de datos:</span>\nLos datos pueden ser transferidos a servidores en Estados Unidos. Microsoft está certificado bajo el Marco de Privacidad de Datos UE-EE.UU.\n<br><br>\n<span class=\"text-bold\">Opción de exclusión:</span>\nPuedes controlar la recopilación de datos configurando tu navegador o administrando tus preferencias de cookies en nuestro sitio web."
-                },
-                {
-                    "title": "6. Uso de Google Analytics",
-                    "body": "Este sitio web utiliza Google Analytics, un servicio de análisis web proporcionado por:<br><br>\n<span class=\"text-bold\">Google Ireland Limited</span><br>\nGordon House, Barrow Street<br>\nDublín 4, Irlanda<br><br>\nGoogle Analytics utiliza cookies para analizar cómo interactúan los usuarios con nuestro sitio web. La información generada (por ejemplo, dirección IP, comportamiento del usuario, tipo de navegador) generalmente se transfiere a un servidor de Google en Estados Unidos y se almacena allí.\n<br><br>\nHemos activado la anonimización de IP en este sitio web, lo que significa que tu dirección IP será acortada dentro de la Unión Europea antes de ser transmitida a Google.\n<br><br>\nGoogle procesa estos datos en nuestro nombre bajo un acuerdo de procesamiento de datos (según el Art. 28 RGPD). Puedes obtener más información sobre cómo <a class=\"highlighted\" href=\"https://policies.google.com/privacy\">Google maneja los datos personales aquí</a>.\n<br><br>\n<span class=\"text-bold\">Base legal:</span>\nLas cookies analíticas y el uso de Google Analytics se basan en tu consentimiento explícito (Art. 6(1)(a) RGPD), otorgado mediante nuestro banner de cookies. Puedes retirar tu consentimiento en cualquier momento desde la [configuración de cookies] de nuestro sitio.\n<br><br>\n<span class=\"text-bold\">Retención:</span>\nLos datos a nivel de usuario y evento asociados con cookies e identificadores se retienen por un máximo de 14 meses, tras lo cual se eliminan automáticamente.\n<br><br>\n<span class=\"text-bold\">Opciones de exclusión:</span>\n<ul>\n<li>Retirar el consentimiento desde nuestra configuración de cookies</li>\n<li>Instalar el complemento oficial del navegador: Google Analytics Opt-out Add-on</li>\n<li>Configurar tu navegador para bloquear cookies</li>\n</ul>"
-                },
-                {
-                    "title": "7. Uso del seguimiento de conversiones de Google Ads",
-                    "body": "Nuestro sitio web utiliza la función de seguimiento de conversiones de Google Ads, un servicio proporcionado por:<br><br>\n<span class=\"text-bold\">Google Ireland Limited</span><br>\nGordon House, Barrow Street<br>\nDublín 4, Irlanda<br><br>\nCuando haces clic en un anuncio servido por Google, se coloca una cookie en tu dispositivo. Esta cookie nos permite rastrear conversiones, por ejemplo, si completaste un formulario o visitaste una página específica. Estas cookies expiran después de 30 días y no contienen información personal identificable.\n<br><br>\nSin embargo, si visitas ciertas páginas mientras la cookie está activa, Google y nosotros podemos reconocer que hiciste clic en un anuncio y fuiste redirigido a nuestro sitio. Esto permite a Google compilar estadísticas de conversión (por ejemplo, número total de conversiones). No recibimos ningún dato que identifique personalmente a los usuarios.\n<br><br>\n<span class=\"text-bold\">Base legal:</span><br>\nEl uso de Google Ads y las cookies de seguimiento de conversiones se basa en tu consentimiento explícito (Art. 6(1)(a) RGPD), otorgado mediante nuestro banner de cookies.\n<br><br>\n<span class=\"text-bold\">Compartición de datos y elaboración de perfiles:</span><br>\nGoogle puede asociar tus datos con tu cuenta de Google si has iniciado sesión y utilizarlos con fines publicitarios personalizados de acuerdo con su <a class=\"highlighted\" href=\"https://policies.google.com/privacy\">política de privacidad</a>.\n<br><br>\n<span class=\"text-bold\">Retirada y exclusión:</span><br>\n<ul>\n<li>Retirar el consentimiento en cualquier momento desde nuestra [configuración de cookies]</li>\n<li>Desactivar la publicidad basada en intereses en la configuración de anuncios de tu cuenta de Google</li>\n<li>Bloquear cookies del dominio googleadservices.com en tu navegador</li>\n</ul>"
-                },
-                {
-                    "title": "8. Tus derechos de protección de datos",
-                    "body": "Como interesado bajo el Reglamento General de Protección de Datos (RGPD), tienes los siguientes derechos con respecto a tus datos personales:\n<ul>\n<li><span class=\"text-bold\">Derecho de acceso (Art. 15 RGPD):</span> Puedes solicitar información sobre los datos personales que tenemos sobre ti.</li>\n<li><span class=\"text-bold\">Derecho de rectificación (Art. 16 RGPD):</span> Puedes solicitar la corrección de datos personales inexactos o incompletos.</li>\n<li><span class=\"text-bold\">Derecho de supresión (Art. 17 RGPD):</span> Puedes solicitar la eliminación de tus datos personales, siempre que no exista una obligación legal de conservarlos.</li>\n<li><span class=\"text-bold\">Derecho a la limitación del tratamiento (Art. 18 RGPD):</span> Puedes solicitar que limitemos el tratamiento de tus datos bajo ciertas condiciones.</li>\n<li><span class=\"text-bold\">Derecho a la portabilidad de los datos (Art. 20 RGPD):</span> Tienes derecho a recibir tus datos personales en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable.</li>\n<li><span class=\"text-bold\">Derecho de oposición (Art. 21 RGPD):</span> Puedes oponerte al tratamiento de tus datos cuando este se base en intereses legítimos.</li>\n<li><span class=\"text-bold\">Derecho a retirar el consentimiento (Art. 7(3) RGPD):</span> Si el tratamiento se basa en tu consentimiento, puedes retirarlo en cualquier momento con efecto futuro.</li>\n</ul>\n<br>\nPara ejercer tus derechos, por favor contacta a nuestro Delegado de Protección de Datos en:<br>\nCorreo electrónico: <a class=\"highlighted\" href=\"mailto:info@drag-lab.de\">info@drag-lab.de</a><br>\nPodemos requerir la verificación de tu identidad antes de procesar tu solicitud.<br><br>\nTambién tienes derecho a presentar una reclamación ante una autoridad de control, como:<br>\n<a class=\"highlighted\" href=\"https://datenschutz.hessen.de/\">El Comisionado de Protección de Datos y Libertad de Información de Hesse</a>"
-                },
-                {
-                    "title": "9. Cambios en nuestra política de protección de datos",
-                    "body": "Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar cambios en los requisitos legales, nuestros servicios o cómo tratamos los datos personales.\n<br><br>\nCuando realicemos cambios, actualizaremos la \"Fecha de vigencia\" en la parte superior de esta página. Si los cambios son significativos, también podemos notificarte mediante un aviso destacado en nuestro sitio web o, si procede, por correo electrónico.\n<br><br>\nTe recomendamos revisar esta Política de Privacidad periódicamente para estar informado sobre cómo protegemos tus datos personales.\n<br><br>\nLa versión actual de esta Política de Privacidad está siempre disponible en <a class=\"highlighted\" href=\"https://www.drag-lab.de/ES/PrivacyPolicy\">política de privacidad</a>"
-                },
-                {
-                    "title": "10. Contacto con nuestro delegado de protección de datos",
-                    "body": "Si tienes alguna pregunta relacionada con el tratamiento de tus datos personales o deseas ejercer tus derechos de protección de datos, puedes contactar directamente con nuestro Delegado de Protección de Datos:<br><br>\n<span class=\"text-bold\">Delegado de Protección de Datos</span><br>\n<span class=\"text-bold\">DragLab Technology GmbH</span><br>\nCorreo electrónico: <a class=\"highlighted\" href=\"mailto:info@drag-lab.de\">info@drag-lab.de</a><br><br>\nTambién puedes presentar una reclamación ante la autoridad de control competente:<br>\n<a class=\"highlighted\" href=\"https://datenschutz.hessen.de/\">El Comisionado de Protección de Datos y Libertad de Información de Hesse</a><br><br>\n<span class=\"text-bold\">Dirección postal:</span> Postfach 3163, 65021 Wiesbaden, Alemania<br><br>\nSi tienes alguna pregunta sobre protección de datos, por favor contacta con:\n<br>Delegado de Protección de Datos de Nanodrag Technology GmbH<br><br>\nTambién tienes derecho a contactar con la autoridad de control competente en cualquier momento."
-                }
 
-
-
-
-            ] // will fill below
-        },
-
-        DE: {
-            pageTitle: "Datenschutzerklärung",
-            metaDescription: "Lesen Sie die Datenschutzerklärung von DragLab und erfahren Sie, wie wir Ihre Informationen sammeln, verwenden und schützen.",
-            dataPolicyTitle: "Datenschutzerklärung",
-            status: "Status:",
-            statusDate: "02 - Letzte Aktualisierung: Juni 2025",
-            contactInfo: `
-                    DragLab Technology GmbH<br>
-                    Mergenthalerallee 10-12<br>
-                    D-65760 Eschborn, Deutschland<br>
-                    Tel: +49 6196 400816<br>
-                    Fax: +49 6196 400910<br>
-                    E-Mail: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>
-                    Website: <a href="https://www.drag-lab.de">www.drag-lab.de</a><br>
-                    Hauptsitz: Eschborn<br>
-                    Handelsregister: Amtsgericht Eschborn - HRB 97258<br>
-                    Rechtsform: Gesellschaft mit beschränkter Haftung (GmbH)<br>
-                    Handelsregister: Eschborn HRB 97258<br>
-                        Ort der Registrierung: Eschborn<br>
-                    `,
-            sections: [
-                {
-                    "title": "1. Erhebung allgemeiner Informationen",
-                    "body": "Wenn Sie unsere Website besuchen, werden bestimmte allgemeine Informationen automatisch erfasst und in Server-Logdateien gespeichert. Dazu können gehören:\n<ul>\n<li>Browsertyp und -version</li>\n<li>Verwendetes Betriebssystem</li>\n<li>Referrer-URL</li>\n<li>Hostname des zugreifenden Rechners (IP-Adresse)</li>\n<li>Datum und Uhrzeit der Serveranfrage</li>\n<li>Weitere ähnliche Daten, die für einen sicheren und stabilen Betrieb der Website erforderlich sind</li>\n</ul>\n<br>\nDiese Informationen sind technisch erforderlich, um eine reibungslose Verbindung, Systemsicherheit und die korrekte Auslieferung der Inhalte unserer Website zu gewährleisten.\n<br>\nAuch wenn diese Daten keine direkte Identifizierung einer bestimmten Person ermöglichen, können sie gemäß geltendem Datenschutzrecht als personenbezogene Daten gelten.\n<br><br>\n<strong>Rechtsgrundlage:</strong> Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der Aufrechterhaltung der Funktionalität, Sicherheit und Optimierung unserer Website.\n<br><br>\n<strong>Speicherdauer:</strong> Die Logdaten werden vorübergehend gespeichert und automatisch spätestens nach 14 Tagen gelöscht, es sei denn, eine längere Aufbewahrung ist aus Sicherheits- oder Rechtsgründen erforderlich."
-                },
-                {
-                    "title": "2. Cookies",
-                    "body": "Wir verwenden auf unserer Website Cookies. Cookies sind kleine Textdateien, die auf Ihrem Gerät gespeichert werden, wenn Sie unsere Website besuchen. Sie helfen uns, unsere Dienste bereitzustellen, zu verbessern und zu personalisieren.\n<br><br>\nWir unterscheiden zwischen:\n<ul>\n<li><span class=\"text-bold\">Essenzielle Cookies:</span> Erforderlich für die grundlegende Funktionalität der Website (z. B. Spracheinstellungen, Sitzungsverwaltung).</li>\n<li><span class=\"text-bold\">Analyse-Cookies:</span> Dienen zur Erfassung anonymisierter Daten über die Nutzung der Website (z. B. Google Analytics).</li>\n<li><span class=\"text-bold\">Marketing-Cookies:</span> Werden von Dritten verwendet, um personalisierte Werbung anzuzeigen oder Nutzerverhalten über Websites hinweg zu verfolgen.</li>\n</ul>\n<br>\n<span class=\"text-bold\">Rechtsgrundlage:</span>\n<ul>\n<li>Essenzielle Cookies werden auf Grundlage unseres berechtigten Interesses an der Funktionsfähigkeit der Website verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).</li>\n<li>Alle anderen Cookies (Analyse, Marketing) werden nur mit Ihrer ausdrücklichen Einwilligung verarbeitet (Art. 6 Abs. 1 lit. a DSGVO), die Sie über unser Cookie-Banner erteilen.</li>\n</ul>\n<br>\nSie können Ihre Einwilligung jederzeit über den Cookie-Einstellungen-Link am Ende unserer Website verwalten oder widerrufen.\n<br><br>\nDie meisten Browser akzeptieren Cookies standardmäßig. Sie können Ihren Browser jedoch so einstellen, dass er Cookies ablehnt oder Sie benachrichtigt, bevor Cookies gesetzt werden. Das Deaktivieren von Cookies kann jedoch die vollständige Funktionalität der Website beeinträchtigen.\n<br><br>\nWeitere Informationen finden Sie in unserer [Cookie-Richtlinie]."
-                },
-                {
-                    "title": "3. Newsletter",
-                    "body": "Wenn Sie sich für unseren Newsletter anmelden, verwenden wir die von Ihnen bereitgestellten personenbezogenen Daten (in der Regel Ihre E-Mail-Adresse) ausschließlich, um Ihnen Informationen über unser Unternehmen, unsere Produkte, Dienstleistungen und Neuigkeiten zuzusenden.\n<br><br>\n<span class=\"text-bold\">Anmeldeverfahren:</span>\n<br>\nWir verwenden das Double-Opt-In-Verfahren zur Überprüfung Ihrer Identität. Nach Eingabe Ihrer E-Mail-Adresse erhalten Sie eine Bestätigungsmail mit einem Link, um Ihre Anmeldung abzuschließen. Erst nach Bestätigung werden Sie in unseren Verteiler aufgenommen.\n<br><br>\n<span class=\"text-bold\">Rechtsgrundlage:</span>\n<br>\nDie Verarbeitung Ihrer Daten erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie den Abmeldelink in jedem Newsletter anklicken oder uns direkt unter <a class=\"highlighted\" href=\"mailto:info@drag-lab.de\">info@drag-lab.de</a> kontaktieren.\n<br><br>\n<span class=\"text-bold\">Datenspeicherung & Drittanbieter-Dienste:</span>\n<br>\nIhre Daten werden sicher gespeichert und nicht an Dritte weitergegeben, außer wenn wir einen E-Mail-Dienstleister (z. B. Mailchimp, Brevo) verwenden. Diese Anbieter verarbeiten Daten nur in unserem Auftrag und im Einklang mit Datenschutzvereinbarungen.\n<br><br>\n<span class=\"text-bold\">Optionale Analysen (falls verwendet):</span>\n<br>\nUnsere Newsletter können Zählpixel enthalten, die uns helfen, das Nutzerverhalten besser zu verstehen. Sie können sich jederzeit abmelden, um dieses Tracking zu deaktivieren."
-                },
-                {
-                    "title": "4. Über Formulare erhobene Daten",
-                    "body": "Unsere Website bietet verschiedene Formulare, über die Sie mit uns Kontakt aufnehmen, technischen Support anfordern oder Ihre Produktgarantie registrieren können. Wenn Sie diese Formulare nutzen, erfassen wir die von Ihnen bereitgestellten personenbezogenen Daten, um Ihre Anfrage zu bearbeiten.\n<br><br>\n<span class=\"text-bold\">Die erhobenen Daten können Folgendes umfassen:</span>\n<ul>\n<li><span class=\"text-bold\">Kontaktformular:</span> Vorname, Nachname, E-Mail-Adresse, Betreff und Nachricht</li>\n<li><span class=\"text-bold\">Supportformular:</span> Kontaktart (Privatperson/Firma), Firmenname, Abteilung, Anrede, vollständiger Name, Adressdaten, Telefon, Fax, E-Mail, Fehlerdatum, Gerätekategorie und -modell, Seriennummer und Fehlerbeschreibung</li>\n<li><span class=\"text-bold\">Garantieregistrierung:</span> Name, E-Mail-Adresse, Kaufdatum, Gerätekategorie und -modell, Seriennummer, technische Anfrage und zusätzliche Nachricht</li>\n</ul>\n<br>\n<span class=\"text-bold\">Zweck der Verarbeitung:</span>\nDie Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage, zur Kundenbetreuung sowie für Garantie- oder Servicezwecke verwendet.\n<br><br>\n<span class=\"text-bold\">Rechtsgrundlage:</span>\n<ul>\n<li>Basierend auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie beim Absenden des Formulars erteilen; oder</li>\n<li>Gegebenenfalls zur Durchführung eines Vertrags oder vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).</li>\n</ul>\n<br><br>\n<span class=\"text-bold\">Speicherdauer:</span>\nWir speichern Ihre Daten nur so lange, wie es zur Bearbeitung Ihrer Anfrage erforderlich ist, es sei denn, gesetzliche Aufbewahrungspflichten bestehen (z. B. Garantie-, Steuer- oder Rechtsvorgaben).\n<br><br>\n<span class=\"text-bold\">Externe Dienstleister:</span>\nIhre Daten können durch autorisierte Mitarbeitende von DragLab oder beauftragte Dienstleister (z. B. Hosting-, E-Mail- oder CRM-Anbieter) verarbeitet werden, die vertraglich zur Vertraulichkeit und zum Datenschutz verpflichtet sind."
-                },
-                {
-                    "title": "5. Einsatz von Microsoft Clarity",
-                    "body": "Wir verwenden Microsoft Clarity, ein Tool zur Verhaltensanalyse von Nutzern, bereitgestellt von:<br><br>\n<span class=\"text-bold\">Microsoft Corporation</span><br>\n<span class=\"text-bold\">One Microsoft Way, Redmond, WA 98052-6399, USA</span><br><br>\nClarity verwendet Cookies und ähnliche Technologien, um Daten wie Mausbewegungen, Scrollverhalten, Klickverhalten, Geräteinformationen und Referrer-URLs zu erfassen und zu verarbeiten. Diese Daten helfen uns, das Nutzerverhalten besser zu verstehen und die Benutzerfreundlichkeit sowie den Aufbau unserer Website zu optimieren.\n<br><br>\nMicrosoft kann die erhobenen Daten auch zu eigenen Geschäftszwecken verwenden, wie in der <a class=\"highlighted\" href=\"https://privacy.microsoft.com/\">Datenschutzerklärung von Microsoft</a> beschrieben.\n<br><br>\n<span class=\"text-bold\">Rechtsgrundlage:</span><br>\nDie Nutzung von Microsoft Clarity basiert auf Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die Sie über unser Cookie-Banner erteilen. Sie können Ihre Einwilligung jederzeit über den Link zu den Cookie-Einstellungen am unteren Rand unserer Website widerrufen.\n<br><br>\n<span class=\"text-bold\">Datenübermittlung:</span><br>\nDie Daten können an Server in den USA übertragen werden. Microsoft ist nach dem EU-US Data Privacy Framework zertifiziert.\n<br><br>\n<span class=\"text-bold\">Opt-out:</span><br>\nSie können die Datenerfassung durch entsprechende Browsereinstellungen oder die Verwaltung Ihrer Cookie-Präferenzen auf unserer Website kontrollieren."
-                },
-                {
-                    "title": "6. Einsatz von Google Analytics",
-                    "body": "Diese Website nutzt Google Analytics, einen Webanalysedienst der:<br><br>\n<span class=\"text-bold\">Google Ireland Limited</span><br>\nGordon House, Barrow Street<br>\nDublin 4, Irland<br><br>\nGoogle Analytics verwendet Cookies, um die Interaktion der Nutzer mit unserer Website zu analysieren. Die erzeugten Informationen (z. B. IP-Adresse, Nutzerverhalten, Browsertyp) werden in der Regel an einen Server von Google in den USA übertragen und dort gespeichert.\n<br><br>\nWir haben die IP-Anonymisierung auf dieser Website aktiviert, sodass Ihre IP-Adresse innerhalb der Europäischen Union gekürzt wird, bevor sie an Google übertragen wird.\n<br><br>\nGoogle verarbeitet diese Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags gemäß Art. 28 DSGVO. Weitere Informationen zum Umgang von Google mit personenbezogenen Daten finden Sie <a class=\"highlighted\" href=\"https://policies.google.com/privacy\">hier</a>.\n<br><br>\n<span class=\"text-bold\">Rechtsgrundlage:</span>\nDie Verwendung von Analyse-Cookies und Google Analytics erfolgt auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie über unser Cookie-Banner erteilen. Sie können Ihre Einwilligung jederzeit über die [Cookie-Einstellungen] widerrufen.\n<br><br>\n<span class=\"text-bold\">Speicherdauer:</span><br>\nDaten auf Nutzer- und Ereignisebene, die mit Cookies oder Nutzerkennungen verknüpft sind, werden maximal 14 Monate gespeichert und danach automatisch gelöscht.\n<br><br>\n<span class=\"text-bold\">Opt-out-Möglichkeiten:</span><br>\n<ul>\n<li>Widerruf der Einwilligung über unsere Cookie-Einstellungen</li>\n<li>Installation des offiziellen Browser-Add-ons: Google Analytics Opt-out</li>\n<li>Browserkonfiguration zur Blockierung von Cookies</li>\n</ul>"
-                },
-                {
-                    "title": "7. Einsatz von Google Ads Conversion Tracking",
-                    "body": `Unsere Website nutzt das Conversion-Tracking von Google Ads, einen Dienst der:<br><br>
-                            <span class=\"text-bold\">Google Ireland Limited</span><br>
-                            Gordon House, Barrow Street<br>
-                            Dublin 4, Irland<br><br>
-                            Wenn Sie auf eine von Google geschaltete Anzeige klicken, wird ein Cookie auf Ihrem Gerät gespeichert. Dieses Cookie ermöglicht es uns, zu verfolgen, ob bestimmte Aktionen durchgeführt wurden – zum Beispiel, ob ein Formular ausgefüllt oder eine bestimmte Seite besucht wurde. Diese Cookies sind 30 Tage gültig und enthalten keine personenbezogenen Daten.<br><br>
-                            Wenn Sie bestimmte Seiten während der Gültigkeit des Cookies besuchen, können Google und wir erkennen, dass Sie auf eine Anzeige geklickt haben und auf unsere Website weitergeleitet wurden. Dies erlaubt Google, Conversion-Statistiken für uns zu erstellen. Wir erhalten jedoch keine Informationen, mit denen sich Nutzer persönlich identifizieren lassen.<br><br>
-                            <strong>Rechtsgrundlage:</strong><br>
-                            Die Verwendung von Google Ads und Conversion-Tracking-Cookies erfolgt auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie über unser Cookie-Banner erteilen.<br><br>
-                            <strong>Datenweitergabe und Profilbildung:</strong><br>
-                            Google kann Ihre Daten mit Ihrem Google-Konto verknüpfen und diese für personalisierte Werbung gemäß der <a class=\"highlighted\" href=\"https://policies.google.com/privacy\">Datenschutzerklärung von Google</a> verwenden.<br><br>
-                            <strong>Widerruf und Opt-out:</strong><br>
-                            <ul>
-                            <li>Widerrufen Sie Ihre Einwilligung jederzeit über unsere [Cookie-Einstellungen]</li>
-                            <li>Deaktivieren Sie interessenbezogene Werbung in Ihren Google Ads-Einstellungen</li>
-                            <li>Blockieren Sie Cookies von der Domain googleadservices.com in Ihrem Browser</li>
-                            </ul>`
-                },
-                {
-                    "title": "8. Ihre Datenschutzrechte",
-                    "body": `Als betroffene Person im Sinne der Datenschutz-Grundverordnung (DSGVO) haben Sie folgende Rechte in Bezug auf Ihre personenbezogenen Daten:
-                            <ul>
-                            <li><span class=\"text-bold\">Auskunftsrecht (Art. 15 DSGVO):</span> Sie haben das Recht, Auskunft über die von uns gespeicherten personenbezogenen Daten zu verlangen.</li>
-                            <li><span class=\"text-bold\">Recht auf Berichtigung (Art. 16 DSGVO):</span> Sie können die Berichtigung unrichtiger oder unvollständiger personenbezogener Daten verlangen.</li>
-                            <li><span class=\"text-bold\">Recht auf Löschung (Art. 17 DSGVO):</span> Sie können die Löschung Ihrer Daten verlangen, sofern keine gesetzliche Aufbewahrungspflicht besteht.</li>
-                            <li><span class=\"text-bold\">Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO):</span> Sie können unter bestimmten Voraussetzungen die Einschränkung der Verarbeitung verlangen.</li>
-                            <li><span class=\"text-bold\">Recht auf Datenübertragbarkeit (Art. 20 DSGVO):</span> Sie haben das Recht, Ihre personenbezogenen Daten in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten und an einen anderen Verantwortlichen zu übermitteln.</li>
-                            <li><span class=\"text-bold\">Widerspruchsrecht (Art. 21 DSGVO):</span> Sie können der Verarbeitung Ihrer personenbezogenen Daten widersprechen, sofern diese auf berechtigten Interessen beruht.</li>
-                            <li><span class=\"text-bold\">Widerruf der Einwilligung (Art. 7 Abs. 3 DSGVO):</span> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.</li>
-                            </ul>
-                            Um Ihre Rechte auszuüben, wenden Sie sich bitte an unseren Datenschutzbeauftragten unter:<br>
-                            E-Mail: <a class=\"highlighted\" href=\"mailto:info@drag-lab.de\">info@drag-lab.de</a><br>
-                            Zur Bearbeitung Ihrer Anfrage können wir einen Identitätsnachweis verlangen.<br><br>
-                            Sie haben außerdem das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z. B. bei:<br>
-                            <a class=\"highlighted\" href=\"https://datenschutz.hessen.de/\">Der Hessische Beauftragte für Datenschutz und Informationsfreiheit</a>`
-                },
-                {
-                    "title": "9. Änderungen unserer Datenschutzrichtlinie",
-                    "body": `Wir behalten uns vor, diese Datenschutzerklärung gelegentlich anzupassen, um geänderte rechtliche Anforderungen oder Änderungen unserer Dienste zu berücksichtigen.<br><br>
-                            Wenn Änderungen vorgenommen werden, aktualisieren wir das \"Gültigkeitsdatum\" oben auf dieser Seite. Bei wesentlichen Änderungen informieren wir Sie gegebenenfalls durch einen Hinweis auf unserer Website oder per E-Mail.<br><br>
-                            Wir empfehlen, diese Datenschutzrichtlinie regelmäßig zu lesen, um informiert zu bleiben, wie wir Ihre Daten schützen.<br><br>
-                            Die jeweils aktuelle Version dieser Richtlinie finden Sie unter <a class=\"highlighted\" href=\"https://www.drag-lab.de/DE/PrivacyPolicy\">Datenschutzerklärung</a>.`
-                },
-                {
-                    "title": "10. Kontakt zum Datenschutzbeauftragten",
-                    "body": `Wenn Sie Fragen zur Verarbeitung Ihrer personenbezogenen Daten haben oder Ihre Datenschutzrechte ausüben möchten, können Sie sich direkt an unseren Datenschutzbeauftragten wenden:<br><br>
-                            <span class=\"text-bold\">Datenschutzbeauftragter</span><br>
-                            <span class=\"text-bold\">DragLab Technology GmbH</span><br>
-                            E-Mail: <a class=\"highlighted\" href=\"mailto:info@drag-lab.de\">info@drag-lab.de</a><br><br>
-                            Sie haben auch das Recht, sich jederzeit an die zuständige Datenschutzaufsichtsbehörde zu wenden:<br>
-                            <a class=\"highlighted\" href=\"https://datenschutz.hessen.de/\">Der Hessische Beauftragte für Datenschutz und Informationsfreiheit</a><br><br>
-                            <span class=\"text-bold\">Postanschrift:</span> Postfach 3163, 65021 Wiesbaden, Deutschland<br><br>
-                            Bei Fragen zum Datenschutz wenden Sie sich bitte an den Datenschutzbeauftragten der Nanodrag Technology GmbH.`}
-            ]
-
-        },
         TR: {
             pageTitle: "Gizlilik Politikası",
             metaDescription: "DragLab'ın Gizlilik Politikasını okuyun ve bilgilerinizi nasıl topladığımızı, kullandığımızı ve koruduğumuzu öğrenin.",
@@ -915,85 +582,6 @@ The current version of this Privacy Policy is always available at <a class="high
                             Veri koruma ile ilgili sorularınız için lütfen Nanodrag Technology GmbH'nin veri koruma sorumlusuna başvurun.`}
             ]
         },
-        FR: {
-            pageTitle: "Politique de Confidentialité",
-            metaDescription: "Lisez la Politique de Confidentialité de DragLab et découvrez comment nous collectons, utilisons et protégeons vos informations.",
-            dataPolicyTitle: "Politique de Protection des Données",
-            status: "Statut :",
-            statusDate: "02 - Dernière mise à jour : Juin 2025",
-            contactInfo: `<br>  <span class=\"text-bold\">Coordonnées</span><br> <span class=\"text-bold\">DragLab Technology GmbH</span><br>    E-Mail: <a class=\"highlighted\" href=\"mailto:data.protection@draglab.com\">data.protection@draglab.com</a><br><br>  DragLab Technology GmbH<br>    Mergenthalerallee 10-12<br>    D-65760 Eschborn, Allemagne<br>    Tel: +49 6196 400816<br>    Fax: +49 6196 400910<br>    E-Mail: <a href=\"mailto:data.protection@draglab.com\">data.protection@draglab.com</a> <br>    Site web: <a href=\"https://www.drag-lab.de\">www.drag-lab.de</a><br>    Siège social: Eschborn<br>    Numéro d'immatriculation au registre du commerce: Tribunal de commerce d'Eschborn - HRB 97258<br>    Forme juridique: Société à responsabilité limitée (GmbH)<br>    Lieu d'enregistrement: Eschborn<br>`,
-            sections: [
-                {
-                    "title": "1. Collecte d'informations générales",
-                    "body": "Lorsque vous visitez notre site web, certaines informations générales sont automatiquement collectées et stockées dans des fichiers journaux du serveur. Cela peut inclure:\n<ul>\n<li>Type et version du navigateur</li>\n<li>Système d'exploitation utilisé</li>\n<li>URL de référence</li>\n<li>Nom d'hôte de l'ordinateur accédant (adresse IP)</li>\n<li>Date et heure de la requête au serveur</li>\n<li>Données similaires nécessaires pour assurer le fonctionnement sécurisé et stable de notre site web</li>\n</ul>\n<br>\nCes informations sont techniquement nécessaires pour établir une connexion sans problème, assurer la sécurité du système et garantir la livraison correcte du contenu de notre site web.\n<br>\nBien que ces données ne permettent pas d'identifier directement une personne spécifique, elles peuvent être considérées comme des données personnelles selon les lois de protection des données en vigueur.\n<br><br>\n<strong>Base juridique :</strong> Le traitement de ces données est basé sur notre intérêt légitime conformément à l'article 6(1)(f) du DSGVO. Notre intérêt légitime est d'assurer la fonctionnalité, la sécurité et l'optimisation de notre site web.\n<br><br>\n<strong>Durée de stockage :</strong> Les données journalières sont stockées temporairement et supprimées automatiquement au plus tard après 14 jours, sauf si une conservation plus longue est nécessaire pour des raisons de sécurité ou légales."
-                },
-                {
-                    "title": "2. Cookies",
-                    "body": "Nous utilisons des cookies sur notre site web. Les cookies sont de petits fichiers texte enregistrés sur votre appareil lorsque vous visitez notre site web. Ils nous aident à fournir, améliorer et personnaliser nos services.\n<br><br>\nNous distinguons:\n<ul>\n<li><span class=\"text-bold\">Cookies essentiels :</span> Nécessaires pour les fonctions de base du site web (par exemple, paramètres de langue, gestion de session).</li>\n<li><span class=\"text-bold\">Cookies d'analyse :</span> Utilisés pour collecter des données anonymisées sur l'utilisation du site web (par exemple, Google Analytics).</li>\n<li><span class=\"text-bold\">Cookies marketing :</span> Utilisés par des tiers pour afficher des publicités personnalisées ou suivre le comportement des utilisateurs entre les sites web.</li>\n</ul>\n<br>\n<span class=\"text-bold\">Base juridique :</span>\n<ul>\n<li>Les cookies essentiels sont traités sur la base de notre intérêt légitime à assurer la fonctionnalité du site web (DSGVO article 6(1)(f)).</li>\n<li>Tous les autres cookies (analyse, marketing) sont traités uniquement avec votre consentement explicite (DSGVO article 6(1)(a)), ce consentement étant donné via notre notification de cookies.</li>\n</ul>\n<br>\nVous pouvez gérer ou retirer votre consentement à tout moment via le lien Paramètres des cookies en bas de notre site web.\n<br><br>\nLa plupart des navigateurs acceptent les cookies par défaut. Cependant, vous pouvez configurer votre navigateur pour refuser les cookies ou vous informer avant qu'ils ne soient définis. Veuillez noter que la désactivation des cookies peut affecter la fonctionnalité complète du site web.\n<br><br>\nPour plus d'informations, veuillez consulter notre [Politique de Cookies]."
-                },
-                {
-                    "title": "3. Newsletter",
-                    "body": "Si vous vous inscrivez à notre newsletter, nous utilisons les données personnelles que vous fournissez (généralement votre adresse e-mail) uniquement pour vous envoyer des informations sur notre entreprise, nos produits, nos services et nos actualités.\n<br><br>\n<span class=\\\"text-bold\\\">Procédure d'inscription :</span>\n<br>\nNous utilisons la procédure de double opt-in pour vérifier votre identité. Après avoir saisi votre adresse e-mail, vous recevrez un e-mail de confirmation contenant un lien pour finaliser votre inscription. Une fois confirmé, vous serez ajouté à notre liste de diffusion.\n<br><br>\n<span class=\\\"text-bold\\\">Base juridique :</span>\n<br>\nLe traitement de vos données est basé sur le consentement que vous avez donné (DSGVO article 6(1)(a)). Vous pouvez retirer votre consentement à tout moment en cliquant sur le lien de désabonnement dans les newsletters ou en envoyant un e-mail directement à <a class=\\\"highlighted\\\" href=\\\"mailto:data.protection@draglab.com\\\">data.protection@draglab.com</a>."
-                },
-                {
-                    "title": "4. Données collectées via les formulaires",
-                    "body": "Notre site web propose divers formulaires que vous pouvez utiliser pour nous contacter, demander une assistance technique ou enregistrer la garantie de votre produit. Lorsque vous utilisez ces formulaires, nous collectons les données personnelles que vous fournissez pour traiter votre demande.\n<br><br>\n<span class=\"text-bold\">Les données collectées peuvent inclure :</span>\n<ul>\n<li> <span class=\"text-bold\">Formulaire de contact :</span> Prénom, Nom, Adresse e-mail, Sujet et Message</li>\n<li><span class=\"text-bold\">Formulaire d'assistance :</span> Type de contact (Particulier/Entreprise), Nom de l'entreprise, Département, Civilité, Nom complet, Informations d'adresse, Téléphone, Fax, E-mail, Date de l'erreur, Catégorie et modèle de l'appareil, Numéro de série et Description de l'erreur</li>\n<li><span class=\"text-bold\">Enregistrement de garantie :</span> Nom, Adresse e-mail, Date d'achat, Catégorie et modèle de l'appareil, Numéro de série, Question technique et Message supplémentaire</li>\n</ul>\n<br>\n<span class=\"text-bold\">But du traitement :</span>\nVos données sont utilisées uniquement pour traiter votre demande, fournir un service client et à des fins de garantie ou de service.\n<br><br>\n<span class=\"text-bold\">Base juridique :</span>\n<ul>\n<li>Basée sur le consentement que vous donnez en soumettant le formulaire (DSGVO article 6(1)(a)); ou</li>\n<li>Si nécessaire pour l'exécution d'un contrat ou des mesures précontractuelles (DSGVO article 6(1)(b)).</li>\n</ul>\n<br><br>\n<span class=\"text-bold\">Durée de stockage :</span>\nVos données sont conservées uniquement aussi longtemps que nécessaire pour traiter votre demande, sauf si des obligations légales de conservation (par exemple, garanties, exigences fiscales ou légales) s'appliquent.\n<br><br>\n<span class=\"text-bold\">Fournisseurs de services externes :</span>\nVos données peuvent être traitées par des employés autorisés de DragLab liés par des engagements de confidentialité ou par des prestataires de services mandatés (par exemple, hébergement, e-mail ou fournisseurs CRM) qui traitent les données pour notre compte."
-                },
-                {
-                    "title": "5. Utilisation de Microsoft Clarity",
-                    "body": "Nous utilisons l'outil d'analyse du comportement des utilisateurs Microsoft Clarity, dont le fournisseur est:<br><br>\n<span class=\"text-bold\">Microsoft Corporation</span><br>\n<span class=\"text-bold\">One Microsoft Way, Redmond, WA 98052-6399, USA</span><br><br>\nClarity collecte et traite des données telles que les mouvements de la souris, le comportement de défilement, le comportement de clic, les informations sur l'appareil et les URL de référence en utilisant des cookies et des technologies similaires. Ces données nous aident à mieux comprendre le comportement des utilisateurs et à optimiser la convivialité et la structure de notre site web.\n<br><br>\nMicrosoft peut également utiliser les données collectées à des fins commerciales propres; cela est expliqué dans la <a class=\"highlighted\" href=\"https://privacy.microsoft.com/\">Déclaration de confidentialité de Microsoft</a>.\n<br><br>\n<span class=\"text-bold\">Base juridique :</span><br>\nL'utilisation de Microsoft Clarity est basée sur le consentement que vous avez donné via notre notification de cookies (DSGVO article 6(1)(a)). Vous pouvez retirer votre consentement à tout moment via le lien Paramètres des cookies en bas de notre site web.\n<br><br>\n<span class=\"text-bold\">Transfert de données :</span><br>\nLes données peuvent être transférées à des serveurs situés aux États-Unis. Microsoft est certifié dans le cadre du Bouclier de protection des données UE-États-Unis.\n<br><br>\n<span class=\"text-bold\">Opt-out :</span><br>\nVous pouvez contrôler le processus de collecte de données en configurant les paramètres de votre navigateur ou en gérant vos préférences de cookies sur notre site web."
-                },
-                {
-                    "title": "6. Utilisation de Google Analytics",
-                    "body": "Ce site web utilise Google Analytics, un service d'analyse web. Le fournisseur est:<br><br>\n<span class=\"text-bold\">Google Ireland Limited</span><br>\nGordon House, Barrow Street<br>\nDublin 4, Irlande<br><br>\nGoogle Analytics utilise des cookies pour analyser l'utilisation de notre site web. Les informations générées (par exemple, adresse IP, comportement des utilisateurs, type de navigateur) sont généralement transmises à un serveur Google aux États-Unis et y sont stockées.\n<br><br>\nNous avons activé l'anonymisation IP sur notre site web, de sorte que votre adresse IP est raccourcie au sein de l'Union européenne avant d'être transmise à Google.\n<br><br>\nGoogle traite ces données en notre nom dans le cadre d'un contrat de traitement des données conformément à l'article 28 du DSGVO. Pour plus d'informations sur la manière dont Google gère les données personnelles, veuillez consulter <a class=\"highlighted\" href=\"https://policies.google.com/privacy\">ici</a>.\n<br><br>\n<span class=\"text-bold\">Base juridique :</span>\nL'utilisation des cookies d'analyse et de Google Analytics est basée sur votre consentement explicite via notre notification de cookies (DSGVO article 6(1)(a)). Vous pouvez retirer votre consentement à tout moment via [Paramètres des cookies].\n<br><br>\n<span class=\"text-bold\">Durée de stockage :</span><br>\nLes données au niveau des utilisateurs et des événements associées aux cookies ou aux identifiants utilisateur sont conservées pendant un maximum de 14 mois, puis supprimées automatiquement.\n<br><br>\n<span class=\"text-bold\">Options d'opt-out :</span><br>\n<ul>\n<li>Retirez votre consentement à tout moment via [Paramètres des cookies]</li>\n<li>Extension officielle du navigateur : installez le module complémentaire Google Analytics Opt-out</li>\n<li>Configurez votre navigateur pour bloquer les cookies</li>\n</ul>"
-                },
-                {
-                    "title": "7. Utilisation du suivi des conversions Google Ads",
-                    "body": `Notre site web utilise le suivi des conversions Google Ads, un service de :<br><br>
-                            <span class=\"text-bold\">Google Ireland Limited</span><br>
-                            Gordon House, Barrow Street<br>
-                            Dublin 4, Irlande<br><br>   
-                            Lorsque vous cliquez sur une publicité publiée par Google, un cookie est enregistré sur votre appareil. Ce cookie nous permet de suivre si certaines actions ont été effectuées - par exemple, si un formulaire a été rempli ou si une page spécifique a été visitée. Ces cookies sont valables pendant 30 jours et ne contiennent pas de données personnelles.<br><br>
-                            Si vous visitez certaines pages dans la période de validité du cookie, Google et nous pouvons savoir que vous avez cliqué sur une publicité et que vous avez été redirigé vers notre site web. Cela permet à Google de créer des statistiques de conversion pour nous. Cependant, nous ne recevons aucune information qui nous permettrait d'identifier personnellement les utilisateurs.<br><br>
-                            <strong>Base juridique :</strong><br>
-                            L'utilisation de Google Ads et des cookies de suivi des conversions est basée sur votre consentement explicite via notre notification de cookies (DSGVO article 6(1)(a)).<br><br>
-                            <strong>Partage de données et création de profils :</strong><br>
-                            Google peut associer vos données à votre compte Google et les utiliser conformément à la <a class=\"highlighted\" href=\"https://policies.google.com/privacy\">Politique de confidentialité</a> de Google pour des publicités personnalisées.<br><br>
-                            <strong>Refus et opt-out :</strong><br>
-                            Vous pouvez retirer votre consentement via [Paramètres des cookies] ou refuser les cookies en modifiant les paramètres de votre navigateur.<br><br> 
-                            <ul>
-                            <li>Retirez votre consentement à tout moment via [Paramètres des cookies]</li>
-                            <li>Extension officielle du navigateur : installez le module complémentaire Google Analytics Opt-out</li>
-                            </ul>`
-                },
-                {
-                    "title": "8. Vos droits en matière de protection des données",
-                    "body": `Conformément au DSGVO, vous disposez des droits suivants en matière de protection des données :
-                            <ul>
-                            <li>Droit d'accès : Vous avez le droit de demander des informations sur les données personnelles que nous détenons à votre sujet.</li>
-                            <li>Droit de rectification : Vous avez le droit de demander la correction de données personnelles inexactes ou incomplètes.</li>
-                            <li>Droit à l'effacement : Vous avez le droit de demander la suppression de vos données personnelles, sous certaines conditions.</li>
-                            <li>Droit à la limitation du traitement : Vous avez le droit de demander la limitation du traitement de vos données personnelles dans certaines situations.</li>
-                            <li>Droit à la portabilité des données : Vous avez le droit de recevoir vos données personnelles dans un format structuré, couramment utilisé et lisible par machine.</li>
-                            <li>Droit d'opposition : Vous avez le droit de vous opposer au traitement de vos données personnelles, sous certaines conditions.</li>
-                            </ul>`
-                },
-                {
-                    "title": "9. Modifications de la Politique de Confidentialité",
-                    "body": `Nous nous réservons le droit de modifier notre politique de confidentialité de temps à autre. Lorsque des modifications sont apportées, nous publierons la politique mise à jour sur notre site web. Veuillez consulter cette page régulièrement.  `
-                }, {
-                    "title": "10. Contact avec le Délégué à la Protection des Données",
-                    "body": `Si vous avez des questions concernant le traitement de vos données personnelles ou si vous souhaitez exercer vos droits en matière de protection des données, vous pouvez contacter directement notre délégué à la protection des données :<br><br>
-                            <span class=\"text-bold\">Délégué à la Protection des Données</span><br>
-                            <span class=\"text-bold\">DragLab Technology GmbH</span><br>
-                            E-Mail: <a class=\"highlighted\" href=\"mailto:dpo@draglab.de\">dpo@draglab.de</a><br>
-                            Vous avez également le droit de déposer une plainte auprès de l'autorité de protection des données compétente :<br>
-                            <a class=\"highlighted\" href=\"https://datenschutz.hessen.de/\">Commissariat à la Protection des Données et à la Liberté d'Information de Hesse</a><br>
-                            <span class=\"text-bold\">Adresse postale :</span> Postfach 3163, 65021 Wiesbaden, Allemagne<br>
-                            Pour toute question relative à la protection des données, veuillez contacter le délégué à la protection des données de Nanodrag Technology GmbH.`
-                }
-            ]
-        }
     };
 
 
@@ -1003,18 +591,12 @@ The current version of this Privacy Policy is always available at <a class="high
         privacyPolicyContent,
         pageTitle: {
             EN: 'Privacy Policy',
-            ES: 'Política de Privacidad',
-            DE: 'Datenschutzerklärung',
             TR: 'Gizlilik Politikası',
-            FR: 'Politique de Confidentialité'
 
         }[lang],
         metaDescription: {
             EN: 'Read DragLab’s Privacy Policy and learn how we handle your data.',
-            ES: 'Lea la Política de Privacidad de DragLab y conozca cómo manejamos sus datos.',
-            DE: 'Lesen Sie die Datenschutzrichtlinie von DragLab und erfahren Sie, wie wir mit Ihren Daten umgehen.',
             TR: 'DragLab\'ın Gizlilik Politikasını okuyun ve bilgilerinizi nasıl işlediğimizi öğrenin.',
-            FR: 'Lisez la Politique de Confidentialité de DragLab et découvrez comment nous traitons vos données.'
 
         }[lang],
         lang,
@@ -1054,58 +636,6 @@ exports.getDataProtection = (req, res, next) => {
                 { title: 'Policy Updates', text: 'We may update this policy to reflect changes in law or our practices. Significant updates will be communicated clearly and made readily available.' }
             ]
         },
-        DE: {
-            pageTitle: 'Datenschutzrichtlinie - DragLab',
-            metaDescription: 'Erfahren Sie, wie DragLab Ihre persönlichen Daten schützt. Lesen Sie unsere Datenschutzrichtlinie über Sicherheit, Einwilligung und internationale Datenverarbeitung.',
-            ogTitle: 'Datenschutz | DragLab',
-            ogDescription: 'Ihre Privatsphäre ist uns wichtig. Erfahren Sie, wie DragLab personenbezogene Daten sammelt, verwendet und gemäß DSGVO schützt.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/dataprotection.jpg',
-            sectionHeading: 'Datenschutzrichtlinie',
-            content: [
-                { title: 'Engagement für den Datenschutz', text: 'Bei DragLab steht der Schutz Ihrer personenbezogenen Daten an erster Stelle. Wir verpflichten uns zur Sicherheit und Vertraulichkeit Ihrer Daten, einschließlich Name, Kontaktdaten und anderer von Ihnen bereitgestellter Informationen. Ihre Daten werden nur zu legitimen Zwecken verwendet.' },
-                { title: 'Datenerhebung und -verwendung', text: 'Wir erheben nur die Daten, die zur Bereitstellung unserer Produkte und Services erforderlich sind. Wir informieren Sie transparent über die Art der Daten, deren Verwendung und die rechtliche Grundlage. Ihre Daten werden nicht ohne Ihre Zustimmung verkauft oder an Dritte weitergegeben.' },
-                { title: 'Einwilligung und Kontrolle', text: 'Ihre Zustimmung ist für uns entscheidend. Sie können Ihre Einwilligung jederzeit widerrufen. Darüber hinaus haben Sie das Recht auf Zugriff, Berichtigung und Löschung Ihrer Daten.' },
-                { title: 'Datensicherheit', text: 'Wir setzen fortschrittliche Sicherheitsmaßnahmen ein, einschließlich Verschlüsselung und sicherer Server, um Ihre Daten vor unbefugtem Zugriff, Verlust oder Missbrauch zu schützen.' },
-                { title: 'Datenspeicherung', text: 'Ihre Daten werden nur so lange gespeichert, wie sie für den jeweiligen Zweck notwendig sind oder gesetzliche Vorschriften dies erfordern. Danach werden sie sicher gelöscht oder anonymisiert.' },
-                { title: 'Weitergabe an Dritte', text: 'Wir geben Ihre Daten nur an vertrauenswürdige Partner weiter, wenn dies zur Leistungserbringung notwendig ist oder gesetzlich vorgeschrieben. Diese Partner sind vertraglich zur Vertraulichkeit verpflichtet.' },
-                { title: 'Internationale Datenübertragung', text: 'Als global tätiges Unternehmen übermitteln wir ggf. Daten in andere Länder. Dabei stellen wir sicher, dass Ihre Daten durch angemessene Sicherheitsvorkehrungen geschützt sind.' },
-                { title: 'Ihre Rechte', text: 'Sie haben das Recht auf Auskunft, Berichtigung, Löschung sowie Widerspruch gegen die Verarbeitung Ihrer Daten. Wir reagieren transparent und zeitnah auf Ihre Anfragen.' },
-                { title: 'Cookies und Tracking-Technologien', text: 'Wir verwenden Cookies, um Ihre Nutzererfahrung zu verbessern. Sie können Ihre Einstellungen jederzeit anpassen.' },
-                { title: 'Reaktion bei Datenpannen', text: 'Im Falle eines Datenschutzvorfalls informieren wir betroffene Personen und Behörden gemäß den gesetzlichen Vorschriften und leiten Gegenmaßnahmen ein.' },
-                { title: 'Mitarbeiterschulung und Bewusstsein', text: 'Unsere Mitarbeiter werden regelmäßig im Datenschutz geschult und sensibilisiert, um einen verantwortungsvollen Umgang mit Daten zu gewährleisten.' },
-                { title: 'Rechtskonformität', text: 'Wir halten alle geltenden Datenschutzgesetze wie die DSGVO ein und gewährleisten höchste Standards im Datenschutz weltweit.' },
-                { title: 'Datenschutz von Kindern', text: 'Unsere Dienstleistungen richten sich nicht an Kinder unter 13 Jahren. Sollte dennoch eine Datenerhebung erfolgen, löschen wir diese umgehend.' },
-                { title: 'Transparenz und Kommunikation', text: 'Wir legen großen Wert auf Offenheit im Umgang mit Daten. Bei Fragen stehen wir Ihnen gerne zur Verfügung.' },
-                { title: 'Aktualisierung der Richtlinie', text: 'Diese Richtlinie kann bei Bedarf angepasst werden. Wesentliche Änderungen werden transparent kommuniziert.' }
-            ]
-
-        },
-        ES: {
-            pageTitle: 'Política de Protección de Datos - DragLab',
-            metaDescription: 'Conozca cómo DragLab protege sus datos personales. Lea nuestra Política de Protección de Datos sobre privacidad, seguridad y uso internacional.',
-            ogTitle: 'Protección de Datos | DragLab',
-            ogDescription: 'Su privacidad es importante. Descubra cómo DragLab recopila, utiliza y protege sus datos personales en cumplimiento de la RGPD y otras leyes.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/dataprotection.jpg',
-            sectionHeading: 'Política de Protección de Datos',
-            content: [
-                { title: 'Compromiso con la privacidad', text: 'En DragLab priorizamos la protección de sus datos personales y nos comprometemos a garantizar su seguridad y confidencialidad. Esto incluye cualquier dato que pueda identificarle, como nombre, datos de contacto y cualquier otra información que nos proporcione.' },
-                { title: 'Recopilación y uso de datos', text: 'Recopilamos solo los datos necesarios para brindar nuestros productos y servicios, mejorar nuestras ofertas y comunicarnos eficazmente con usted. No vendemos ni compartimos sus datos sin su consentimiento.' },
-                { title: 'Consentimiento y control', text: 'Solicitamos su consentimiento explícito antes de recopilar, usar o compartir sus datos. Puede retirarlo en cualquier momento. Además, puede acceder, corregir o eliminar su información personal.' },
-                { title: 'Seguridad de los datos', text: 'Implementamos medidas de seguridad avanzadas, como cifrado y servidores seguros, para proteger sus datos contra accesos no autorizados, pérdida o uso indebido.' },
-                { title: 'Retención de datos', text: 'Conservamos sus datos solo el tiempo necesario para cumplir con el propósito para el cual fueron recopilados o según lo exija la ley. Luego, los eliminamos o anonimizamos de forma segura.' },
-                { title: 'Compartir datos con terceros', text: 'Solo compartimos sus datos con terceros confiables cuando es esencial o por requerimiento legal. Estas entidades están obligadas a proteger sus datos y no los utilizarán para otros fines.' },
-                { title: 'Transferencias internacionales de datos', text: 'Como empresa global, es posible que transfiramos sus datos a otros países. En esos casos, aplicamos salvaguardias adecuadas conforme a estándares internacionales.' },
-                { title: 'Sus derechos', text: 'Usted tiene derecho a acceder, corregir, actualizar o eliminar su información, así como a oponerse o limitar su procesamiento. Respondemos a estas solicitudes de forma rápida y transparente.' },
-                { title: 'Cookies y tecnologías de seguimiento', text: 'Usamos cookies para mejorar su experiencia y realizar análisis. Usted puede aceptar o rechazar el uso de cookies según sus preferencias.' },
-                { title: 'Respuesta ante violaciones de datos', text: 'Contamos con un plan de respuesta ante incidentes. Notificamos a las autoridades y personas afectadas según la ley y tomamos medidas para mitigar cualquier daño.' },
-                { title: 'Capacitación de empleados', text: 'Nuestros empleados reciben formación continua en protección de datos y fomentamos una cultura de privacidad responsable.' },
-                { title: 'Cumplimiento legal', text: 'Cumplimos con todas las leyes de protección de datos aplicables, incluidas el RGPD y la CCPA, y mantenemos altos estándares de cumplimiento a nivel global.' },
-                { title: 'Privacidad infantil', text: 'Nuestros servicios no están dirigidos a menores de 13 años. No recopilamos conscientemente sus datos y, de hacerlo, los eliminamos de inmediato.' },
-                { title: 'Transparencia y comunicación', text: 'Nos comprometemos a mantener una comunicación clara y abierta sobre nuestras prácticas de privacidad. Puede contactarnos ante cualquier duda.' },
-                { title: 'Actualización de la política', text: 'Esta política puede modificarse conforme cambien las leyes o nuestras prácticas. Le informaremos de cualquier cambio importante.' }
-            ]
-
-        },
         TR: {
             pageTitle: 'Veri Koruma Politikası - DragLab',
             metaDescription: 'DragLab\'ın kişisel verilerinizi nasıl koruduğunu öğrenin. Gizlilik, güvenlik ve uluslararası veri işleme konularını kapsayan Veri Koruma Politikamızı okuyun.',
@@ -1131,31 +661,6 @@ exports.getDataProtection = (req, res, next) => {
                 { title: 'Politika Güncellemeleri', text: 'Yasalar veya uygulamalarımızdaki değişiklikleri yansıtmak için bu politikayı güncelleyebiliriz. Önemli güncellemeler açıkça iletilecek ve kolayca erişilebilir olacaktır.' }
             ]
         },
-        FR: {
-            pageTitle: 'Politique de Protection des Données - DragLab',
-            metaDescription: 'Découvrez comment DragLab protège vos données personnelles. Lisez notre Politique de Protection des Données couvrant la confidentialité, la sécurité, le consentement et la gestion internationale des données.',
-            ogTitle: 'Politique de Protection des Données | DragLab',
-            ogDescription: 'Votre vie privée est importante. Découvrez comment DragLab collecte, utilise et protège vos données personnelles conformément au RGPD, à la CCPA et aux normes internationales.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/dataprotection.jpg',
-            sectionHeading: 'Politique de Protection des Données',
-            content: [
-                { title: 'Engagement envers la vie privée', text: 'Chez DragLab, nous accordons la priorité à la protection de vos données personnelles et nous nous engageons à garantir leur sécurité et leur confidentialité. Cela inclut toutes les données pouvant vous identifier, telles que votre nom, vos coordonnées et toute autre information que vous nous fournissez. Nous traitons vos données avec le plus grand soin, en veillant à ce qu\'elles ne soient utilisées qu\'à des fins légitimes.' },
-                { title: 'Collecte et utilisation des données', text: 'Nous ne collectons que les données nécessaires pour fournir nos produits et services, améliorer nos offres et communiquer efficacement avec vous. Nous sommes transparents sur les types de données que nous collectons, la manière dont elles sont utilisées et la base juridique du traitement de vos informations. Vos données sont utilisées uniquement aux fins pour lesquelles elles ont été collectées, et nous ne vendons ni ne partageons vos informations avec des tiers sans votre consentement.' },
-                { title: 'Consentement et contrôle', text: 'Votre consentement est primordial. Nous sollicitons votre consentement explicite avant de collecter, d\'utiliser ou de partager vos données personnelles. Vous avez le droit de retirer votre consentement à tout moment, et nous fournissons des instructions claires sur la manière de le faire. De plus, vous avez le contrôle de vos informations personnelles, y compris le droit d\'accéder, de corriger ou de supprimer vos données.' },
-                { title: 'Sécurité des données', text: 'Nous employons des mesures de sécurité avancées pour protéger vos données personnelles contre tout accès non autorisé, perte ou mauvaise utilisation. Cela inclut le cryptage, des serveurs sécurisés et des audits de sécurité réguliers pour garantir que vos informations restent en sécurité.' },
-                { title: 'Conservation des données', text: 'Nous ne conservons vos données personnelles que le temps nécessaire pour remplir les objectifs pour lesquels elles ont été collectées, pour nous conformer aux obligations légales ou pour résoudre des litiges. Une fois que les données ne sont plus nécessaires, elles sont supprimées en toute sécurité ou anonymisées.' },
-                { title: 'Partage des données avec des tiers', text: 'Nous ne partageons vos données personnelles qu\'avec des tiers de confiance lorsque cela est essentiel à la fourniture de nos services ou lorsque la loi l\'exige. Ces parties sont contractuellement tenues de protéger vos données et de les utiliser uniquement à la fin prévue. Nous ne vendons pas vos données à des tiers.' },
-                { title: 'Transferts internationaux de données', text: 'En tant qu\'entreprise mondiale, DragLab peut transférer vos données personnelles vers des pays en dehors de votre juridiction d\'origine. Lorsque nous le faisons, nous veillons à ce que vos données soient protégées par des garanties appropriées conformément aux normes internationales.' },
-                { title: 'Vos droits', text: 'Vous disposez de plusieurs droits concernant vos données personnelles, notamment le droit d\'accéder, de corriger, de mettre à jour ou de supprimer vos informations. Vous pouvez également vous opposer ou restreindre le traitement de vos données. Nous répondons rapidement et de manière transparente à ces demandes.' },
-                { title: 'Cookies et technologies de suivi', text: 'Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience, analyser l\'utilisation et soutenir les efforts marketing. Vous avez le contrôle de vos préférences et pouvez choisir d\'accepter ou de refuser les cookies.' },
-                { title: 'Réponse aux violations de données', text: 'En cas de violation de données, nous disposons d\'un plan de réponse complet. Nous informerons les personnes concernées et les autorités conformément aux exigences légales, et nous prendrons des mesures pour atténuer les dommages et prévenir les incidents futurs.' },
-                { title: 'Formation et sensibilisation des employés', text: 'Nos employés sont formés aux principes de protection des données. Nous maintenons une forte culture de sensibilisation à la vie privée et de responsabilité au sein de notre équipe.' },
-                { title: 'Conformité aux lois et réglementations', text: 'Nous respectons toutes les lois applicables en matière de protection des données, y compris le RGPD et la CCPA. Nous nous engageons à maintenir les normes les plus élevées en matière de protection des données dans le monde entier.' },
-                { title: 'Confidentialité des enfants', text: 'Nos services ne s\'adressent pas aux enfants de moins de 13 ans, et nous ne collectons pas sciemment de données les concernant. Si nous collectons de telles données, nous les supprimons immédiatement.' },
-                { title: 'Transparence et communication', text: 'Nous nous engageons à la transparence dans nos pratiques de gestion des données. Si vous avez des questions ou des préoccupations, nous sommes disponibles pour vous aider.' },
-                { title: 'Mises à jour de la politique', text: 'Nous pouvons mettre à jour cette politique pour refléter les changements législatifs ou nos pratiques. Les mises à jour importantes seront communiquées clairement et rendues facilement accessibles.' }
-            ]
-        }
     };
 
     const t = translations[lang] || translations.EN;
@@ -1206,51 +711,6 @@ exports.getimprint = async (req, res, next) => {
                                 `
 
             },
-            ES: {
-                companyName: "Nombre de la Empresa",
-                location: "Ubicación",
-                representedBy: "Representado por",
-                managingPartner: "Socio Administrador",
-                emailGeneral: "Correo electrónico (general)",
-                website: "Sitio web",
-                TrademarkOwnershipTitle: "Propiedad de la Marca Registrada",
-                TrademarkOwnership: `Nanodrag Technology GmbH es el titular legal de las marcas registradas "DragLab" y/o "DragLab Technologies", incluyendo todos los derechos de propiedad intelectual y de uso asociados.`,
-                registrationCourt: "Juzgado de Registro",
-                registrationNumber: "Número de Registro",
-                legalForm: "Forma jurídica",
-                registrationPlace: "Lugar de Registro",
-                vatHeading: "Número de identificación fiscal conforme al § 27a de la ley del IVA",
-                taxNumber: "Número de Impuesto",
-                contactDetails: "Datos de Contacto",
-                tel: "Tel",
-                fax: "Fax",
-                heroTitle: "Aviso Legal",
-                pageHeading: "Información Legal de la Empresa",
-                Responsible: `Responsable del contenido según el § 55 párr. 2 RStV: <br> NANODRAG TECHNOLOGY GmbH<br> Alfred-Herrhausen-Allee 3-5 <br> D-65760 Eschborn <br> Alemania <br>
-                                `
-            },
-            DE: {
-                companyName: "Firmenname",
-                location: "Standort",
-                representedBy: "Vertreten durch",
-                managingPartner: "Geschäftsführender Gesellschafter",
-                emailGeneral: "E-Mail (Allgemein)",
-                website: "Webseite",
-                TrademarkOwnershipTitle: "Markeninhaberschaft",
-                TrademarkOwnership: `Die Nanodrag Technology GmbH ist der rechtmäßige Inhaber der eingetragenen Marken „DragLab“ und/oder „DragLab Technologies“, einschließlich aller damit verbundenen Rechte an geistigem Eigentum und Nutzungsrechte.`,
-                registrationCourt: "Registergericht",
-                registrationNumber: "Handelsregisternummer",
-                legalForm: "Rechtsform",
-                registrationPlace: "Ort der Registrierung",
-                vatHeading: "Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz",
-                taxNumber: "Steuernummer",
-                contactDetails: "Kontaktinformationen",
-                tel: "Tel",
-                fax: "Fax",
-                heroTitle: "Impressum",
-                pageHeading: "Rechtliche Unternehmensinformationen",
-                Responsible: `Verantwortlich für den Inhalt gemäß § 55 Abs. 2 RStV: <br> NANODRAG TECHNOLOGY GmbH<br> Alfred-Herrhausen-Allee 3-5 <br> D-65760 Eschborn <br> Deutschland <br>`
-            },
             TR: {
                 companyName: "Şirket Adı",
                 location: "Konum",
@@ -1273,28 +733,6 @@ exports.getimprint = async (req, res, next) => {
                 pageHeading: "Hukuki Şirket Bilgileri",
                 Responsible: `İçerikten sorumlu kişi § 55 Abs. 2 RStV'ye göre: <br> NANODRAG TECHNOLOGY GmbH<br> Alfred-Herrhausen-Allee 3-5 <br> D-65760 Eschborn <br> Almanya <br>`
             },
-            FR: {
-                companyName: "Nom de l'Entreprise",
-                location: "Emplacement",
-                representedBy: "Représenté par",
-                managingPartner: "Associé Gérant",
-                emailGeneral: "E-mail (Général)",
-                website: "Site Web",
-                TrademarkOwnershipTitle: "Propriété de la Marque Déposée",
-                TrademarkOwnership: `Nanodrag Technology GmbH est le propriétaire légal des marques déposées "DragLab" et/ou "DragLab Technologies", y compris tous les droits de propriété intellectuelle et d'utilisation associés.`,
-                registrationCourt: "Tribunal d'Enregistrement",
-                registrationNumber: "Numéro d'Enregistrement",
-                legalForm: "Forme Juridique",
-                registrationPlace: "Lieu d'Enregistrement",
-                vatHeading: "Numéro d'identification à la TVA conformément au § 27a de la loi sur la TVA",
-                taxNumber: "Numéro d'Imposition",
-                contactDetails: "Coordonnées",
-                tel: "Tél",
-                fax: "Fax",
-                heroTitle: "Impressum",
-                pageHeading: "Hukuki Şirket Bilgileri",
-                Responsible: `İçerikten sorumlu kişi § 55 Abs. 2 RStV'ye göre: <br> NANODRAG TECHNOLOGY GmbH<br> Alfred-Herrhausen-Allee 3-5 <br> D-65760 Eschborn <br> Almanya <br>`
-            },
         };
 
         const meta = {
@@ -1304,30 +742,12 @@ exports.getimprint = async (req, res, next) => {
                 heroTitle: "Legal Notice (Imprint)",
                 pageHeading: "Company Legal Information"
             },
-            ES: {
-                title: "Aviso Legal – DragLab",
-                desc: "Consulta la divulgación legal, detalles de registro e información de contacto de DragLab en Alemania.",
-                heroTitle: "Aviso Legal",
-                pageHeading: "Información Legal de la Empresa"
-            },
-            DE: {
-                title: "Impressum – DragLab",
-                desc: "Rechtliche Hinweise, Handelsregistereintrag und Kontaktdaten von DragLab in Deutschland.",
-                heroTitle: "Impressum",
-                pageHeading: "Rechtliche Unternehmensinformationen"
-            },
             TR: {
                 title: "Yasal Uyarı (Impressum) – DragLab",
                 desc: "DragLab'ın Almanya'daki yasal açıklamalarını, kayıt detaylarını ve iletişim bilgilerini görüntüleyin.",
                 heroTitle: "Yasal Uyarı (Impressum)",
                 pageHeading: "Şirket Hukuki Bilgileri"
             },
-            FR: {
-                title: "Mentions Légales – DragLab",
-                desc: "Consultez les mentions légales, les détails d'enregistrement et les coordonnées de DragLab en Allemagne.",
-                heroTitle: "Mentions Légales",
-                pageHeading: "Informations Légales de l'Entreprise"
-            }
         };
 
 
@@ -1380,68 +800,6 @@ exports.getCodeofEthics = (req, res, next) => {
                 { title: 'Employee Development', text: 'We invest in the growth and development of our employees. We provide opportunities for continuous learning, skill development, and career advancement, ensuring that our workforce is equipped to meet the challenges of tomorrow.' }
             ]
         },
-        ES: {
-            pageTitle: 'Código de Ética - DragLab',
-            metaDescription: 'Descubra el Código de Ética de DragLab, que refleja nuestros valores de integridad, sostenibilidad, responsabilidad ética y enfoque en el cliente.',
-            ogTitle: 'Código de Ética | DragLab',
-            ogDescription: 'Explore cómo DragLab se compromete con la excelencia, la sostenibilidad, la equidad y las prácticas éticas en todas sus operaciones.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/codeofethics.jpg',
-            sectionHeading: 'Código de Ética',
-            closingStatement: 'El Código de Ética de DragLab es más que un conjunto de directrices; es un reflejo de quiénes somos como empresa. Estamos comprometidos a mantener estos principios en todas nuestras acciones, asegurando que sigamos siendo un líder confiable y respetado en nuestra industria.',
-            sections: [
-                { title: '', text: 'En DragLab, estamos comprometidos con los más altos estándares éticos en todos los aspectos de nuestro negocio. Este Código de Ética sirve como guía para nuestros empleados, socios y partes interesadas, asegurando que nuestras acciones reflejen nuestros valores fundamentales de integridad, respeto y excelencia.' },
-                { title: 'Integridad y Honestidad', text: 'Nos adherimos a los más altos estándares de integridad, asegurando que nuestras acciones sean honestas y transparentes. Generamos confianza cumpliendo constantemente nuestros compromisos y manteniendo una comunicación abierta con todas las partes interesadas.' },
-                { title: 'Respeto e Imparcialidad', text: 'Tratamos a todas las personas con dignidad, fomentando un entorno inclusivo donde todos sean valorados. Nos comprometemos con la equidad en todas nuestras interacciones, brindando igualdad de oportunidades sin importar raza, género, edad, religión u origen.' },
-                { title: 'Sostenibilidad y Responsabilidad Ambiental', text: 'DragLab está comprometido con la sostenibilidad, buscando minimizar nuestro impacto ambiental mediante el uso responsable de recursos, el diseño ecológico de productos y la innovación continua en prácticas sostenibles.' },
-                { title: 'Cumplimiento de Leyes y Normativas', text: 'Cumplimos con todas las leyes y regulaciones aplicables en las regiones donde operamos. Esperamos que todos los empleados y socios respeten los requisitos legales y actúen de acuerdo con nuestros valores éticos.' },
-                { title: 'Confidencialidad y Privacidad de Datos', text: 'Respetamos la privacidad y confidencialidad de nuestros clientes, empleados y socios. Tratamos toda información sensible con el máximo cuidado, asegurando que esté protegida contra accesos no autorizados o usos indebidos.' },
-                { title: 'Compromiso con la Excelencia', text: 'Estamos comprometidos con la excelencia en todo lo que hacemos. Nuestro enfoque en la innovación, la calidad y la satisfacción del cliente nos impulsa a mejorar continuamente nuestros productos y servicios.' },
-                { title: 'Responsabilidad', text: 'Asumimos la responsabilidad por nuestras acciones y su impacto en los clientes, empleados, comunidades y el medio ambiente. Mantenemos canales abiertos para reportar conductas no éticas y fomentamos la transparencia en todas las áreas del negocio.' },
-                { title: 'Conflicto de Interés', text: 'Evitamos los conflictos de interés que puedan comprometer nuestra integridad o la confianza depositada en nosotros. Cualquier conflicto potencial se debe comunicar y gestionar adecuadamente para mantener nuestros estándares éticos.' },
-                { title: 'Anticorrupción y Antisoborno', text: 'DragLab aplica una política de tolerancia cero frente al soborno y la corrupción. Todas nuestras transacciones se realizan de forma transparente y ética.' },
-                { title: 'Responsabilidad Social', text: 'Estamos comprometidos con generar un impacto positivo en la sociedad a través de nuestras actividades empresariales. Apoyamos iniciativas comunitarias, fomentamos el voluntariado y buscamos ser un ciudadano corporativo responsable.' },
-                { title: 'Salud y Seguridad', text: 'Priorizamos la salud y seguridad de nuestros empleados, clientes y socios. Nos comprometemos a mantener un entorno de trabajo seguro y saludable, cumpliendo con todas las normativas vigentes.' },
-                { title: 'Innovación y Mejora Continua', text: 'La innovación es el núcleo de DragLab. Fomentamos una cultura de mejora continua, creatividad y ética en cada paso del proceso de desarrollo.' },
-                { title: 'Enfoque en el Cliente', text: 'Nuestros clientes están en el centro de nuestra misión. Nos dedicamos a comprender sus necesidades, ofrecer productos de alta calidad y garantizar su satisfacción mediante prácticas éticas.' },
-                { title: 'Colaboración y Trabajo en Equipo', text: 'Creemos en el poder del trabajo colaborativo. Juntos alcanzamos nuestras metas, creando valor compartido para nuestros clientes y socios.' },
-                { title: 'Marketing y Publicidad Éticos', text: 'Nos comprometemos con un marketing honesto y responsable. Nuestras campañas son claras, veraces y no engañosas.' },
-                { title: 'Responsabilidad en la Cadena de Suministro', text: 'Esperamos que nuestros proveedores compartan nuestro compromiso ético. Trabajamos con ellos para garantizar prácticas responsables y sostenibles en toda la cadena de suministro.' },
-                { title: 'Propiedad Intelectual', text: 'Respetamos los derechos de propiedad intelectual y esperamos el mismo respeto por parte de otros. Protegemos nuestras innovaciones según principios éticos.' },
-                { title: 'Transparencia y Divulgación', text: 'Creemos en la transparencia. Proporcionamos información precisa y oportuna a nuestros grupos de interés sobre nuestras operaciones y valores.' },
-                { title: 'Desarrollo de Empleados', text: 'Invertimos en el crecimiento profesional de nuestros empleados, ofreciendo oportunidades de aprendizaje continuo y avance en sus carreras.' }
-            ]
-        },
-        DE: {
-            pageTitle: 'Verhaltenskodex - DragLab',
-            metaDescription: 'Lesen Sie den Verhaltenskodex von DragLab, der unsere Werte wie Integrität, Nachhaltigkeit, Kundenorientierung und ethische Verantwortung beschreibt.',
-            ogTitle: 'Verhaltenskodex | DragLab',
-            ogDescription: 'Erfahren Sie, wie sich DragLab für Exzellenz, Nachhaltigkeit, Fairness und ethisches Handeln in allen Unternehmensbereichen einsetzt.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/codeofethics.jpg',
-            sectionHeading: 'Verhaltenskodex',
-            closingStatement: 'Der Verhaltenskodex von DragLab ist mehr als nur eine Richtlinie; er ist Ausdruck unserer Identität als Unternehmen. Wir verpflichten uns, diese Grundsätze in allen Handlungen einzuhalten und ein vertrauenswürdiger Marktführer zu bleiben.',
-            sections: [
-                { title: '', text: 'Bei DragLab verpflichten wir uns zu höchsten ethischen Standards in allen Bereichen unseres Unternehmens. Dieser Verhaltenskodex dient als Leitfaden für unsere Mitarbeiter, Partner und Stakeholder und stellt sicher, dass unser Handeln unsere Werte Integrität, Respekt und Exzellenz widerspiegelt.' },
-                { title: 'Integrität und Ehrlichkeit', text: 'Wir handeln ehrlich und transparent. Wir bauen Vertrauen auf, indem wir unsere Zusagen einhalten und offen mit allen Interessengruppen kommunizieren.' },
-                { title: 'Respekt und Fairness', text: 'Wir behandeln alle Menschen mit Würde und fördern ein integratives Umfeld. Wir setzen uns für Fairness und Chancengleichheit ein – unabhängig von Herkunft, Geschlecht, Alter, Religion oder Hintergrund.' },
-                { title: 'Nachhaltigkeit und Umweltverantwortung', text: 'DragLab engagiert sich für Nachhaltigkeit und bemüht sich, die Umweltbelastung durch verantwortungsvolle Ressourcennutzung, umweltfreundliches Produktdesign und innovative Verfahren zu minimieren.' },
-                { title: 'Einhaltung von Gesetzen und Vorschriften', text: 'Wir halten uns an alle geltenden Gesetze und Vorschriften in den Regionen, in denen wir tätig sind. Unsere Mitarbeiter und Partner handeln im Einklang mit unseren ethischen Grundsätzen.' },
-                { title: 'Vertraulichkeit und Datenschutz', text: 'Wir respektieren die Privatsphäre und Vertraulichkeit unserer Kunden, Mitarbeiter und Partner. Sensible Daten werden mit größter Sorgfalt behandelt und vor Missbrauch geschützt.' },
-                { title: 'Streben nach Exzellenz', text: 'Wir streben nach Spitzenleistungen in allem, was wir tun. Durch Innovation und Qualität verbessern wir unsere Produkte und Dienstleistungen kontinuierlich.' },
-                { title: 'Verantwortung', text: 'Wir übernehmen Verantwortung für unser Handeln und dessen Auswirkungen. Unethisches Verhalten kann jederzeit gemeldet werden – Offenheit und Transparenz sind uns wichtig.' },
-                { title: 'Interessenkonflikte', text: 'Wir vermeiden Situationen, die unsere Integrität oder das Vertrauen unserer Partner gefährden könnten. Potenzielle Konflikte werden transparent offengelegt und verantwortungsvoll behandelt.' },
-                { title: 'Antikorruption und Bestechung', text: 'DragLab hat eine Null-Toleranz-Politik gegenüber Korruption. Geschäftstransaktionen erfolgen stets transparent und ethisch korrekt.' },
-                { title: 'Soziale Verantwortung', text: 'Wir tragen durch unsere Geschäftsaktivitäten positiv zur Gesellschaft bei. Wir fördern ehrenamtliches Engagement und unterstützen gemeinnützige Initiativen.' },
-                { title: 'Gesundheit und Sicherheit', text: 'Die Gesundheit und Sicherheit unserer Mitarbeiter, Kunden und Partner hat höchste Priorität. Wir schaffen sichere Arbeitsumgebungen und fördern das Wohlbefinden.' },
-                { title: 'Innovation und kontinuierliche Verbesserung', text: 'Innovation steht im Mittelpunkt unserer Arbeit. Wir fördern Kreativität und kontinuierliches Lernen im Einklang mit unseren ethischen Standards.' },
-                { title: 'Kundenorientierung', text: 'Unsere Kunden stehen im Fokus. Wir verstehen ihre Bedürfnisse, liefern hochwertige Produkte und sorgen für ihre Zufriedenheit durch ethisches Verhalten.' },
-                { title: 'Zusammenarbeit und Teamarbeit', text: 'Erfolg ist Teamarbeit. Wir fördern Respekt, Vertrauen und gemeinsames Wachstum.' },
-                { title: 'Ethisches Marketing und Werbung', text: 'Unsere Werbung ist ehrlich, sachlich und nicht irreführend. Wir kommunizieren den wahren Wert unserer Produkte.' },
-                { title: 'Verantwortung in der Lieferkette', text: 'Wir erwarten von unseren Lieferanten dieselben ethischen Standards. Wir arbeiten nur mit verantwortungsvollen Partnern zusammen.' },
-                { title: 'Geistiges Eigentum', text: 'Wir respektieren geistiges Eigentum – sowohl unser eigenes als auch das anderer. Unsere Innovationen schützen wir verantwortungsvoll.' },
-                { title: 'Transparenz und Offenlegung', text: 'Wir informieren unsere Stakeholder offen und zeitnah über unsere Leistungen, Werte und Ziele.' },
-                { title: 'Mitarbeiterentwicklung', text: 'Wir investieren in unsere Mitarbeiter durch Weiterbildung und individuelle Entwicklungsmöglichkeiten.' }
-            ]
-        },
         TR: {
             pageTitle: 'Etik Kuralları - DragLab',
             metaDescription: 'DragLab Etik Kurallarını okuyun; dürüstlük, sürdürülebilirlik, müşteri odaklılık ve etik sorumluluk değerlerimizi özetler.',
@@ -1473,38 +831,6 @@ exports.getCodeofEthics = (req, res, next) => {
                 { title: 'Çalışan Gelişimi', text: 'Çalışanlarımızın büyümesine ve gelişimine yatırım yapıyoruz. Sürekli öğrenme, beceri geliştirme ve kariyer ilerlemesi için fırsatlar sunarak iş gücümüzün yarının zorluklarıyla başa çıkmasını sağlıyoruz.' }
             ]
         },
-        FR: {
-            pageTitle: 'Code d\'éthique - DragLab',
-            metaDescription: 'Lisez le Code d\'éthique de DragLab, qui reflète nos valeurs d\'intégrité, de durabilité, de centration client et de responsabilité éthique.',
-            ogTitle: 'Code d\'éthique | DragLab',
-            ogDescription: 'Découvrez comment DragLab s\'engage pour l\'excellence, la durabilité, l\'équité et les pratiques éthiques dans tous ses domaines d\'activité.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/codeofethics.jpg',
-            sectionHeading: 'Code d\'éthique',
-            closingStatement: 'Le Code d\'éthique de DragLab est plus qu\'un ensemble de directives ; il reflète qui nous sommes en tant qu\'entreprise. Nous nous engageons à respecter ces principes dans toutes nos actions, assurant ainsi que nous restons un leader de confiance et respecté dans notre secteur.',
-            closingStatementBold: 'Le Code d\'éthique de DragLab est plus qu\'un ensemble de directives ;',
-            sections: [
-                { title: '', text: 'Chez DragLab, nous nous engageons à respecter les normes éthiques les plus élevées dans tous les aspects de notre activité. Ce Code d\'éthique sert de guide pour nos employés, partenaires et parties prenantes, garantissant que nos actions reflètent nos valeurs fondamentales d\'intégrité, de respect et d\'excellence.' },
-                { title: 'Intégrité et honnêteté', text: 'Nous adhérons aux normes les plus élevées d\'intégrité, veillant à ce que nos actions soient honnêtes et transparentes. Nous bâtissons la confiance en respectant constamment nos engagements et en maintenant une communication ouverte avec toutes les parties prenantes.' },
-                { title: 'Respect et équité', text: 'Nous traitons tous les individus avec dignité, favorisant un environnement inclusif où chacun est valorisé. Nous nous engageons à l\'équité dans toutes nos interactions, offrant des opportunités égales indépendamment de la race, du sexe, de l\'âge ou de toute autre caractéristique personnelle.' },
-                { title: 'Durabilité et responsabilité environnementale', text: 'DragLab est dédié à la durabilité, s\'efforçant de minimiser notre impact environnemental grâce à une utilisation responsable des ressources, à la conception de produits écologiques et à une innovation continue dans les pratiques durables.' },
-                { title: 'Conformité aux lois et réglementations', text: 'Nous respectons toutes les lois et réglementations applicables dans les régions où nous opérons. Nous attendons de tous nos employés et partenaires qu\'ils respectent les exigences légales et qu\'ils mènent leurs activités d\'une manière qui reflète nos valeurs éthiques.' },
-                { title: 'Confidentialité et protection des données', text: 'Nous respectons la vie privée et la confidentialité de nos clients, employés et partenaires. Nous traitons toutes les informations sensibles avec le plus grand soin, en veillant à ce qu\'elles soient protégées contre tout accès ou usage non autorisé.' },
-                { title: 'Engagement envers l\'excellence', text: 'Nous nous engageons à l\'excellence dans tout ce que nous faisons. Notre concentration sur l\'innovation, la qualité et la satisfaction client nous pousse à améliorer continuellement nos produits et services.' },
-                { title: 'Responsabilité', text: 'Nous assumons la responsabilité de nos actions et de leur impact sur nos clients, employés, communautés et l\'environnement. Nous maintenons des canaux ouverts pour signaler les comportements non éthiques et encourageons la transparence dans tous les aspects de notre entreprise.' },
-                { title: 'Conflit d\'intérêts', text: 'Nous évitons les conflits d\'intérêts qui pourraient compromettre notre intégrité ou la confiance placée en nous par nos clients et partenaires. Tout conflit potentiel est divulgué et géré de manière appropriée pour maintenir nos normes éthiques.' },
-                { title: 'Lutte contre la corruption et la fraude', text: 'DragLab applique une politique de tolérance zéro envers la corruption. Nous menons toutes nos transactions commerciales de manière transparente et éthique, en veillant à ne pas nous engager dans des pratiques corrompues.' },
-                { title: 'Responsabilité sociale', text: 'Nous nous engageons à avoir un impact positif sur la société à travers nos activités commerciales. Nous soutenons les initiatives communautaires, encourageons le bénévolat et nous efforçons d\'être un citoyen corporatif responsable.' },
-                { title: 'Santé et sécurité', text: 'Nous priorisons la santé et la sécurité de nos employés, clients et partenaires. Nous nous engageons à maintenir un environnement de travail sûr et sain, en respectant toutes les réglementations de sécurité pertinentes et en promouvant des initiatives de bien-être.' },
-                { title: 'Innovation et amélioration continue', text: 'L\'innovation est au cœur de DragLab. Nous favorisons une culture d\'amélioration continue, encourageant la créativité et l\'expérimentation tout en respectant nos normes éthiques.' },
-                { title: 'Centration client', text: 'Nos clients sont au centre de notre mission. Nous nous consacrons à comprendre leurs besoins, à fournir des produits et services de haute qualité, et à assurer leur satisfaction grâce à des pratiques commerciales éthiques et une communication ouverte.' },
-                { title: 'Collaboration et travail d\'équipe', text: 'Nous croyons au pouvoir de la collaboration et du travail d\'équipe. En travaillant ensemble, nous pouvons atteindre nos objectifs et créer de la valeur pour nos clients et parties prenantes. Nous favorisons une culture de respect mutuel, de confiance et de succès partagé.' },
-                { title: 'Marketing et publicité éthiques', text: 'Nous nous engageons à des pratiques de marketing honnêtes et éthiques. Notre publicité est véridique, non trompeuse et reflète la qualité et la valeur de nos produits et services.' },
-                { title: 'Responsabilité dans la chaîne d\'approvisionnement', text: 'Nous attendons de nos fournisseurs et partenaires qu\'ils partagent notre engagement envers les pratiques éthiques. Nous travaillons en étroite collaboration avec eux pour garantir que notre chaîne d\'approvisionnement fonctionne de manière socialement responsable et durable sur le plan environnemental.' },
-                { title: 'Propriété intellectuelle', text: 'Nous respectons les droits de propriété intellectuelle et attendons des autres qu\'ils fassent de même. Nous nous engageons à protéger notre propriété intellectuelle et à veiller à ce que nos innovations soient utilisées de manière conforme à nos normes éthiques.' },
-                { title: 'Transparence et divulgation', text: 'Nous croyons en la transparence dans nos opérations commerciales. Nous nous engageons à fournir des informations précises et opportunes à nos parties prenantes, en veillant à ce qu\'elles soient informées de nos activités, de nos performances et de nos pratiques éthiques.' },
-                { title: 'Développement des employés', text: 'Nous investissons dans la croissance et le développement de nos employés. Nous offrons des opportunités d\'apprentissage continu, de développement des compétences et d\'avancement professionnel, garantissant que notre personnel est équipé pour relever les défis de demain.' }
-            ]
-        }
 
     };
 
@@ -1568,78 +894,6 @@ exports.getQualityPolicy = (req, res, next) => {
                 }
             ]
         },
-        ES: {
-            pageTitle: "Política de Calidad",
-            metaDescription: "Lea el compromiso de NanoDrag con la calidad, el cumplimiento, la seguridad y la mejora continua.",
-            status: "Correcto, Fiable y Rentable",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Alemania<br> Tel: +49 6196 400816<br> Correo electrónico: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Nuestro Compromiso",
-                    body: `En NANODRAG TECHNOLOGY GmbH, nuestro compromiso es ofrecer a nuestros clientes productos de alta calidad que cumplan con los requisitos internacionales y superen de forma constante las expectativas en cuanto a rendimiento, fiabilidad y seguridad, manteniendo al mismo tiempo una rentabilidad competitiva.`
-                },
-                {
-                    title: "Mejora Continua y Estándares de Calidad",
-                    body: `Para lograr esto, hemos establecido y seguimos mejorando la eficacia de nuestro Sistema de Gestión de Calidad (SGC) conforme a normas reconocidas internacionalmente. Aseguramos un marco adecuado para definir y revisar objetivos de calidad alineados con nuestra dirección estratégica.`
-                },
-                {
-                    title: "Cumplimiento y Responsabilidad",
-                    body: `Cuidamos cada aspecto de nuestro trabajo para garantizar que los productos finales cumplan plenamente con los requisitos del cliente, legales y reglamentarios. Nuestro enfoque se basa en el conocimiento de las mejores prácticas, la supervisión continua de innovaciones del sector y la adopción de estrategias avanzadas para ofrecer productos y servicios excepcionales.`
-                },
-                {
-                    title: "Empoderamiento de Nuestro Equipo",
-                    body: `Trabajamos incansablemente para garantizar que las necesidades del cliente siempre sean una prioridad en cada proyecto. Invertimos proactivamente en formación y desarrollo del personal, dotando a nuestros equipos con las competencias necesarias para alcanzar altos estándares de calidad y rendimiento.`
-                },
-                {
-                    title: "Comunicación Abierta y Confianza",
-                    body: `Mantenemos la transparencia con nuestros clientes, promoviendo una comunicación abierta y una resolución rápida de cualquier problema que pueda surgir. Esto fomenta la confianza y mejora la colaboración a lo largo del proceso del cliente.`
-                },
-                {
-                    title: "Cultura de Excelencia",
-                    body: `La excelencia y la innovación son valoradas y recompensadas dentro de nuestra organización para fomentar una cultura de calidad fuerte y positiva. Al implementar normas internas claras, optimizamos procesos de forma colaborativa, mejoramos la eficiencia y ofrecemos una satisfacción constante a nuestros clientes.`
-                },
-                {
-                    title: "Revisión e Innovación",
-                    body: `Finalmente, mejoramos continuamente mediante revisiones regulares y mecanismos de retroalimentación. Mejoramos nuestros procesos, productos y servicios en consecuencia. Fomentamos la innovación y adoptamos nuevas tecnologías para mantenernos a la vanguardia del sector.`
-                }
-            ]
-        },
-        DE: {
-            pageTitle: "Qualitätspolitik",
-            metaDescription: "Lesen Sie NanoDrags Engagement für Qualität, Compliance, Sicherheit und kontinuierliche Verbesserung.",
-            status: "Richtig, Zuverlässig und Kosteneffizient",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Deutschland<br> Tel: +49 6196 400816<br> E-Mail: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Unser Engagement",
-                    body: `Bei NANODRAG TECHNOLOGY GmbH ist es unser Ziel, unseren Kunden hochwertige Produkte bereitzustellen, die internationalen Anforderungen entsprechen und die Erwartungen in Bezug auf Leistung, Zuverlässigkeit und Sicherheit konsequent erfüllen oder übertreffen – und dabei wirtschaftlich bleiben.`
-                },
-                {
-                    title: "Kontinuierliche Verbesserung und Qualitätsstandards",
-                    body: `Zu diesem Zweck haben wir ein Qualitätsmanagementsystem (QMS) gemäß international anerkannten Standards eingeführt und verbessern dessen Wirksamkeit kontinuierlich. Wir stellen sicher, dass ein geeigneter Rahmen für die Festlegung und Überprüfung von Qualitätszielen vorhanden ist, die mit unserer strategischen Ausrichtung übereinstimmen.`
-                },
-                {
-                    title: "Compliance und Verantwortung",
-                    body: `Wir achten in jeder Phase unserer Arbeit sorgfältig darauf, dass unsere Endprodukte sämtliche Kunden-, gesetzlichen und regulatorischen Anforderungen erfüllen. Unser Ansatz basiert auf bewährten Verfahren, ständiger Beobachtung von Branchentrends und dem Einsatz fortschrittlicher Strategien zur Lieferung herausragender Produkte und Dienstleistungen.`
-                },
-                {
-                    title: "Stärkung unseres Teams",
-                    body: `Wir arbeiten unermüdlich daran, die Bedürfnisse unserer Kunden in jedem Projekt stets zu priorisieren. Wir investieren proaktiv in Schulungen und die Weiterentwicklung unserer Mitarbeitenden, um die erforderlichen Kompetenzen für hohe Qualitäts- und Leistungsstandards sicherzustellen.`
-                },
-                {
-                    title: "Offene Kommunikation und Vertrauen",
-                    body: `Wir pflegen Transparenz gegenüber unseren Kunden, fördern eine offene Kommunikation und sorgen für die schnelle Lösung auftretender Herausforderungen. Dies stärkt das Vertrauen und verbessert die Zusammenarbeit über den gesamten Kundenprozess hinweg.`
-                },
-                {
-                    title: "Kultur der Exzellenz",
-                    body: `Exzellenz und Innovation werden in unserem Unternehmen geschätzt und gefördert, um eine starke, positive Qualitätskultur zu etablieren. Durch klare interne Standards optimieren wir gemeinsam Prozesse, steigern die Effizienz und gewährleisten durchgehend hohe Kundenzufriedenheit.`
-                },
-                {
-                    title: "Überprüfung und Innovation",
-                    body: `Durch regelmäßige Überprüfungen und Rückmeldemechanismen verbessern wir kontinuierlich unsere Prozesse, Produkte und Dienstleistungen. Wir fördern Innovationen und setzen neue Technologien ein, um in der Branche führend zu bleiben.`
-                }
-            ]
-        },
         TR: {
             pageTitle: "Kalite Politikası",
             metaDescription: "NanoDrag'ın kalite, uyumluluk, güvenlik ve sürekli iyileştirme taahhüdünü okuyun.",
@@ -1673,43 +927,6 @@ exports.getQualityPolicy = (req, res, next) => {
                 {
                     title: "Gözden Geçirme ve Yenilik",
                     body: `Son olarak, düzenli incelemeler ve geri bildirim mekanizmaları aracılığıyla sürekli olarak iyileştiriyoruz, süreçlerimizi, ürünlerimizi ve hizmetlerimizi buna göre geliştiriyoruz. Yeniliği teşvik ediyor ve sektörde önde kalmak için yeni teknolojileri benimsiyoruz.`
-                }
-            ]
-        },
-        FR: {
-            pageTitle: "Politique de Qualité",
-            metaDescription: "Lisez l'engagement de NanoDrag en matière de qualité, de conformité, de sécurité et d'amélioration continue.",
-            status: "Juste, Fiable et Rentable",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Allemagne<br> Tel: +49 6196 400816<br> Email: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Notre Engagement",
-                    body: `Chez NANODRAG TECHNOLOGY GmbH, notre engagement est de fournir à nos clients des produits de haute qualité qui respectent les exigences internationales et répondent ou dépassent constamment les attentes en matière de performance, de fiabilité et de sécurité, tout en garantissant une rentabilité compétitive.`
-                },
-                {
-                    title: "Amélioration Continue et Normes de Qualité",
-                    body: `Pour y parvenir, nous avons mis en place et continuons d'améliorer l'efficacité de notre Système de Management de la Qualité (SMQ) conformément aux normes reconnues internationalement. Nous veillons à ce qu'un cadre adéquat soit en place pour définir et revoir les objectifs de qualité alignés sur notre orientation stratégique.`
-                },
-                {
-                    title: "Conformité et Responsabilité",
-                    body: `Nous accordons une grande importance à chaque aspect de notre travail pour garantir que les produits finaux répondent pleinement aux exigences des clients, légales et réglementaires. Notre approche repose sur la connaissance des meilleures pratiques, la surveillance continue des innovations du secteur et l'adoption de stratégies avancées pour offrir des produits et services exceptionnels.`
-                },
-                {
-                    title: "Valorisation de Notre Équipe",
-                    body: `Nous travaillons sans relâche pour garantir que les besoins des clients sont toujours prioritaires dans chaque projet. Nous investissons de manière proactive dans la formation et le développement du personnel, en dotant nos équipes des compétences nécessaires pour atteindre des normes élevées de qualité et de performance.`
-                },
-
-                {
-                    title: "Communication Ouverte et Confiance",
-                    body: `Nous maintenons la transparence avec nos clients, en favorisant une communication ouverte et une résolution rapide de tout défi pouvant survenir. Cela favorise la confiance et améliore la collaboration tout au long du parcours client.`
-                },
-                {
-                    title: "Culture d'Excellence",
-                    body: `L'excellence et l'innovation sont appréciées et récompensées au sein de notre organisation pour encourager une culture de qualité forte et positive. En mettant en œuvre des normes internes claires, nous rationalisons les processus de manière collaborative, améliorons l'efficacité et offrons une satisfaction constante pour les expériences de nos clients.`
-                },
-                {
-                    title: "Revue et Innovation",
-                    body: `Enfin, nous nous améliorons continuellement grâce à des revues régulières et des mécanismes de feedback, nous améliorons nos processus, produits et services en conséquence. Nous encourageons l'innovation et adoptons de nouvelles technologies pour rester à la pointe du secteur.`
                 }
             ]
         },
@@ -1755,46 +972,6 @@ exports.getSustainabilityPolicy = (req, res, next) => {
                 }
             ]
         },
-        ES: {
-            pageTitle: "Política de Sostenibilidad",
-            metaDescription: "Descubra el compromiso de NanoDrag con la protección ambiental y la sostenibilidad según la norma ISO 14001:2015.",
-            status: "Compromiso con la sostenibilidad ambiental",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Alemania<br> Tel: +49 6196 400816<br> Correo electrónico: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Política de Sostenibilidad",
-                    body: `En NANODRAG TECHNOLOGY GmbH reconocemos nuestra responsabilidad de proteger el medio ambiente como fabricante y distribuidor de equipos de laboratorio. Reconocemos que nuestras operaciones y productos tienen impactos ambientales y nos comprometemos a gestionarlos de manera responsable, garantizando al mismo tiempo los más altos estándares de calidad en nuestros productos y servicios. Esta Política Ambiental está alineada con los requisitos de la norma ISO 14001:2015 y refleja nuestro compromiso de integrar consideraciones ambientales en nuestra estrategia empresarial y operaciones diarias.`
-                },
-                {
-                    title: "Compromiso con el Cumplimiento y la Mejora Continua",
-                    body: `Estamos comprometidos con la protección del medio ambiente y con el cumplimiento total de todas las leyes, regulaciones y obligaciones ambientales aplicables. Nos esforzamos por prevenir la contaminación y minimizar cualquier impacto negativo adoptando las mejores prácticas en gestión de residuos, uso eficiente de los recursos y reducción de emisiones. Nuestro objetivo es cumplir o superar los estándares ambientales relevantes y mejorar continuamente nuestros procesos para reducir nuestra huella ecológica, preservando así los recursos naturales para las futuras generaciones.`
-                },
-                {
-                    title: "Responsabilidad Compartida",
-                    body: `La responsabilidad ambiental es un compromiso compartido en toda nuestra organización. Todos los miembros de nuestro equipo y las partes que actúan en nuestro nombre deben cumplir esta política y apoyarla en su trabajo diario. Proporcionamos formación y recursos para fomentar la conciencia ambiental y empoderar a nuestro equipo para que proponga ideas y acciones orientadas a la mejora.`
-                }
-            ]
-        },
-        DE: {
-            pageTitle: "Nachhaltigkeitspolitik",
-            metaDescription: "Erfahren Sie mehr über das Umweltengagement von NanoDrag gemäß ISO 14001:2015.",
-            status: "Engagement für ökologische Nachhaltigkeit",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Deutschland<br> Tel: +49 6196 400816<br> E-Mail: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Nachhaltigkeitspolitik",
-                    body: `Wir bei NANODRAG TECHNOLOGY GmbH erkennen unsere Verantwortung zum Schutz der Umwelt als Hersteller und Anbieter von Laborausrüstung an. Wir sind uns bewusst, dass unsere Tätigkeiten und Produkte Umweltauswirkungen haben, und verpflichten uns, diese Auswirkungen auf umweltverträgliche Weise zu steuern – bei gleichzeitiger Einhaltung höchster Qualitätsstandards für unsere Produkte und Dienstleistungen. Diese Umweltpolitik entspricht den Anforderungen der ISO 14001:2015 und spiegelt unser Bestreben wider, Umweltaspekte in unsere Geschäftsstrategie und täglichen Abläufe zu integrieren.`
-                },
-                {
-                    title: "Engagement für Einhaltung und kontinuierliche Verbesserung",
-                    body: `Wir verpflichten uns zum Umweltschutz und zur vollständigen Einhaltung aller geltenden Umweltgesetze, -vorschriften und sonstigen Anforderungen. Wir streben an, Umweltverschmutzung zu verhindern und negative Auswirkungen zu minimieren, indem wir bewährte Praktiken im Abfallmanagement, in der Ressourcennutzung und bei der Emissionsminderung anwenden. Unser Ziel ist es, relevante Umweltstandards zu erfüllen oder zu übertreffen und unsere Prozesse kontinuierlich zu verbessern, um unseren ökologischen Fußabdruck zu verringern und natürliche Ressourcen für kommende Generationen zu bewahren.`
-                },
-                {
-                    title: "Geteilte Verantwortung",
-                    body: `Umweltverantwortung ist ein gemeinsames Engagement in unserem gesamten Unternehmen. Alle Mitglieder unseres Teams sowie Parteien, die in unserem Namen arbeiten, sind verpflichtet, diese Richtlinie einzuhalten und sie in ihrer täglichen Arbeit zu unterstützen. Wir stellen Schulungen und Ressourcen bereit, um das Umweltbewusstsein zu stärken und unser Team zu befähigen, Ideen und Maßnahmen zur Verbesserung beizutragen.`
-                }
-            ]
-        },
         TR: {
             pageTitle: "Sürdürülebilirlik Politikası",
             metaDescription: "NanoDrag'ın ISO 14001:2015'e uygun olarak çevre koruma ve sürdürülebilirliğe olan bağlılığını okuyun.",
@@ -1815,27 +992,6 @@ exports.getSustainabilityPolicy = (req, res, next) => {
                 }
             ]
         },
-        FR: {
-            pageTitle: "Politique de Durabilité",
-            metaDescription: "Lisez l'engagement de NanoDrag en matière de protection de l'environnement et de durabilité conformément à la norme ISO 14001:2015.",
-            status: "Engagement en faveur de la durabilité environnementale",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Allemagne<br> Email: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Politique de Durabilité",
-                    body: `Chez NANODRAG TECHNOLOGY GmbH, nous reconnaissons notre responsabilité de protéger l'environnement en tant que fabricant et distributeur d'équipements de laboratoire. Nous reconnaissons que nos opérations et nos produits ont des impacts environnementaux, et nous nous engageons à gérer ces impacts de manière responsable tout en garantissant la plus haute qualité pour nos produits et services. Cette politique environnementale est conforme aux exigences de la norme ISO 14001:2015 et reflète notre engagement à intégrer les considérations environnementales dans notre stratégie commerciale et nos opérations quotidiennes.`
-                },
-
-                {
-                    title: "Engagement en matière de conformité et d'amélioration continue",
-                    body: `Nous nous engageons à protéger l'environnement et à respecter pleinement toutes les lois, réglementations et autres obligations environnementales applicables. Nous nous efforçons de prévenir la pollution et de minimiser tout impact négatif en adoptant les meilleures pratiques en matière de gestion des déchets, d'utilisation efficace des ressources et de réduction des émissions. Nous visons à respecter ou à dépasser les normes environnementales pertinentes et à améliorer continuellement nos processus pour réduire notre empreinte environnementale, préservant ainsi les ressources naturelles pour les générations futures.`
-                },
-                {
-                    title: "Responsabilité partagée",
-                    body: `La responsabilité environnementale est un engagement partagé au sein de notre organisation. Tous les membres de notre équipe et les parties agissant en notre nom sont tenus de respecter cette politique et de la soutenir dans leur travail quotidien. Nous fournissons des formations et des ressources pour sensibiliser à l'environnement et permettre à notre équipe de contribuer par des idées et des actions d'amélioration.`
-                }
-            ]
-        }
 
     };
 
@@ -1855,7 +1011,7 @@ exports.getSustainabilityPolicy = (req, res, next) => {
 
 exports.getQualifications = (req, res, next) => {
     // Use the lang already resolved by middleware when possible
-    const supportedLangs = allanguages; // ['EN','ES','DE','TR','FR']
+    const supportedLangs = allanguages; // ['EN', 'TR']
     const langFromMiddleware = (res.locals.lang || '').toUpperCase();
     const rawLang = (req.params.lang || req.query.lang || 'EN').toUpperCase();
 
@@ -1896,69 +1052,6 @@ exports.getQualifications = (req, res, next) => {
                     body: `We offer professional training programs and technical documentation to ensure our partners and customers can take full advantage of all our products’ features. Whether through on-site training, remote support, or user manuals, we equip our clients with the knowledge and confidence to operate and maintain their devices.`
                 }
             ]
-        }, ES: {
-            pageTitle: "Cualificaciones",
-            metaDescription: "Conozca las certificaciones de calidad, el cumplimiento, la experiencia técnica, el soporte posventa y las alianzas globales de DragLab.",
-            status: "Certificado, Conforme, Experimentado",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Alemania<br> Tel: +49 6196 400816<br> Correo electrónico: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Garantía de Calidad y Certificaciones",
-                    body: `La calidad es fundamental en nuestras operaciones en Nanodrag Technology GmbH. Nuestro sistema de gestión de calidad está certificado según las normas ISO 9001 e ISO 14001, lo que garantiza sólidos sistemas de gestión de calidad y medio ambiente. Cada producto de DragLab pasa por estrictos controles de calidad para cumplir con estándares internacionales. A través de auditorías externas, realizamos verificaciones periódicas para confirmar nuestro cumplimiento, mientras que la formación continua de los empleados promueve una sólida cultura de calidad en todos los niveles.`
-                },
-                {
-                    title: "Cumplimiento y Normas Internacionales",
-                    body: `Todos nuestros productos están diseñados y fabricados conforme a las directivas europeas. Nos aseguramos de que nuestro equipo cumpla con los requisitos reglamentarios tanto europeos como globales, ofreciendo soluciones seguras, certificadas y aceptadas internacionalmente para laboratorios.`
-                },
-                {
-                    title: "Experiencia Técnica y Especialización",
-                    body: `Con más de 20 años de experiencia en la industria de equipos de laboratorio, DragLab Technologies se enorgullece de su profunda experiencia técnica e innovación. Nuestro equipo de científicos e ingenieros altamente calificados aporta décadas de experiencia combinada, asegurando que cada solución —desde incubadoras hasta estufas de secado y centrífugas— esté respaldada por conocimientos sólidos y experiencia comprobada. Esta experiencia nos permite comprender las necesidades de nuestros clientes y superar sus expectativas en fiabilidad y rendimiento.`
-                },
-                {
-                    title: "Garantía y Soporte Posventa",
-                    body: `En DragLab Technologies respaldamos la fiabilidad de nuestros productos con una política de garantía clara y soporte posventa receptivo. Nuestros dispositivos, ya sean centrífugas, estufas de secado, sistemas de destilación de agua o agitadores magnéticos calefactores, están cubiertos por una garantía estándar del fabricante. Además, nuestro equipo de servicio brinda asistencia técnica, repuestos y mantenimiento oportuno para minimizar el tiempo de inactividad y mejorar la satisfacción del cliente. Nuestro objetivo es construir relaciones duraderas a través de un soporte integral más allá de la venta.`
-                },
-                {
-                    title: "Presencia Global y Alianzas Confiables",
-                    body: `Con una red de distribución en crecimiento y alianzas duraderas en Europa, Medio Oriente, Asia y más allá, DragLab Technologies es reconocida como un socio confiable en el sector de equipos de laboratorio. Nuestra presencia internacional nos permite ofrecer calidad y servicio constante a clientes en todo el mundo.`
-                },
-                {
-                    title: "Compromiso con la Formación y el Soporte",
-                    body: `Ofrecemos programas de formación profesional y documentación técnica para garantizar que nuestros socios y clientes aprovechen todas las funcionalidades de nuestros productos. Ya sea mediante formación presencial, soporte remoto o manuales de usuario, capacitamos a nuestros clientes con el conocimiento y la confianza necesarios para operar y mantener sus dispositivos.`
-                }
-            ]
-        },
-        DE: {
-            pageTitle: "Qualifikationen",
-            metaDescription: "Erfahren Sie mehr über DragLabs Qualitätszertifikate, Compliance, technische Kompetenz, After-Sales-Service und globale Partnerschaften.",
-            status: "Zertifiziert, Konform, Erfahren",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Deutschland<br> Tel: +49 6196 400816<br> E-Mail: <a href="mailto:info@drag-lab.de">info@drag-lab.de</a><br>`,
-            sections: [
-                {
-                    title: "Qualitätssicherung und Zertifizierungen",
-                    body: `Qualität steht im Zentrum unserer Arbeit bei Nanodrag Technology GmbH. Unser Qualitätsmanagementsystem ist nach ISO 9001 und ISO 14001 zertifiziert und gewährleistet starke Qualitäts- und Umweltmanagementsysteme. Jedes DragLab-Produkt durchläuft strenge Qualitätskontrollen, um internationalen Standards zu entsprechen. Durch unabhängige Audits führen wir regelmäßige Prüfungen durch, um unsere Konformität zu bestätigen. Gleichzeitig fördert die kontinuierliche Schulung unserer Mitarbeiter eine starke Qualitätskultur auf allen Ebenen.`
-                },
-                {
-                    title: "Konformität und Internationale Standards",
-                    body: `Alle unsere Produkte werden gemäß den europäischen Richtlinien entwickelt und hergestellt. Wir stellen sicher, dass unsere Geräte sowohl den europäischen als auch den globalen regulatorischen Anforderungen entsprechen und bieten sichere, zertifizierte und international anerkannte Lösungen für Labore.`
-                },
-                {
-                    title: "Technisches Fachwissen und Erfahrung",
-                    body: `Mit über 20 Jahren Erfahrung in der Laborgerätebranche steht DragLab Technologies für fundiertes technisches Know-how und Innovation. Unser Team aus hochqualifizierten Wissenschaftlern und Ingenieuren bringt jahrzehntelange kombinierte Erfahrung mit und stellt sicher, dass jede von uns angebotene Lösung – von Inkubatoren bis hin zu Trockenschränken und Zentrifugen – auf profundem Wissen basiert. Diese Spezialisierung ermöglicht es uns, die Bedürfnisse unserer Kunden zu verstehen und ihre Erwartungen in puncto Zuverlässigkeit und Leistung zu übertreffen.`
-                },
-                {
-                    title: "Garantie und Kundendienst",
-                    body: `Bei DragLab Technologies stehen wir hinter der Zuverlässigkeit unserer Produkte mit einer klaren Garantiepolitik und einem reaktionsschnellen Kundendienst. Unsere Geräte – egal ob Zentrifuge, Trockenschrank, Wasseraufbereitung oder Magnetrührer – sind durch eine Standardgarantie des Herstellers abgedeckt. Unser engagiertes Serviceteam bietet zudem schnelle technische Unterstützung, Ersatzteile und Wartungslösungen, um Ausfallzeiten zu minimieren und die Kundenzufriedenheit zu erhöhen. Wir streben langfristige Beziehungen durch umfassenden Support weit über den Verkaufszeitpunkt hinaus an.`
-                },
-                {
-                    title: "Globale Präsenz und Vertrauensvolle Partnerschaften",
-                    body: `Mit einem wachsenden internationalen Vertriebsnetz und langjährigen Partnerschaften in Europa, dem Nahen Osten, Asien und darüber hinaus gilt DragLab Technologies als zuverlässiger Partner im Bereich Labortechnik. Unsere weltweite Präsenz ermöglicht es uns, Kunden weltweit mit gleichbleibender Qualität und Service zu unterstützen.`
-                },
-                {
-                    title: "Engagement für Schulung und Support",
-                    body: `Wir bieten professionelle Schulungsprogramme und technische Dokumentationen an, damit unsere Partner und Kunden alle Funktionen unserer Produkte optimal nutzen können. Ob vor Ort, per Fernsupport oder durch Benutzerhandbücher – wir statten unsere Kunden mit dem nötigen Wissen und Vertrauen aus, um ihre Geräte effizient zu bedienen und zu warten.`
-                }
-            ]
         },
         TR: {
             pageTitle: "Nitelikler",
@@ -1992,39 +1085,6 @@ exports.getQualifications = (req, res, next) => {
                 }
             ]
         },
-        FR: {
-            pageTitle: "Qualifications",
-            metaDescription: "Découvrez les certifications de qualité, la conformité, l'expertise technique, le support après-vente et les partenariats mondiaux de DragLab.",
-            status: "Certifié, Conforme, Expérimenté",
-            contactInfo: `NanoDrag Technology GmbH<br> Alfred-Herrhausen-Allee 3-5<br> D-65760 Eschborn Allemagne<br> Email: <a href="mailto:info@draglab.com">info@draglab.com</a>`,
-            sections: [
-                {
-                    title: "Assurance Qualité et Certifications",
-                    body: `La qualité est au cœur de nos opérations chez Nanodrag Technology GmbH. Notre système de gestion de la qualité est certifié selon les normes ISO 9001 et ISO 14001, garantissant des systèmes solides de gestion de la qualité et de l'environnement. Chaque produit DragLab subit des contrôles de qualité stricts pour répondre aux normes internationales. En collaboration avec des audits tiers, nous effectuons des contrôles réguliers pour confirmer notre conformité, tandis que la formation continue des employés favorise une forte culture de la qualité à tous les niveaux.`
-                },
-                {
-
-                    title: "Conformité et Normes Internationales",
-                    body: `Tous nos produits sont conçus et fabriqués conformément aux directives européennes. Nous veillons à ce que nos équipements répondent aux exigences réglementaires européennes et mondiales, offrant aux clients des solutions sûres, certifiées et reconnues mondialement pour leurs laboratoires.`
-                },
-                {
-                    title: "Expertise Technique et Expérience",
-                    body: `Avec plus de 20 ans d'expérience dans l'industrie des équipements de laboratoire, DragLab Technologies est fière de sa profonde expertise technique et de son innovation. Notre équipe de scientifiques et d'ingénieurs hautement qualifiés apporte des décennies d'expérience combinée, garantissant que chaque solution que nous fournissons - des incubateurs de laboratoire aux fours de séchage en passant par les centrifugeuses - est soutenue par une connaissance approfondie et un savoir-faire éprouvé. Cette riche expérience et cette spécialisation nous permettent de comprendre les besoins de nos clients et de dépasser leurs attentes en matière de fiabilité et de performance.`
-                },
-                {
-                    title: "Garantie et Service Après-Vente",
-                    body: `Chez DragLab Technologies, nous soutenons la fiabilité de nos produits avec une politique de garantie claire et un support après-vente réactif. Nos appareils, qu'il s'agisse d'une centrifugeuse, d'un four de séchage, d'une distillation d'eau ou d'un agitateur magnétique chauffant, sont couverts par une garantie standard du fabricant, garantissant un service client de haute qualité et des performances à long terme. De plus, notre équipe de service dédiée fournit une assistance technique rapide, des pièces de rechange et des solutions de maintenance pour minimiser les temps d'arrêt et améliorer la satisfaction client. Nous visons à établir des relations durables en offrant un support complet bien au-delà du point de vente.`
-                },
-                {
-                    title: "Présence Mondiale et Partenariats de Confiance",
-                    body: `Avec un réseau de distribution mondial en pleine expansion et des partenariats de longue date en Europe, au Moyen-Orient, en Asie et au-delà, DragLab Technologies est reconnue comme un partenaire fiable dans le secteur des équipements de laboratoire. Notre présence internationale nous permet de soutenir les clients du monde entier avec une qualité et un service constants.`
-                },
-                {
-                    title: "Engagement en Matière de Formation et de Support",
-                    body: `Nous proposons des programmes de formation professionnelle et une documentation technique pour garantir que nos partenaires et clients peuvent tirer pleinement parti de toutes les fonctionnalités de nos produits. Que ce soit par le biais de formations sur site, d'un support à distance ou de manuels d'utilisation, nous équipons nos clients des connaissances et de la confiance nécessaires pour exploiter et entretenir leurs appareils.`
-                }
-            ]
-        }
 
     };
 
@@ -2060,22 +1120,10 @@ exports.getLicensePage = (req, res, next) => {
             pageTitle: 'Licenses & Attributions',
             description: 'View the licenses and attributions for images, icons, and third-party assets used on DragLab\'s website.',
         },
-        ES: {
-            pageTitle: 'Licencias y Atribuciones',
-            description: 'Consulta las licencias y atribuciones de imágenes, iconos y recursos de terceros utilizados en el sitio web de DragLab.',
-        },
-        DE: {
-            pageTitle: 'Lizenzen & Quellenangaben',
-            description: 'Sehen Sie sich die Lizenzen und Quellenangaben für Bilder, Symbole und Drittanbieterressourcen auf der DragLab-Website an.',
-        },
         TR: {
             pageTitle: 'Lisanslar ve Atıflar',
             description: 'DragLab web sitesinde kullanılan resimler, simgeler ve üçüncü taraf varlıklar için lisansları ve atıfları görüntüleyin.',
         },
-        FR: {
-            pageTitle: 'Licences et Attributions',
-            description: 'Consultez les licences et attributions des images, icônes et ressources tierces utilisées sur le site Web de DragLab.',
-        }
     };
 
     const selectedMeta = meta[lang] || meta.EN;
@@ -2099,15 +1147,15 @@ exports.getLicensePage = (req, res, next) => {
 exports.getaboutus = (req, res, next) => {
 
     const langFromMiddleware = res.locals.lang;
-    const langFromParams = req.params.lang?.toUpperCase() || 'EN';
+    const langFromParams = req.params.lang?.toUpperCase() || 'TR';
     const lang = langFromMiddleware || langFromParams;
 
     const translations = {
         EN: {
-            pageTitle: 'About Us - DragLab',
-            metaDescription: 'Learn about DragLab’s vision, mission, and values. Explore our innovative lab equipment and commitment to quality and sustainability.',
-            ogTitle: 'About Us | DragLab',
-            ogDescription: 'Discover how DragLab leads the lab equipment market with innovation, integrity, and customer focus.',
+            pageTitle: 'About Us - TopElit',
+            metaDescription: 'Learn about TopElit’s vision, mission, and values. Explore our innovative lab equipment and commitment to quality and sustainability.',
+            ogTitle: 'About Us | TopElit',
+            ogDescription: 'Discover how TopElit leads the lab equipment market with innovation, integrity, and customer focus.',
             ogImage: 'https://yourdomain.com/assets/Imgs/SEO/about-us.jpg',
             sectionHeading: 'About Us',
             featuresTitle: 'Feature Points',
@@ -2147,13 +1195,13 @@ exports.getaboutus = (req, res, next) => {
                 },
                 {
                     title: 'Fast and Perfect Response',
-                    text: 'DragLab is committed to responding quickly and reliably to the needs of our customers and partners through our multiple communication channels. Our commitment to providing tailored solutions through our team of professionals ensures minimal downtime, and convenient solutions for your needs.',
+                    text: 'TopElit is committed to responding quickly and reliably to the needs of our customers and partners through our multiple communication channels. Our commitment to providing tailored solutions through our team of professionals ensures minimal downtime, and convenient solutions for your needs.',
                     icon: 'response.png',
                     alt: 'Fast and Perfect Response icon'
                 },
                 {
                     title: 'Responsibility and Sustainability',
-                    text: 'DragLab integrates sustainability into its operations by responsibly managing resources, adhering to ISO 14001 and EU standards, and contributing to a better, high-quality future for generations to come.',
+                    text: 'TopElit integrates sustainability into its operations by responsibly managing resources, adhering to ISO 14001 and EU standards, and contributing to a better, high-quality future for generations to come.',
                     icon: 'SustainableEnvironment.png',
                     alt: 'Responsibility and Sustainability icon'
                 },
@@ -2178,157 +1226,11 @@ exports.getaboutus = (req, res, next) => {
             ]
         },
 
-        DE: {
-            pageTitle: 'Über uns - DragLab',
-            metaDescription: 'Erfahren Sie mehr über die Vision, Mission und Werte von DragLab. Entdecken Sie unsere innovativen Laborgeräte und unser Engagement für Qualität und Nachhaltigkeit.',
-            ogTitle: 'Über uns | DragLab',
-            ogDescription: 'Erfahren Sie, wie DragLab den Markt für Laborgeräte mit Innovation, Integrität und Kundenorientierung anführt.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/about-us.jpg',
-            sectionHeading: 'Über uns',
-            featuresTitle: 'Besonderheiten',
-            tabs: {
-                vision: {
-                    title: 'Vision',
-                    sectionHeading: 'Globale Führungsrolle',
-                    subtitle: 'Technologie vorantreiben mit überlegener Gestaltung.',
-                    desc: 'Unser Ziel ist es, der bevorzugte globale Partner für Labore zu sein – durch die Bereitstellung innovativer, hochwertiger und kosteneffizienter Geräte, bei denen fortschrittliche Technologie auf modernes Design trifft. Mit einem kundenorientierten Ansatz über ein vielfältiges Spektrum an Labor- und Medizingeräten treiben wir den wissenschaftlichen Fortschritt weltweit voran.'
-                },
-                mission: {
-                    title: 'Mission',
-                    sectionHeading: 'Innovative Spitzenleistung',
-                    subtitle: 'Technologie vorantreiben mit herausragendem Design.',
-                    desc: 'Fachkräfte in Laboren und verschiedensten Branchen – von der Chemie- und Lebensmittelindustrie bis hin zur Pharma-, Biotechnologie- und Umweltbranche – in Europa, dem Nahen Osten und Asien zu stärken, indem wir hochwertige, in Europa hergestellte Laborausrüstung mit innovativem, modernem Design und fortschrittlicher Technologie liefern – unterstützt durch wettbewerbsfähige Preise und engagierten Kundensupport.'
-                },
-                values: {
-                    title: 'Werte',
-                    sectionHeading: 'Integrität und Verantwortung',
-                    subtitle: 'Veränderung fördern durch ethisches Engagement.',
-                    desc: 'Integrität wird gewahrt, Innovation gefördert, ein reaktionsschneller Support bereitgestellt, Nachhaltigkeit priorisiert, Kundenbedürfnisse sorgfältig berücksichtigt, Exzellenz sichergestellt und eine inklusive, kooperative Unternehmenskultur gestärkt – stets unter Einhaltung höchster Standards.'
-                }
-            },
-            features: [
-                {
-                    title: 'Ethik und Integrität',
-                    text: 'Wir verpflichten uns, in allen Bereichen unseres Geschäfts die höchsten ethischen Standards einzuhalten und durch transparente Kommunikation Vertrauen zu stärken sowie Integrität gegenüber Mitarbeitenden, Kunden, Lieferanten, Wettbewerbern und Investoren zu wahren.',
-                    icon: 'innovation.png',
-                    alt: 'Ethik und Integrität'
-                },
-                {
-                    title: 'Innovation und Stetige Weiterentwicklung',
-                    text: 'Innovation bedeutet, den höchsten Mehrwert zu schaffen, indem technologische Fortschritte in unsere Produkte und Dienstleistungen integriert werden, um die Bedürfnisse unserer Kunden zu erfüllen. Unser professionelles Fachwissen treibt Innovation voran und unterstützt unseren kundenorientierten Ansatz. Wir bieten bessere Lösungen für ein optimiertes Erlebnis durch unsere Produkte und Dienstleistungen.',
-                    icon: 'Quality.png',
-                    alt: 'Qualitätssicherungs-Icon'
-                },
-                {
-                    title: 'Schnelle und Perfekte Reaktion',
-                    text: 'DragLab verpflichtet sich, schnell und zuverlässig auf die Bedürfnisse unserer Kunden und Partner über unsere vielfältigen Kommunikationskanäle zu reagieren. Unser Engagement für maßgeschneiderte Lösungen durch unser professionelles Team sorgt für minimale Ausfallzeiten und komfortable Lösungen für Ihre Anforderungen.',
-                    icon: 'Certification.png',
-                    alt: 'Zertifizierungsicon'
-                },
-                {
-                    title: 'Verantwortung und Nachhaltigkeit',
-                    text: 'DragLab integriert Nachhaltigkeit in seine Geschäftstätigkeit durch einen verantwortungsvollen Umgang mit Ressourcen, die Einhaltung der ISO 14001 und EU-Normen und leistet damit einen Beitrag zu einer besseren und qualitativ hochwertigen Zukunft für kommende Generationen.',
-                    icon: 'response.png',
-                    alt: 'Schnelle Kundenreaktion Icon'
-                },
-                {
-                    title: 'Kundenorientierung und Service',
-                    text: 'Wir stellen unsere Kunden in den Mittelpunkt unseres Handelns, indem wir einen kundenorientierten Ansatz verfolgen, aufmerksam auf ihre Bedürfnisse hören und innovative Lösungen mit erstklassigem Service bieten. Dies erreichen wir durch vertrauensbasierte, langfristige Partnerschaften.',
-                    icon: 'WarrantyAfterSales.png',
-                    alt: 'Garantie Icon'
-                },
-                {
-                    title: 'Qualität und Exzellenz',
-                    text: 'Wir halten uns in allen Bereichen unseres Unternehmens an die höchsten Standards für Qualität und Exzellenz. Jedes unserer Produkte und Dienstleistungen wird streng geprüft und optimiert, um die Erwartungen unserer Kunden zu erfüllen und zu übertreffen.',
-                    icon: 'SustainableEnvironment.png',
-                    alt: 'Umweltschutz Icon'
-                },
-                {
-                    title: 'Teamarbeit und Inklusive Unternehmenskultur',
-                    text: 'Wir schätzen Teamarbeit als festen Bestandteil unserer Unternehmenskultur, in der jede Stimme zählt. Durch Zusammenarbeit auf allen Ebenen und die Wertschätzung von Vielfalt befähigen wir unsere Mitarbeitenden, ihr Bestes beizutragen – für Innovation und gemeinsamen Erfolg.',
-                    icon: 'Safety.png',
-                    alt: 'Sicherheitsicon'
-                }
-            ]
-        },
-        ES: {
-            pageTitle: 'Sobre Nosotros - DragLab',
-            metaDescription: 'Conozca la visión, misión y valores de DragLab. Descubra nuestro equipamiento de laboratorio innovador y nuestro compromiso con la calidad y la sostenibilidad.',
-            ogTitle: 'Sobre Nosotros | DragLab',
-            ogDescription: 'Descubra cómo DragLab lidera el mercado de equipos de laboratorio con innovación, integridad y enfoque en el cliente.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/about-us.jpg',
-            sectionHeading: 'Sobre Nosotros',
-            featuresTitle: 'Puntos Destacados',
-            tabs: {
-                vision: {
-                    title: 'Visión',
-                    sectionHeading: 'Liderazgo Global',
-                    subtitle: 'Impulsando la tecnología con diseño superior.',
-                    desc: 'Ser el socio global preferido por los laboratorios, ofreciendo equipos innovadores, de alta calidad y rentables, donde la tecnología avanzada se une con el diseño moderno. Nuestra orientación al cliente abarca una amplia gama de dispositivos de laboratorio y equipos médicos, impulsando el progreso científico en todo el mundo.'
-                },
-                mission: {
-                    title: 'Misión',
-                    sectionHeading: 'Excelencia Innovadora',
-                    subtitle: 'Impulsando la tecnología con un diseño superior.',
-                    desc: 'Empoderar a los profesionales en laboratorios e industrias diversas —desde la química y alimentos y bebidas hasta la farmacéutica, biotecnología y medio ambiente— en Europa, Oriente Medio y Asia, mediante el suministro de equipos de laboratorio de alta calidad fabricados en Europa, con un diseño moderno e innovador y tecnología avanzada, respaldados por precios competitivos y un compromiso sólido con la atención al cliente.'
-                },
-                values: {
-                    title: 'Valores',
-                    sectionHeading: 'Integridad y Responsabilidad',
-                    subtitle: 'Impulsando el cambio a través del compromiso ético.',
-                    desc: 'Se mantiene la integridad, se impulsa la innovación, se brinda un soporte ágil, se prioriza la sostenibilidad, se atienden cuidadosamente las necesidades del cliente, se garantiza la excelencia y se enriquece una cultura inclusiva y colaborativa, todo ello cumpliendo con los más altos estándares.'
-                }
-            },
-            features: [
-                {
-                    title: 'Ética e Integridad',
-                    text: 'Estamos comprometidos a mantener los más altos estándares éticos en todos los aspectos de nuestro negocio, con una comunicación transparente, para fortalecer la confianza y practicar la integridad con empleados, clientes, proveedores, competidores e inversores.',
-                    icon: 'innovation.png',
-                    alt: 'Icono de innovación de laboratorio'
-                },
-                {
-                    title: 'Innovación y Desarrollo Constante',
-                    text: 'La innovación consiste en crear el máximo valor transformando los avances tecnológicos en nuestros productos y servicios para satisfacer a nuestros clientes. Nuestra experiencia profesional impulsa la innovación para respaldar nuestro enfoque centrado en el cliente. Ofrecemos mejores soluciones para una experiencia mejorada a través de nuestros productos y servicios.',
-                    icon: 'Quality.png',
-                    alt: 'Icono de garantía de calidad'
-                },
-                {
-                    title: 'Respuesta Rápida y Perfecta',
-                    text: 'DragLab está comprometido a responder de manera rápida y confiable a las necesidades de nuestros clientes y socios a través de nuestros múltiples canales de comunicación. Nuestro compromiso de ofrecer soluciones personalizadas mediante nuestro equipo de profesionales garantiza un tiempo de inactividad mínimo y soluciones convenientes para sus necesidades.',
-                    icon: 'Certification.png',
-                    alt: 'Icono de cumplimiento de certificaciones'
-                },
-                {
-                    title: 'Responsabilidad y Sostenibilidad',
-                    text: 'DragLab integra la sostenibilidad en sus operaciones mediante una gestión responsable de los recursos, el cumplimiento de la norma ISO 14001 y los estándares de la UE, y contribuyendo a un futuro mejor y de alta calidad para las generaciones venideras.',
-                    icon: 'response.png',
-                    alt: 'Icono de respuesta rápida al cliente'
-                },
-                {
-                    title: 'Enfoque en el Cliente y Servicio',
-                    text: 'Colocamos a los clientes en el centro de nuestro negocio mediante un enfoque centrado en sus necesidades, escuchándolos atentamente y ofreciendo soluciones innovadoras con un servicio excepcional. Todo ello a través de asociaciones duraderas basadas en la confianza.',
-                    icon: 'WarrantyAfterSales.png',
-                    alt: 'Icono de garantía y servicio'
-                },
-                {
-                    title: 'Calidad y Excelencia',
-                    text: 'Nos adherimos a los más altos estándares de calidad y excelencia en todos los aspectos de nuestro negocio. Cada uno de nuestros productos y servicios es rigurosamente probado y perfeccionado para satisfacer y superar las expectativas de nuestros clientes.',
-                    icon: 'SustainableEnvironment.png',
-                    alt: 'Icono de tecnología ecológica'
-                },
-                {
-                    title: 'Trabajo en Equipo y Cultura Inclusiva',
-                    text: 'Valoramos profundamente el trabajo en equipo dentro de nuestra cultura, donde cada voz es escuchada. Al colaborar en todos los niveles y abrazar la diversidad, empoderamos a nuestra gente para que aporte lo mejor de sí misma, impulsando la innovación y el éxito colectivo.',
-                    icon: 'Safety.png',
-                    alt: 'Icono de estándares de seguridad'
-                }
-            ]
-        },
         TR: {
-            pageTitle: 'Hakkımızda - DragLab',
-            metaDescription: 'DragLab’ın vizyonu, misyonu ve değerleri hakkında bilgi edinin. Yenilikçi laboratuvar ekipmanlarımızı ve kalite ve sürdürülebilirliğe olan bağlılığımızı keşfedin.',
-            ogTitle: 'Hakkımızda | DragLab',
-            ogDescription: 'DragLab’ın yenilik, bütünlük ve müşteri odaklılık ile laboratuvar ekipmanları pazarına nasıl liderlik ettiğini keşfedin.',
+            pageTitle: 'Hakkımızda - TopElit',
+            metaDescription: 'TopElit’ın vizyonu, misyonu ve değerleri hakkında bilgi edinin. Yenilikçi laboratuvar ekipmanlarımızı ve kalite ve sürdürülebilirliğe olan bağlılığımızı keşfedin.',
+            ogTitle: 'Hakkımızda | TopElit',
+            ogDescription: 'TopElit’ın yenilik, bütünlük ve müşteri odaklılık ile laboratuvar ekipmanları pazarına nasıl liderlik ettiğini keşfedin.',
             ogImage: 'https://yourdomain.com/assets/Imgs/SEO/about-us.jpg',
             sectionHeading: 'Hakkımızda',
             featuresTitle: 'Özellik Noktaları',
@@ -2367,13 +1269,13 @@ exports.getaboutus = (req, res, next) => {
                 },
                 {
                     title: 'Hızlı ve Mükemmel Yanıt',
-                    text: 'DragLab, çoklu iletişim kanallarımız aracılığıyla müşterilerimizin ve ortaklarımızın ihtiyaçlarına hızlı ve güvenilir bir şekilde yanıt vermeye kararlıdır. Profesyonel ekibimiz aracılığıyla özelleştirilmiş çözümler sunma taahhüdümüz, minimum kesinti süresi ve ihtiyaçlarınız için uygun çözümler sağlar.',
+                    text: 'TopElit, çoklu iletişim kanallarımız aracılığıyla müşterilerimizin ve ortaklarımızın ihtiyaçlarına hızlı ve güvenilir bir şekilde yanıt vermeye kararlıdır. Profesyonel ekibimiz aracılığıyla özelleştirilmiş çözümler sunma taahhüdümüz, minimum kesinti süresi ve ihtiyaçlarınız için uygun çözümler sağlar.',
                     icon: 'Certification.png',
                     alt: 'Sertifikasyon uyumluluğu simgesi'
                 },
                 {
                     title: 'Sorumluluk ve Sürdürülebilirlik',
-                    text: 'DragLab, kaynakları sorumlu bir şekilde yöneterek, ISO 14001 ve AB standartlarına uyarak ve gelecek nesiller için daha iyi, yüksek kaliteli bir geleceğe katkıda bulunarak sürdürülebilirliği operasyonlarına entegre eder.',
+                    text: 'TopElit, kaynakları sorumlu bir şekilde yöneterek, ISO 14001 ve AB standartlarına uyarak ve gelecek nesiller için daha iyi, yüksek kaliteli bir geleceğe katkıda bulunarak sürdürülebilirliği operasyonlarına entegre eder.',
                     icon: 'response.png',
                     alt: 'Hızlı müşteri yanıt simgesi'
                 },
@@ -2399,84 +1301,10 @@ exports.getaboutus = (req, res, next) => {
 
 
         },
-        FR: {
-            pageTitle: 'À Propos de Nous - DragLab',
-            metaDescription: 'Découvrez la vision, la mission et les valeurs de DragLab. Explorez nos équipements de laboratoire innovants et notre engagement envers la qualité et la durabilité.',
-            ogTitle: 'À Propos de Nous | DragLab',
-            ogDescription: 'Découvrez comment DragLab mène le marché des équipements de laboratoire avec innovation, intégrité et orientation client.',
-            ogImage: 'https://yourdomain.com/assets/Imgs/SEO/about-us.jpg',
-            sectionHeading: 'À Propos de Nous',
-            featuresTitle: 'Points Forts',
-            tabs: {
-                vision: {
-                    title: 'Vision',
-                    sectionHeading: 'Leadership Mondial',
-                    subtitle: 'Faire progresser la technologie avec un design supérieur.',
-                    desc: 'Être le partenaire mondial de choix pour les laboratoires en fournissant des équipements innovants, de haute qualité et rentables, où la technologie avancée rencontre un design moderne. Avec une approche axée sur le client à travers une gamme diversifiée d\'appareils de laboratoire et d\'équipements médicaux, nous stimulons le progrès scientifique dans le monde entier.'
-                },
-                mission: {
-                    title: 'Mission',
-                    sectionHeading: 'Excellence Innovante',
-                    subtitle: 'Faire progresser la technologie avec un design supérieur.',
-                    desc: 'Nous visons à autonomiser les professionnels de la science et des soins de santé avec des équipements avancés, fiables et conviviaux, stimulant le progrès et améliorant les résultats.'
-                },
-                values: {
-                    title: 'Valeurs',
-                    sectionHeading: 'Intégrité et Responsabilité',
-                    subtitle: 'Favoriser le changement par un engagement éthique.',
-                    desc: 'L\'intégrité est maintenue, l\'innovation est encouragée, un support réactif est fourni, la durabilité est priorisée, les besoins des clients sont soigneusement pris en compte, l\'excellence est assurée et une culture inclusive et collaborative est enrichie tout en respectant les normes les plus élevées.'
-                }
-            },
-            features: [
-                {
-                    title: 'Éthique et Intégrité',
-                    text: 'Nous nous engageons à respecter les normes éthiques les plus élevées dans tous les aspects de notre entreprise, avec une communication transparente, pour renforcer la confiance et pratiquer l\'intégrité avec les employés, les clients, les fournisseurs, les concurrents et les investisseurs.',
-                    icon: 'innovation.png',
-                    alt: 'Icône d\'éthique et d\'intégrité'
-                },
-                {
-                    title: 'Innovation et Développement Continu',
-                    text: 'L\'innovation consiste à créer la plus grande valeur en transformant les avancées technologiques en nos produits et services pour satisfaire nos clients. Notre expertise professionnelle stimule l\'innovation pour soutenir notre approche axée sur le client. Nous offrons de meilleures solutions pour une expérience améliorée grâce à nos produits et services.',
-                    icon: 'Quality.png',
-                    alt: 'Icône d\'innovation et de développement continu'
-                },
-                {
-                    title: 'Réponse Rapide et Parfaite',
-                    text: 'DragLab s\'engage à répondre rapidement et de manière fiable aux besoins de nos clients et partenaires via nos multiples canaux de communication. Notre engagement à fournir des solutions sur mesure grâce à notre équipe de professionnels garantit un temps d\'arrêt minimal et des solutions pratiques pour vos besoins.',
-                    icon: 'response.png',
-                    alt: 'Icône de réponse rapide et parfaite'
-                },
-                {
-                    title: 'Responsabilité et Durabilité',
-                    text: 'DragLab intègre la durabilité dans ses opérations en gérant les ressources de manière responsable, en respectant la norme ISO 14001 et les normes de l\'UE, et en contribuant à un avenir meilleur et de haute qualité pour les générations à venir.',
-                    icon: 'SustainableEnvironment.png',
-                    alt: 'Icône de responsabilité et de durabilité'
-                },
-
-                {
-                    title: 'Orientation Client et Service',
-                    text: 'Nous plaçons les clients au cœur de notre entreprise en adoptant une approche axée sur le client, en écoutant attentivement leurs besoins et en fournissant des solutions innovantes avec un service exceptionnel. Grâce à des partenariats durables basés sur la confiance.',
-                    icon: 'Customer-Focus-and-Service.svg',
-                    alt: 'Icône d\'orientation client et de service'
-                },
-                {
-                    title: 'Qualité et Excellence',
-                    text: 'Nous adhérons aux normes les plus élevées de qualité et d\'excellence dans tous les aspects de notre entreprise. Chacun de nos produits et services est rigoureusement testé et affiné pour satisfaire et dépasser les attentes des clients.',
-                    icon: 'Quality.png',
-                    alt: 'Icône de qualité et d\'excellence'
-                },
-                {
-                    title: 'Travail d\'Équipe et Culture Inclusive',
-                    text: 'Nous valorisons grandement le travail d\'équipe dans toute notre culture où chaque voix est entendue. En collaborant à tous les niveaux et en embrassant la diversité, nous permettons à nos collaborateurs de donner le meilleur d\'eux-mêmes, stimulant l\'innovation et le succès collectif.',
-                    icon: 'Teamwork-and-Inclusive-Culture.svg',
-                    alt: 'Icône de travail d\'équipe et de culture inclusive'
-                }
-            ]
-        }
 
     };
 
-    const t = translations[lang] || translations.EN;
+    const t = translations[lang] || translations.TR;
 
     const t0 = Date.now();
 

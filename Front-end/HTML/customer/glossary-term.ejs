@@ -2,14 +2,13 @@
 <link rel="stylesheet" href="/css/customer/about-us.css">
 <link rel="stylesheet" href="/css/customer/laboratory-glossary.css">
 <%
-  const BASE = 'https://www.drag-lab.de';
+  const BASE = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/laboratory-glossary/' + term.slug;
 %>
 
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= metaDescription %>">
 
-<link rel="canonical" href="<%= pageUrl %>">
 <meta property="og:title" content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
 <meta property="og:url" content="<%= pageUrl %>">
@@ -27,8 +26,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"@type":"ListItem","position":1,"name":(lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home'),"item": BASE + "/" + lang + "/"},
-    {"@type":"ListItem","position":2,"name":(lang==='DE'?'Laborglossar':lang==='ES'?'Glosario':lang==='TR'?'Sözlük':lang==='FR'?'Glossaire':'Glossary'),"item": BASE + "/" + lang + "/laboratory-glossary"},
+    {"@type":"ListItem","position":1,"name":(lang === 'TR' ? 'Ana Sayfa' : 'Home'),"item": BASE + "/" + lang + "/"},
+    {"@type":"ListItem","position":2,"name":(lang === 'TR' ? 'Sözlük' : 'Glossary'),"item": BASE + "/" + lang + "/laboratory-glossary"},
     {"@type":"ListItem","position":3,"name": display.term,"item": pageUrl}
   ]
 }) %></script>

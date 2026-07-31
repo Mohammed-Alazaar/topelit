@@ -1,11 +1,11 @@
-<%- include('../../includes/customer/head.ejs') %>
+﻿<%- include('../../includes/customer/head.ejs') %>
 <link rel="stylesheet" href="/css/customer/request-a-quote.css">
 <link rel="stylesheet" href="/css/customer/become-a-distributor.css">
 <% if (recaptchaEnabled) { %>
-<script src="https://www.google.com/recaptcha/enterprise.js?render=6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU" async defer></script>
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk" async defer></script>
 <% } %>
 <%
-  const BASE = 'https://www.drag-lab.de';
+  const BASE = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/become-a-distributor';
 %>
 
@@ -15,13 +15,6 @@
 
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= metaDescription %>">
-<link rel="canonical" href="<%= pageUrl %>">
-<link rel="alternate" hreflang="x-default" href="<%= BASE %>/EN/become-a-distributor">
-<link rel="alternate" hreflang="en"         href="<%= BASE %>/EN/become-a-distributor">
-<link rel="alternate" hreflang="de"         href="<%= BASE %>/DE/become-a-distributor">
-<link rel="alternate" hreflang="es"         href="<%= BASE %>/ES/become-a-distributor">
-<link rel="alternate" hreflang="fr"         href="<%= BASE %>/FR/become-a-distributor">
-<link rel="alternate" hreflang="tr"         href="<%= BASE %>/TR/become-a-distributor">
 <meta property="og:title"       content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
 <meta property="og:image"       content="<%= ogImage %>">
@@ -35,8 +28,8 @@
   "@context":"https://schema.org",
   "@type":"BreadcrumbList",
   "itemListElement":[
-    {"@type":"ListItem","position":1,"name":(lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home'),"item":BASE+"/"+lang},
-    {"@type":"ListItem","position":2,"name":(lang==='DE'?'Distributor Werden':lang==='ES'?'Conviértase en Distribuidor':lang==='TR'?'Distribütör Olun':lang==='FR'?'Devenir Distributeur':'Become a Distributor'),"item":pageUrl}
+    {"@type":"ListItem","position":1,"name":(lang === 'TR' ? 'Ana Sayfa' : 'Home'),"item":BASE+"/"+lang},
+    {"@type":"ListItem","position":2,"name":(lang === 'TR' ? 'Distribütör Olun' : 'Become a Distributor'),"item":pageUrl}
   ]
 }) %></script>
 </head>
@@ -77,7 +70,7 @@
 <% } else if (error) { %>
 <div class="rq-alert rq-alert--err">
   <strong>!</strong>
-  <span><%= lang==='DE'?'Bitte füllen Sie alle Pflichtfelder aus.':lang==='ES'?'Por favor complete todos los campos requeridos.':lang==='TR'?'Lütfen tüm zorunlu alanları doldurun.':lang==='FR'?'Veuillez remplir tous les champs obligatoires.':'Please fill in all required fields.' %></span>
+  <span><%= lang === 'TR' ? 'Lütfen tüm zorunlu alanları doldurun.' : 'Please fill in all required fields.' %></span>
 </div>
 <% } %>
 
@@ -86,22 +79,22 @@
   <div class="dist-stats-inner">
     <div class="dist-stat">
       <span class="dist-stat-num">70+</span>
-      <span class="dist-stat-label"><%= lang==='DE'?'Länder weltweit':lang==='ES'?'Países en todo el mundo':lang==='TR'?'Ülke dünya genelinde':lang==='FR'?'Pays dans le monde':'Countries Worldwide' %></span>
+      <span class="dist-stat-label"><%= lang === 'TR' ? 'Ülke dünya genelinde' : 'Countries Worldwide' %></span>
     </div>
     <div class="dist-stat-divider"></div>
     <div class="dist-stat">
       <span class="dist-stat-num">ISO</span>
-      <span class="dist-stat-label"><%= lang==='DE'?'9001 Zertifiziert':lang==='ES'?'9001 Certificado':lang==='TR'?'9001 Sertifikalı':lang==='FR'?'9001 Certifié':'9001 Certified' %></span>
+      <span class="dist-stat-label"><%= lang === 'TR' ? '9001 Sertifikalı' : '9001 Certified' %></span>
     </div>
     <div class="dist-stat-divider"></div>
     <div class="dist-stat">
       <span class="dist-stat-num">2yr</span>
-      <span class="dist-stat-label"><%= lang==='DE'?'Produktgarantie':lang==='ES'?'Garantía del producto':lang==='TR'?'Ürün garantisi':lang==='FR'?'Garantie produit':'Product Warranty' %></span>
+      <span class="dist-stat-label"><%= lang === 'TR' ? 'Ürün garantisi' : 'Product Warranty' %></span>
     </div>
     <div class="dist-stat-divider"></div>
     <div class="dist-stat">
       <span class="dist-stat-num">10yr</span>
-      <span class="dist-stat-label"><%= lang==='DE'?'Verfügbarkeit von Ersatzteilen':lang==='ES'?'Disponibilidad de Piezas de Repuesto':lang==='TR'?'Yedek Parça Uygunluğu':lang==='FR'?'Disponibilité des Pièces de Rechange':'Spare Parts Availability' %></span>
+      <span class="dist-stat-label"><%= lang === 'TR' ? 'Yedek Parça Uygunluğu' : 'Spare Parts Availability' %></span>
     </div>
   </div>
 </div>
@@ -121,14 +114,10 @@
       <div class="dist-why-card">
         <div class="dist-why-card-icon">🤝</div>
         <blockquote>
-          <%= lang==='DE'?'Werden Sie Teil unseres weltweiten Netzwerks und vertreiben Sie erstklassige Laborgeräte mit exklusiven Gebietsrechten und vollständiger Unterstützung.':
-              lang==='ES'?'Únase a nuestra red global y distribuya equipos de laboratorio de primera clase con derechos territoriales exclusivos y soporte completo.':
-              lang==='TR'?'Küresel ağımıza katılın ve özel bölge hakları ve tam destekle birinci sınıf laboratuvar ekipmanları dağıtın.':
-              lang==='FR'?'Rejoignez notre réseau mondial et distribuez des équipements de laboratoire de premier plan avec des droits territoriaux exclusifs et un soutien complet.':
-              'Join our global network and distribute world-class laboratory equipment with exclusive territory rights and full support.' %>
+          <%= lang === 'TR' ? 'Küresel ağımıza katılın ve özel bölge hakları ve tam destekle birinci sınıf laboratuvar ekipmanları dağıtın.' : 'Join our global network and distribute world-class laboratory equipment with exclusive territory rights and full support.' %>
         </blockquote>
         <a href="#dist-form" class="dist-why-card-btn">
-          <%= lang==='DE'?'Jetzt Bewerben':lang==='ES'?'Aplicar Ahora':lang==='TR'?'Hemen Başvur':lang==='FR'?'Postuler':'Apply Now' %>
+          <%= lang === 'TR' ? 'Hemen Başvur' : 'Apply Now' %>
         </a>
       </div>
     </div>
@@ -157,7 +146,7 @@
     <h2><%= whoTitle %></h2>
     <p><%= whoDesc %></p>
     <a href="#dist-form" class="dist-who-btn">
-      <%= lang==='DE'?'Jetzt Bewerben':lang==='ES'?'Aplicar Ahora':lang==='TR'?'Hemen Başvur':lang==='FR'?'Postuler':'Apply Now' %>
+      <%= lang === 'TR' ? 'Hemen Başvur' : 'Apply Now' %>
     </a>
   </div>
 </section>
@@ -165,24 +154,24 @@
 <!-- ── How It Works ── -->
 <section class="dist-steps">
   <div class="dist-steps-inner">
-    <h2><%= lang==='DE'?'So Werden Sie Partner':lang==='ES'?'Cómo Convertirse en Socio':lang==='TR'?'Nasıl Ortak Olunur':lang==='FR'?'Comment Devenir Partenaire':'How to Become a Partner' %></h2>
+    <h2><%= lang === 'TR' ? 'Nasıl Ortak Olunur' : 'How to Become a Partner' %></h2>
     <div class="dist-steps-grid">
       <div class="dist-step">
         <div class="dist-step-num">1</div>
-        <h3><%= lang==='DE'?'Bewerbung Einreichen':lang==='ES'?'Enviar Solicitud':lang==='TR'?'Başvuru Gönderin':lang==='FR'?'Soumettre la Candidature':'Submit Application' %></h3>
-        <p><%= lang==='DE'?'Füllen Sie das Bewerbungsformular unten aus und senden Sie uns Ihre Unternehmensdetails.':lang==='ES'?'Complete el formulario de solicitud a continuación con los detalles de su empresa.':lang==='TR'?'Aşağıdaki başvuru formunu doldurun ve şirket bilgilerinizi bize gönderin.':lang==='FR'?'Remplissez le formulaire de candidature ci-dessous avec les détails de votre entreprise.':'Fill in the application form below with your company details and send it to us.' %></p>
+        <h3><%= lang === 'TR' ? 'Başvuru Gönderin' : 'Submit Application' %></h3>
+        <p><%= lang === 'TR' ? 'Aşağıdaki başvuru formunu doldurun ve şirket bilgilerinizi bize gönderin.' : 'Fill in the application form below with your company details and send it to us.' %></p>
       </div>
       <div class="dist-step-arrow">→</div>
       <div class="dist-step">
         <div class="dist-step-num">2</div>
-        <h3><%= lang==='DE'?'Prüfung & Kontaktaufnahme':lang==='ES'?'Revisión y Contacto':lang==='TR'?'İnceleme ve İletişim':lang==='FR'?'Examen et Contact':'Review & Contact' %></h3>
-        <p><%= lang==='DE'?'Unser Partnerteam prüft Ihre Bewerbung und meldet sich innerhalb von 3 Werktagen.':lang==='ES'?'Nuestro equipo de socios revisará su solicitud y se comunicará con usted en 3 días hábiles.':lang==='TR'?'Ortaklık ekibimiz başvurunuzu inceleyecek ve 3 iş günü içinde sizinle iletişime geçecektir.':lang==='FR'?'Notre équipe partenariat examinera votre candidature et vous contactera dans 3 jours ouvrés.':'Our partnership team reviews your application and gets in touch within 3 business days.' %></p>
+        <h3><%= lang === 'TR' ? 'İnceleme ve İletişim' : 'Review & Contact' %></h3>
+        <p><%= lang === 'TR' ? 'Ortaklık ekibimiz başvurunuzu inceleyecek ve 3 iş günü içinde sizinle iletişime geçecektir.' : 'Our partnership team reviews your application and gets in touch within 3 business days.' %></p>
       </div>
       <div class="dist-step-arrow">→</div>
       <div class="dist-step">
         <div class="dist-step-num">3</div>
-        <h3><%= lang==='DE'?'Partnerschaft Starten':lang==='ES'?'Iniciar la Asociación':lang==='TR'?'Ortaklığa Başlayın':lang==='FR'?'Démarrer le Partenariat':'Start Partnership' %></h3>
-        <p><%= lang==='DE'?'Erhalten Sie Ihr exklusives Gebietsrecht, Schulungsmaterialien und vollständige Unterstützung.':lang==='ES'?'Reciba sus derechos territoriales exclusivos, materiales de capacitación y soporte completo.':lang==='TR'?'Özel bölge haklarınızı, eğitim materyallerinizi ve tam desteği alın.':lang==='FR'?'Recevez vos droits territoriaux exclusifs, vos documents de formation et un soutien complet.':'Receive your exclusive territory rights, training materials, and full ongoing support.' %></p>
+        <h3><%= lang === 'TR' ? 'Ortaklığa Başlayın' : 'Start Partnership' %></h3>
+        <p><%= lang === 'TR' ? 'Özel bölge haklarınızı, eğitim materyallerinizi ve tam desteği alın.' : 'Receive your exclusive territory rights, training materials, and full ongoing support.' %></p>
       </div>
     </div>
   </div>
@@ -227,7 +216,7 @@
     <!-- ② Business & Distribution Capability -->
     <section class="rq-section">
       <div class="rq-section-header">
-        <h2>📊 <%= lang==='DE'?'Geschäfts- & Vertriebsfähigkeit':lang==='ES'?'Capacidad de Negocio y Distribución':lang==='TR'?'İş ve Dağıtım Kapasitesi':lang==='FR'?'Capacité Commerciale et de Distribution':'Business & Distribution Capability' %></h2>
+        <h2>📊 <%= lang === 'TR' ? 'İş ve Dağıtım Kapasitesi' : 'Business & Distribution Capability' %></h2>
       </div>
       <div class="rq-grid">
 
@@ -259,7 +248,7 @@
 
         <!-- Sales Channels (multi-select dropdown) -->
         <div class="rq-field rq-field--full">
-          <label><%= labelSalesChannels %> <small class="rq-field-hint">(<%= lang==='DE'?'Mehrfachauswahl möglich':lang==='ES'?'Seleccione todos los que apliquen':lang==='TR'?'Geçerli olanları seçin':lang==='FR'?'Sélectionnez tout ce qui s\'applique':'Select all that apply' %>)</small></label>
+          <label><%= labelSalesChannels %> <small class="rq-field-hint">(<%= lang==='TR'?'Geçerli olanları seçin':'Select all that apply' %>)</small></label>
           <div class="rq-multiselect" id="salesChannelsDropdown">
             <button type="button" class="rq-multiselect__toggle" aria-haspopup="listbox" aria-expanded="false">
               <span class="rq-multiselect__label">—</span>
@@ -275,7 +264,7 @@
             </div>
           </div>
           <input type="text" id="salesChannelsOther" name="salesChannelsOther"
-            placeholder="<%= lang==='DE'?'Bitte angeben…':lang==='ES'?'Por favor especifique…':lang==='TR'?'Lütfen belirtin…':lang==='FR'?'Veuillez préciser…':'Please specify…' %>"
+            placeholder="<%= lang === 'TR' ? 'Lütfen belirtin…' : 'Please specify…' %>"
             style="display:none; margin-top:0.5rem;">
         </div>
 
@@ -291,7 +280,7 @@
     <!-- ③ Market & Territory -->
     <section class="rq-section">
       <div class="rq-section-header">
-        <h2>🌍 <%= lang==='DE'?'Markt & Gebiet':lang==='ES'?'Mercado y Territorio':lang==='TR'?'Pazar ve Bölge':lang==='FR'?'Marché et Territoire':'Market & Territory' %></h2>
+        <h2>🌍 <%= lang === 'TR' ? 'Pazar ve Bölge' : 'Market & Territory' %></h2>
       </div>
       <div class="rq-grid">
         <div class="rq-field">
@@ -309,7 +298,7 @@
     <!-- ④ Supporting Documents -->
     <section class="rq-section">
       <div class="rq-section-header">
-        <h2>📎 <%= lang==='DE'?'Unterstützende Dokumente':lang==='ES'?'Documentos de Apoyo':lang==='TR'?'Destekleyici Belgeler':lang==='FR'?'Documents Justificatifs':'Supporting Documents' %></h2>
+        <h2>📎 <%= lang === 'TR' ? 'Destekleyici Belgeler' : 'Supporting Documents' %></h2>
       </div>
       <div class="rq-grid">
         <div class="rq-field rq-field--full">
@@ -323,7 +312,7 @@
     <!-- ⑤ Contact Information -->
     <section class="rq-section">
       <div class="rq-section-header">
-        <h2>📞 <%= lang==='DE'?'Kontaktdaten':lang==='ES'?'Información de Contacto':lang==='TR'?'İletişim Bilgileri':lang==='FR'?'Coordonnées':'Contact Information' %></h2>
+        <h2>📞 <%= lang === 'TR' ? 'İletişim Bilgileri' : 'Contact Information' %></h2>
       </div>
       <div class="rq-grid">
         <div class="rq-field">
@@ -340,12 +329,12 @@
         </div>
       </div>
 
-      <p class="rq-required-note"><span class="rq-req">*</span> <%= lang==='DE'?'Pflichtfeld':lang==='ES'?'Campo obligatorio':lang==='TR'?'Zorunlu alan':lang==='FR'?'Champ obligatoire':'Required field' %></p>
+      <p class="rq-required-note"><span class="rq-req">*</span> <%= lang === 'TR' ? 'Zorunlu alan' : 'Required field' %></p>
 
       <div class="rq-submit-row">
         <button type="submit" class="rq-submit-btn"><%= btnSubmit %></button>
         <p class="rq-response-note">
-          <%= lang==='DE'?'Unser Team antwortet innerhalb von 3 Werktagen.':lang==='ES'?'Nuestro equipo responderá en 3 días hábiles.':lang==='TR'?'Ekibimiz 3 iş günü içinde yanıt verecektir.':lang==='FR'?'Notre équipe vous répondra sous 3 jours ouvrés.':'Our team will respond within 3 business days.' %>
+          <%= lang === 'TR' ? 'Ekibimiz 3 iş günü içinde yanıt verecektir.' : 'Our team will respond within 3 business days.' %>
         </p>
       </div>
     </section>
@@ -377,7 +366,7 @@
     var fallback = setTimeout(function () { if (btn) btn.disabled = false; }, 10000);
 
     grecaptcha.enterprise.ready(function () {
-      grecaptcha.enterprise.execute('6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU', { action: 'submit' })
+      grecaptcha.enterprise.execute('6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk', { action: 'submit' })
         .then(function (token) {
           clearTimeout(fallback);
           var input = document.createElement('input');
@@ -399,7 +388,7 @@
 <% } %>
 <script nonce="<%= nonce %>">
 (function () {
-  var placeholder = '<%= lang==="DE"?"— Auswählen —":lang==="ES"?"— Seleccionar —":lang==="TR"?"— Seçin —":lang==="FR"?"— Sélectionner —":"— Select —" %>';
+  var placeholder = '<%= lang==="TR"?"— Seçin —":"— Select —" %>';
 
   function initWidget(widget) {
     var toggle    = widget.querySelector('.rq-multiselect__toggle');

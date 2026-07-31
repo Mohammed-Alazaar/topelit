@@ -39,7 +39,7 @@
           notice_banner_reject_button_hide: false,
           preferences_center_close_button_hide: false,
           page_refresh_confirmation_buttons: false,
-          website_name: "DragLab",
+          website_name: "TopElit",
 
           onFirstAction: function () {
             cookieconsent.loadScripts && cookieconsent.loadScripts();

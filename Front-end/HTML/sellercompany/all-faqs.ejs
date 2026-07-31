@@ -35,8 +35,8 @@
         </thead>
         <tbody>
           <% faqs.forEach((faq, i) => {
-               const enQ = faq.translations?.en?.question || faq.translations?.de?.question || '(no question)';
-               const langs = ['en','es','de','tr','fr'];
+               const enQ = faq.translations?.en?.question || faq.translations?.tr?.question || '(no question)';
+               const langs = ['en','tr'];
           %>
           <tr>
             <td><%= i + 1 %></td>

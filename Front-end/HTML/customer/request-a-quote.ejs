@@ -1,10 +1,10 @@
-<%- include('../../includes/customer/head.ejs') %>
+﻿<%- include('../../includes/customer/head.ejs') %>
 <link rel="stylesheet" href="/css/customer/request-a-quote.css">
 <% if (recaptchaEnabled) { %>
-<script src="https://www.google.com/recaptcha/enterprise.js?render=6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU" async defer></script>
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk" async defer></script>
 <% } %>
 <%
-  const BASE = 'https://www.drag-lab.de';
+  const BASE = 'https://topelit.com';
   const pageUrl = BASE + '/' + lang + '/request-a-quote';
 %>
 
@@ -14,13 +14,6 @@
 
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= metaDescription %>">
-<link rel="canonical" href="<%= pageUrl %>">
-<link rel="alternate" hreflang="x-default" href="<%= BASE %>/EN/request-a-quote">
-<link rel="alternate" hreflang="en"         href="<%= BASE %>/EN/request-a-quote">
-<link rel="alternate" hreflang="de"         href="<%= BASE %>/DE/request-a-quote">
-<link rel="alternate" hreflang="es"         href="<%= BASE %>/ES/request-a-quote">
-<link rel="alternate" hreflang="fr"         href="<%= BASE %>/FR/request-a-quote">
-<link rel="alternate" hreflang="tr"         href="<%= BASE %>/TR/request-a-quote">
 <meta property="og:title"       content="<%= ogTitle %>">
 <meta property="og:description" content="<%= ogDescription %>">
 <meta property="og:image"       content="<%= ogImage %>">
@@ -34,8 +27,8 @@
   "@context":"https://schema.org",
   "@type":"BreadcrumbList",
   "itemListElement":[
-    {"@type":"ListItem","position":1,"name":(lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home'),"item":BASE+"/"+lang},
-    {"@type":"ListItem","position":2,"name":(lang==='DE'?'Angebot Anfragen':lang==='ES'?'Solicitar Cotización':lang==='TR'?'Fiyat Teklifi İste':lang==='FR'?'Demande de Devis':'Request a Quote'),"item":pageUrl}
+    {"@type":"ListItem","position":1,"name":(lang === 'TR' ? 'Ana Sayfa' : 'Home'),"item":BASE+"/"+lang},
+    {"@type":"ListItem","position":2,"name":(lang === 'TR' ? 'Fiyat Teklifi İste' : 'Request a Quote'),"item":pageUrl}
   ]
 }) %></script>
 </head>
@@ -83,7 +76,7 @@
 <% } else if (error) { %>
 <div class="rq-alert rq-alert--err">
   <strong>!</strong>
-  <span><%= lang==='DE'?'Bitte füllen Sie alle Pflichtfelder aus.':lang==='ES'?'Por favor complete todos los campos requeridos.':lang==='TR'?'Lütfen tüm zorunlu alanları doldurun.':lang==='FR'?'Veuillez remplir tous les champs obligatoires.':'Please fill in all required fields.' %></span>
+  <span><%= lang === 'TR' ? 'Lütfen tüm zorunlu alanları doldurun.' : 'Please fill in all required fields.' %></span>
 </div>
 <% } %>
 
@@ -97,7 +90,7 @@
       <div class="rq-section-header">
         <h2><%= sectionProduct %></h2>
         <p class="rq-section-hint">
-          <%= lang==='DE'?'Klicken Sie auf ein Produkt, um Modelle anzuzeigen. Mehrfachauswahl möglich.':lang==='ES'?'Haga clic en un producto para ver sus modelos. Puede seleccionar varios.':lang==='TR'?'Modelleri görmek için bir ürüne tıklayın. Çoklu seçim desteklenir.':lang==='FR'?'Cliquez sur un produit pour voir ses modèles. Sélection multiple possible.':'Click a product to view its models. Multiple selections allowed.' %>
+          <%= lang === 'TR' ? 'Modelleri görmek için bir ürüne tıklayın. Çoklu seçim desteklenir.' : 'Click a product to view its models. Multiple selections allowed.' %>
         </p>
       </div>
 
@@ -117,7 +110,7 @@
             <div class="rq-prod-info">
               <p class="rq-prod-name"><%= prod.name %></p>
               <% if (prod.models.length) { %>
-                <span class="rq-prod-count"><%= prod.models.length %> <%= lang==='DE'?'Modelle':lang==='ES'?'modelos':lang==='TR'?'model':lang==='FR'?'modèles':'models' %></span>
+                <span class="rq-prod-count"><%= prod.models.length %> <%= lang === 'TR' ? 'model' : 'models' %></span>
               <% } %>
             </div>
             <span class="rq-prod-tick">✓</span>
@@ -125,7 +118,7 @@
           <% }) %>
         <% } else { %>
           <p style="color:#7f8c8d;padding:1rem 0;">
-            <%= lang==='DE'?'Keine Produkte verfügbar.':lang==='ES'?'No hay productos disponibles.':'No products available.' %>
+            <%= lang==='TR'?'Mevcut ürün bulunmamaktadır.':'No products available.' %>
           </p>
         <% } %>
       </div>
@@ -176,7 +169,7 @@
       <div class="rq-grid">
         <div class="rq-field rq-field--full">
           <label for="message"><%= labelMessage %></label>
-          <textarea id="message" name="message" rows="5" placeholder="<%= lang==='DE'?'Technische Anforderungen, Liefermenge, Einsatzzweck…':lang==='ES'?'Requisitos técnicos, cantidad de entrega, propósito…':lang==='TR'?'Teknik gereksinimler, teslimat miktarı, kullanım amacı…':lang==='FR'?'Exigences techniques, quantité de livraison, usage prévu…':'Technical requirements, delivery quantity, intended use…' %>"></textarea>
+          <textarea id="message" name="message" rows="5" placeholder="<%= lang === 'TR' ? 'Teknik gereksinimler, teslimat miktarı, kullanım amacı…' : 'Technical requirements, delivery quantity, intended use…' %>"></textarea>
         </div>
         <div class="rq-field">
           <label for="deliveryDeadline"><%= labelDeadline %></label>
@@ -198,7 +191,7 @@
       <div class="rq-submit-row">
         <button type="submit" class="rq-submit-btn"><%= btnSubmit %></button>
         <p class="rq-response-note">
-          <%= lang==='DE'?'Wir antworten innerhalb von 24–48 Stunden.':lang==='ES'?'Responderemos en 24–48 horas.':lang==='TR'?'24–48 saat içinde yanıt vereceğiz.':lang==='FR'?'Nous répondrons sous 24–48 heures.':'We respond within 24–48 hours.' %>
+          <%= lang === 'TR' ? '24–48 saat içinde yanıt vereceğiz.' : 'We respond within 24–48 hours.' %>
         </p>
       </div>
     </section>
@@ -214,9 +207,9 @@
   var panels  = document.getElementById('rq-model-panels');
   var cards   = document.querySelectorAll('.rq-prod-card');
 
-  var lblModels   = '<%= lang==="DE"?"Modelle auswählen":lang==="ES"?"Seleccionar modelos":lang==="TR"?"Model seçin":lang==="FR"?"Sélectionner les modèles":"Select models" %>';
-  var lblCapacity = '<%= lang==="DE"?"Kapazität":lang==="ES"?"Capacidad":lang==="TR"?"Kapasite":lang==="FR"?"Capacité":"Capacity" %>';
-  var lblQty      = '<%= lang==="DE"?"Menge":lang==="ES"?"Cantidad":lang==="TR"?"Miktar":lang==="FR"?"Quantité":"Qty" %>';
+  var lblModels   = '<%= lang==="TR"?"Model seçin":"Select models" %>';
+  var lblCapacity = '<%= lang==="TR"?"Kapasite":"Capacity" %>';
+  var lblQty      = '<%= lang==="TR"?"Miktar":"Qty" %>';
 
   function buildPanel(slug, name, models) {
     var html = '<div class="rq-model-panel" id="mpanel-' + slug + '">';
@@ -371,7 +364,7 @@
     var fallback = setTimeout(function () { if (btn) btn.disabled = false; }, 10000);
 
     grecaptcha.enterprise.ready(function () {
-      grecaptcha.enterprise.execute('6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU', { action: 'submit' })
+      grecaptcha.enterprise.execute('6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk', { action: 'submit' })
         .then(function (token) {
           clearTimeout(fallback);
           var input = document.createElement('input');

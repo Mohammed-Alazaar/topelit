@@ -3,9 +3,9 @@
 
 <%
   // ===== One-time variables (declare once) =====
-  const allLangs   = ['EN','ES','DE','TR','FR'];
-  const hreflangMap= { EN:'en', ES:'es', DE:'de', TR:'tr', FR:'fr' };
-  const localeMap  = { EN:'en_US', ES:'es_ES', DE:'de_DE', TR:'tr_TR', FR:'fr_FR' };
+  const allLangs   = ['EN','TR'];
+  const hreflangMap= { EN:'en', TR:'tr' };
+  const localeMap  = { EN:'en_US', TR:'tr_TR' };
   const langLower  = (lang || 'EN').toLowerCase();
 
   // Base content (localized)
@@ -22,7 +22,7 @@
   const trimTo = (s, n=160) => (s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…');
 
   // Effective title/desc using admin first, with safe lengths
-  const effectiveTitle = metaTitleOverride || trimTo(`${productName} | DragLab`, 60);
+  const effectiveTitle = metaTitleOverride || trimTo(`${productName} | TopElit`, 60);
   const effectiveDesc  = trimTo(metaDescOverride || cleanDesc, 160);
 
   // Keywords meta isn't used by Google; if you keep it, keep concise (<= 10)
@@ -34,10 +34,10 @@
   const thumbnail = rawThumb?.startsWith('http')
       ? rawThumb
       : rawThumb
-        ? `https://www.drag-lab.de${rawThumb}`
-        : 'https://www.drag-lab.de/assets/Imgs/logo/logo.png';
+        ? `https://topelit.com${rawThumb}`
+        : 'https://topelit.com/assets/Imgs/logo/logo.png';
 
-  const canonicalUrl = `https://www.drag-lab.de/${lang}/products/${product.slug}`;
+  const canonicalUrl = `https://topelit.com/${lang}/products/${product.slug}`;
 
   // Build structured specs from the selected language (translation -> technicalSpecifications)
   const specProps = (translation?.technicalSpecifications || [])
@@ -53,7 +53,7 @@
     .map(d => ({
       "@type": "MediaObject",
       name: d.fileName,
-      contentUrl: d.filePath?.startsWith('http') ? d.filePath : (d.filePath ? `https://www.drag-lab.de${d.filePath}` : undefined),
+      contentUrl: d.filePath?.startsWith('http') ? d.filePath : (d.filePath ? `https://topelit.com${d.filePath}` : undefined),
       encodingFormat: d.fileCategory,  // e.g., "application/pdf"
       contentSize: d.fileSize
     }))
@@ -67,16 +67,13 @@
 <% } %>
 
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="<%= canonicalUrl %>">
 
 <!-- Hreflang -->
-<link rel="alternate" hreflang="x-default" href="https://www.drag-lab.de/EN/products/<%= product.slug %>">
 <% allLangs.forEach(L => { %>
-  <link rel="alternate" hreflang="<%= hreflangMap[L] %>" href="https://www.drag-lab.de/<%= L %>/products/<%= product.slug %>">
 <% }) %>
 
 <!-- Open Graph / Twitter -->
-<meta property="og:site_name" content="DragLab">
+<meta property="og:site_name" content="TopElit">
 <meta property="og:type" content="product">
 <meta property="og:locale" content="<%= localeMap[lang] || 'en_US' %>">
 <% allLangs.filter(L => L !== lang).forEach(L => { %>
@@ -104,7 +101,7 @@
   name: productName,
   description: (typeof metaDescription !== 'undefined' && metaDescription) ? metaDescription : effectiveDesc,
   image: thumbnail,
-  brand: { "@type": "Organization", name: "DragLab", "@id": "https://www.drag-lab.de/#brand" },
+  brand: { "@type": "Organization", name: "TopElit", "@id": "https://topelit.com/#brand" },
   category: "Laboratory Equipment",
   releaseDate: new Date(product.createdAt).toISOString(),
   isAccessibleForFree: true,
@@ -120,8 +117,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home",     item: "https://www.drag-lab.de" },
-    { "@type": "ListItem", position: 2, name: "Products", item: `https://www.drag-lab.de/${lang}/products` },
+    { "@type": "ListItem", position: 1, name: "Home",     item: "https://topelit.com" },
+    { "@type": "ListItem", position: 2, name: "Products", item: `https://topelit.com/${lang}/products` },
     { "@type": "ListItem", position: 3, name: productName, item: canonicalUrl }
   ]
 }) %></script>
@@ -189,28 +186,6 @@
 
 
 
-        <div class="features-wrapper">
-          <h2 class="section-title">Features</h2>
-
-          <div class="features-grid">
-            <% translation.features.forEach((feature, i)=> { %>
-              <div class="feature-card">
-                <img class="feature-img"
-                  src="<%= feature.FeatureImage || product.Language.EN[0].features[i]?.FeatureImage %>"
-                  alt="<%= feature.FeatureName %>" loading="lazy">
-                <div class="feature-content">
-                  <h3>
-                    <%= feature.FeatureName %>
-                  </h3>
-                  <p>
-                    <%= feature.FeatureDesc %>
-                  </p>
-                </div>
-              </div>
-              <% }) %>
-
-          </div>
-        </div>
 
 
 <% if (models && models.length > 0) { %>
@@ -230,20 +205,26 @@
       const modelImage  = firstPhoto?.startsWith('http')
         ? firstPhoto
         : firstPhoto
-          ? `https://www.drag-lab.de${firstPhoto}`
+          ? `https://topelit.com${firstPhoto}`
           : thumbnail; // fallback to product thumbnail if no photos
 
-      const modelUrl    = `https://www.drag-lab.de/${lang}/products/${product.slug}/${model.slug}`;
+      // Heavily compressed/small variant for the table thumbnail
+      const modelImageThumb = (modelImage && modelImage.includes('cloudinary.com') && modelImage.includes('/upload/'))
+        ? modelImage.replace('/upload/', '/upload/w_180,h_180,c_fill,q_auto:low,f_auto/')
+        : modelImage;
+
+      const modelHref   = `/${lang}/products/${product.slug}/${model.slug}`;
+      const modelUrl    = `https://topelit.com${modelHref}`;
     %>
 
       <div class="model-row">
-        <img src="<%= modelImage %>" alt="<%= modelName %>" loading="lazy">
+        <img src="<%= modelImageThumb %>" alt="<%= modelName %>" loading="lazy">
         <div class="model-info"><%= modelName %></div>
         <div class="model-capacity">
           <p style="white-space: pre-line;"><%- capacity %></p>
         </div>
-        <a class="view-btn" href="<%= modelUrl %>">
-          <%= lang === 'ES' ? 'Ver' : lang === 'DE' ? 'Ansehen' : lang === 'TR' ? 'Görüntüle' : lang === 'FR' ? 'Voir' : 'View' %>
+        <a class="view-btn" href="<%= modelHref %>">
+          <%= lang === 'TR' ? 'Görüntüle' : 'View' %>
         </a>
       </div>
 

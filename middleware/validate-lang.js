@@ -2,22 +2,34 @@
  * Express router.param middleware for `:lang` route parameter.
  *
  * Rules:
- *  - Accepts: en, de, tr, fr, es  (lowercase — canonical form)
- *  - Uppercase / mixed-case variants (EN, De, …) → 301 redirect to lowercase
+ *  - Accepts: en, tr  (lowercase — canonical form)
+ *  - Uppercase / mixed-case variants (EN, Tr, …) → 301 redirect to lowercase
+ *  - Previously-supported es/de/fr → 301 redirect to the EN equivalent path
  *  - Anything else → 404
  */
 
-const VALID_LANGS = new Set(['en', 'de', 'tr', 'fr', 'es']);
+const VALID_LANGS = new Set(['en', 'tr']);
+const REMOVED_LANGS = new Set(['es', 'de', 'fr']);
 
 module.exports = function validateLang(req, res, next, lang) {
   const lower = lang.toLowerCase();
+
+  if (REMOVED_LANGS.has(lower)) {
+    // Spanish/German/French used to be supported — send old links/bookmarks to
+    // the English equivalent instead of 404ing them.
+    const newPath = req.originalUrl.replace(
+      new RegExp(`^/${escapeForRegex(lang)}(/|$)`, 'i'),
+      '/en$1'
+    );
+    return res.redirect(301, newPath);
+  }
 
   if (!VALID_LANGS.has(lower)) {
     // Not a valid language code — hard 404, do not serve content
     return res.status(404).render('404', {
       pageTitle: 'Page Not Found',
       isAuthenticated: req.session?.isLoggedIn || false,
-      lang: 'EN',
+      lang: 'TR',
     });
   }
 

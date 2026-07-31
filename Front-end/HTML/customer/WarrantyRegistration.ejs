@@ -1,4 +1,4 @@
-<%- include('../../includes/customer/head.ejs') %>
+﻿<%- include('../../includes/customer/head.ejs') %>
 
 <html
   lang="<%= lang %>"
@@ -8,14 +8,14 @@
 >
   <head>
     <link rel="stylesheet" href="/css/customer/WarrantyRegistration.css">
-    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LemaIMrAAAAABkGmvhvmbRSO5BbXQq7AsLB7NGU"></script>
-    <title><%= t.pageTitle %> | DragLab</title>
+    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LcuOj8tAAAAAALbWITCQvLGEvW6W7aymUbS0EZk"></script>
+    <title><%= t.pageTitle %> | TopElit</title>
     <meta name="description" content="<%= t.metaDescription %>">
 
     <!-- Open Graph (Facebook, LinkedIn, etc.) -->
     <meta property="og:title" content="<%= t.ogTitle %>">
     <meta property="og:description" content="<%= t.ogDescription %>">
-    <meta property="og:url" content="https://www.drag-lab.de/<%= lang %>/WarrantyRegistration">
+    <meta property="og:url" content="https://topelit.com/<%= lang %>/WarrantyRegistration">
     <meta property="og:type" content="website">
 
     <!-- Twitter -->
@@ -25,26 +25,19 @@
 
     <meta name="robots" content="index, follow">
     <!-- Canonical & Alternate hreflang -->
-    <link rel="canonical" href="https://www.drag-lab.de/<%= lang %>/WarrantyRegistration">
-    <link rel="alternate" hreflang="x-default" href="https://www.drag-lab.de/EN/WarrantyRegistration">
-    <link rel="alternate" hreflang="en" href="https://www.drag-lab.de/EN/WarrantyRegistration">
-    <link rel="alternate" hreflang="es" href="https://www.drag-lab.de/ES/WarrantyRegistration">
-    <link rel="alternate" hreflang="de" href="https://www.drag-lab.de/DE/WarrantyRegistration">
-    <link rel="alternate" hreflang="tr" href="https://www.drag-lab.de/TR/WarrantyRegistration">
-    <link rel="alternate" hreflang="fr" href="https://www.drag-lab.de/FR/WarrantyRegistration">
 <script type="application/ld+json" nonce="<%= nonce %>">
 <%- JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": (t.pageTitle || "Warranty Registration") + " | DragLab",
-  "url": `https://www.drag-lab.de/${(lang||'EN')}/WarrantyRegistration`,
+  "name": (t.pageTitle || "Warranty Registration") + " | TopElit",
+  "url": `https://topelit.com/${(lang||'EN')}/WarrantyRegistration`,
   "inLanguage": (lang || 'EN').toLowerCase(),
-  "publisher": { "@type": "Organization", "name": "DragLab", "url": "https://www.drag-lab.de/" },
+  "publisher": { "@type": "Organization", "name": "TopElit", "url": "https://topelit.com/" },
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": (lang==='DE'?'Startseite':lang==='ES'?'Inicio':lang==='TR'?'Ana Sayfa':lang==='FR'?'Accueil':'Home'), "item": `https://www.drag-lab.de/${lang||'EN'}` },
-      { "@type": "ListItem", "position": 2, "name": t.pageTitle || 'Warranty Registration', "item": `https://www.drag-lab.de/${(lang||'EN')}/WarrantyRegistration` }
+      { "@type": "ListItem", "position": 1, "name": (lang === 'TR' ? 'Ana Sayfa' : 'Home'), "item": `https://topelit.com/${lang||'EN'}` },
+      { "@type": "ListItem", "position": 2, "name": t.pageTitle || 'Warranty Registration', "item": `https://topelit.com/${(lang||'EN')}/WarrantyRegistration` }
     ]
   }
 }) %>

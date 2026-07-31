@@ -79,12 +79,12 @@
           <!-- Language Tabs -->
           <div class="section-heading">Translations</div>
           <div class="lang-tabs">
-            <% ['en','es','de','tr','fr'].forEach((l, idx) => { %>
+            <% ['en','tr'].forEach((l, idx) => { %>
             <button type="button" class="lang-tab <%= idx === 0 ? 'active' : '' %>" data-tab="tab-<%= l %>"><%= l.toUpperCase() %></button>
             <% }) %>
           </div>
 
-          <% ['en','es','de','tr','fr'].forEach((l, idx) => {
+          <% ['en','tr'].forEach((l, idx) => {
              const tr = (editing && caseStudy && caseStudy.translations && caseStudy.translations[l]) ? caseStudy.translations[l] : {};
           %>
           <div class="lang-panel <%= idx === 0 ? 'active' : '' %>" id="tab-<%= l %>">
